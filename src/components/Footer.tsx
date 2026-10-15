@@ -6,6 +6,7 @@ import {
   FaShareAlt,
 } from 'react-icons/fa'
 import { SiX, SiKick, SiThreads } from 'react-icons/si'
+import { Link, useLocation } from 'react-router-dom'
 import FadeIn from './FadeIn'
 import { useTheme } from '../context/ThemeContext'
 import { SOCIAL_LINKS_FULL } from '../data'
@@ -52,11 +53,14 @@ const SOCIAL_BG: Record<string, string> = {
 
 interface FooterProps {
   onShareClick?: () => void
+  onCookieSettingsClick?: () => void
 }
 
-export default function Footer({ onShareClick }: FooterProps) {
+export default function Footer({ onShareClick, onCookieSettingsClick }: FooterProps) {
   const { t } = useTranslation()
   const { theme } = useTheme()
+  const { pathname } = useLocation()
+  const isLegalPage = ['/privacidad', '/politica-de-cookies', '/terminos-y-condiciones', '/reembolsos'].includes(pathname)
   const isDark = theme === 'dark'
   const iconColor = (c: string) => (isDark || !c.startsWith('#')) ? c : `color-mix(in srgb, ${c} 55%, #000000)`
   return (
@@ -69,15 +73,15 @@ export default function Footer({ onShareClick }: FooterProps) {
     >
       <div className="max-w-5xl mx-auto">
         {/* Top: centrado */}
-        <div className="text-center mb-10 md:mb-8 lg:mb-10">
+        {!isLegalPage && <div className="text-center mb-10 md:mb-8 lg:mb-10">
           <FadeIn y={15}>
-            <h3
+            <h2
               className="font-syne font-black uppercase leading-none tracking-tight mb-4 break-words"
               style={{ fontSize: 'clamp(22px,4.5vw,40px)', color: 'var(--white)', maxWidth: '90vw', margin: '0 auto' }}
             >
               {t('footer.heading')}
               <span className="gradient-heading">{t('footer.headingHighlight')}</span>
-            </h3>
+            </h2>
             <p className="font-mono text-sm leading-relaxed mb-8 max-w-lg mx-auto" style={{ color: 'var(--muted)' }}>
               {t('footer.subtitle')}
             </p>
@@ -171,7 +175,7 @@ export default function Footer({ onShareClick }: FooterProps) {
               </span>
             </motion.button>
           </div>
-        </div>
+        </div>}
 
         {/* Middle: dos columnas */}
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-8 md:mb-6 lg:mb-8">
@@ -239,6 +243,20 @@ export default function Footer({ onShareClick }: FooterProps) {
             >
               contact.juannppgd@gmail.com
             </a>
+            <nav aria-label="Enlaces legales" className="flex flex-wrap justify-center gap-x-4 gap-y-2">
+              <Link to="/privacidad" className="font-mono text-xs underline" style={{ color: 'var(--muted)' }}>Privacidad</Link>
+              <Link to="/politica-de-cookies" className="font-mono text-xs underline" style={{ color: 'var(--muted)' }}>Cookies</Link>
+              <Link to="/terminos-y-condiciones" className="font-mono text-xs underline" style={{ color: 'var(--muted)' }}>Términos</Link>
+              <Link to="/reembolsos" className="font-mono text-xs underline" style={{ color: 'var(--muted)' }}>Cancelaciones y reembolsos</Link>
+              <button
+                type="button"
+                onClick={onCookieSettingsClick}
+                className="font-mono text-xs underline"
+                style={{ color: 'var(--muted)' }}
+              >
+                Gestionar cookies
+              </button>
+            </nav>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@
   --accent: #4F7FFF;
   --accent2: #00E5C3;
   --text: #E8EDF5;
-  --muted: #707D99;
+  --muted: #8B97B0;
   --white: #F0F4FF;
   --on-accent: #0A0D14;
 }
@@ -97,4 +97,58 @@ body,
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent2) !important;
+  outline-offset: 3px !important;
+}
+
+.consent-button {
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 0.75rem 'Syne', sans-serif;
+  cursor: pointer;
+}
+
+.consent-button-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.privacy-checkbox {
+  appearance: none;
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 1rem;
+  place-content: center;
+  border: 1.5px solid var(--muted);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.privacy-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.privacy-checkbox:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.privacy-checkbox:checked::before {
+  content: '✓';
+  color: var(--on-accent);
+  font: 700 0.7rem/1 sans-serif;
+}
+
+.privacy-checkbox:active {
+  transform: scale(0.92);
 }

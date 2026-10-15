@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaCheck, FaChevronDown, FaFire } from 'react-icons/fa6'
+import { FaCheck, FaChevronDown } from 'react-icons/fa6'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
@@ -12,7 +12,7 @@ export default function PlantillaGastosPage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[80vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
         <div
@@ -77,13 +77,6 @@ export default function PlantillaGastosPage() {
                     {data.pricing.international}
                   </p>
                 </div>
-              </div>
-
-              <div className="flex items-center justify-center gap-2 mb-6">
-                <FaFire size={18} style={{ color: '#FF6B6B' }} />
-                <span className="font-mono text-sm" style={{ color: '#FF6B6B' }}>
-                  {data.pricing.urgency}
-                </span>
               </div>
 
               <ContactButton label={data.sectionTitles.heroButton} href={wa('Hola, quiero la plantilla de control de gastos')} />
@@ -267,103 +260,6 @@ export default function PlantillaGastosPage() {
               </div>
             </div>
           </FadeIn>
-        </div>
-      </section>
-
-      {/* Transformations */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
-            >
-              {data.sectionTitles.transformations}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {data.transformations.map((trans: { metric: string; desc: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
-                <div
-                  className="p-6 md:p-8 rounded-2xl text-center"
-                  style={{
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <p
-                    className="font-syne font-black text-2xl md:text-3xl mb-2"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {trans.metric}
-                  </p>
-                  <p
-                    className="font-mono text-xs md:text-sm"
-                    style={{ color: 'var(--muted)' }}
-                  >
-                    {trans.desc}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section
-        className="px-6 md:px-12 py-20 md:py-24"
-        style={{
-          background: 'var(--surface)',
-          borderTop: '1px solid var(--border)',
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
-            >
-              {data.sectionTitles.testimonials}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {data.testimonialsGastos.map((testimonial: { name: string; badge: string; text: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
-                <div
-                  className="p-6 md:p-8 rounded-2xl"
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <div className="mb-4">
-                    <span
-                      className="inline-block px-3 py-1 rounded-full text-xs font-mono tracking-tight"
-                      style={{ background: 'rgba(79,127,255,0.12)', color: 'var(--accent)' }}
-                    >
-                      {testimonial.badge}
-                    </span>
-                  </div>
-                  <p
-                    className="font-mono text-sm leading-relaxed mb-4"
-                    style={{ color: 'var(--text)' }}
-                  >
-                    "{testimonial.text}"
-                  </p>
-                  <p
-                    className="font-syne font-bold text-sm"
-                    style={{ color: 'var(--white)' }}
-                  >
-                    {testimonial.name}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
         </div>
       </section>
 

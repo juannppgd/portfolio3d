@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { FaStar, FaBox } from 'react-icons/fa6'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
@@ -9,14 +8,13 @@ export default function VentasOnlinePage() {
   const { t } = useTranslation()
   const data = {
     hero: { title: t('servicePages.ventasOnline.hero.title'), subtitle: t('servicePages.ventasOnline.hero.subtitle') },
-    stores: t('servicePages.ventasOnline.stores', { returnObjects: true }) as { name: string; reputation: string; sales: string; desc: string; cta: string; url: string; color: string }[],
+    stores: t('servicePages.ventasOnline.stores', { returnObjects: true }) as { name: string; desc: string; cta: string; url: string; color: string }[],
     whyUs: t('servicePages.ventasOnline.whyUs', { returnObjects: true }) as { title: string; desc: string }[],
     ctas: t('servicePages.ventasOnline.ctas', { returnObjects: true }) as { label: string; desc: string; icon: string; action: string }[],
-    testimonials: t('servicePages.ventasOnline.testimonials', { returnObjects: true }) as { name: string; role: string; rating: number; text: string }[],
     sectionTitles: t('servicePages.ventasOnline.sectionTitles', { returnObjects: true }) as Record<string, string>,
   }
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[55vh] md:min-h-[65vh] flex items-center px-6 md:px-12 pt-24 md:pt-28 pb-12 md:pb-16 overflow-hidden">
         {/* Gradient background */}
@@ -101,23 +99,10 @@ export default function VentasOnlinePage() {
                     {store.desc}
                   </h3>
 
-                  <div className="space-y-2 mb-6">
-                    <p
-                      className="font-mono text-sm flex items-center gap-2"
-                      style={{ color: 'var(--accent2)' }}
-                    >
-                      <FaStar size={16} style={{ color: 'var(--accent)' }} /> {store.reputation}
-                    </p>
-                    <p
-                      className="font-mono text-sm flex items-center gap-2"
-                      style={{ color: 'var(--muted)' }}
-                    >
-                      <FaBox size={16} style={{ color: 'var(--muted)', marginRight: 8 }} /> {store.sales}
-                    </p>
-                  </div>
-
                   <a
                     href={store.url}
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-syne font-bold text-sm uppercase tracking-tight text-white transition-transform duration-200 hover:-translate-y-1"
                     style={{
                       background: store.color,
@@ -125,7 +110,7 @@ export default function VentasOnlinePage() {
                     }}
                   >
                     {store.cta}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M7 17L17 7M17 7H7M17 7v10" />
                     </svg>
                   </a>
@@ -172,69 +157,6 @@ export default function VentasOnlinePage() {
                   >
                     {reason.desc}
                   </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section
-        className="px-6 md:px-12 py-12 md:py-16"
-        style={{
-          background: 'var(--surface)',
-          borderTop: '1px solid var(--border)',
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2
-              className="font-syne font-black uppercase text-center mb-8 md:mb-10 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
-            >
-              {data.sectionTitles.testimonials}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {data.testimonials.map((testimonial, i) => (
-              <FadeIn key={i} delay={0.1 * i}>
-                <div
-                  className="p-5 md:p-7 rounded-2xl h-full"
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    {[...Array(testimonial.rating)].map((_, j) => (
-                      <FaStar key={j} size={20} style={{ color: 'var(--accent2)' }} />
-                    ))}
-                  </div>
-
-                  <p
-                    className="font-mono text-sm leading-relaxed mb-4"
-                    style={{ color: 'var(--text)' }}
-                  >
-                    "{testimonial.text}"
-                  </p>
-
-                  <div>
-                    <p
-                      className="font-syne font-bold text-sm tracking-tight"
-                      style={{ color: 'var(--white)' }}
-                    >
-                      {testimonial.name}
-                    </p>
-                    <p
-                      className="font-mono text-xs"
-                      style={{ color: 'var(--accent2)' }}
-                    >
-                      {testimonial.role}
-                    </p>
-                  </div>
                 </div>
               </FadeIn>
             ))}

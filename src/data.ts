@@ -98,7 +98,7 @@ export const ADDITIONAL_SERVICES = [
   },
   {
     title: 'Venta de garaje en línea por Marketplace y MercadoLibre',
-    desc: 'Conoce mi modalidad de Publicación, gestión y optimización de productos en plataformas de venta online para que adquieras los tuyos completamente garantizados.',
+    desc:     'Conoce mi modalidad de publicación, gestión y optimización de productos en plataformas de venta online. La disponibilidad y las condiciones dependen de cada plataforma y vendedor.',
     cta: 'Solicitar venta en línea',
   },
   {
@@ -111,7 +111,7 @@ export const ADDITIONAL_SERVICES = [
 export const TEMPLATES = [
   {
     title: 'Control de Gastos',
-    desc: 'Domina tus finanzas en 5 min/día con colores inteligentes, gráficos automáticos y la regla 50/30/20.',
+    desc: 'Registra tus gastos con colores, gráficos automáticos y una guía basada en la regla 50/30/20.',
     price: '$7 USD',
     cta: 'Ver Plantilla de Gastos',
   },
@@ -125,11 +125,11 @@ export const TEMPLATES = [
 
 export const LOCAL_AI = {
   features: [
-    '100% Privado: Tus datos NO salen de tu computador',
-    'Ilimitado: Pregunta todo lo que quieras, sin costo por API',
-    'Sin suscripciones: El modelo es tuyo para siempre',
-    'Offline nativo: Funciona sin conexión a internet',
-    'Velocidad local: Aprovecha tu GPU (NVIDIA, AMD, Apple)',
+    'Procesamiento local: los datos se procesan en tu equipo si la configuración no utiliza servicios externos',
+    'Sin costo por API del modelo local; pueden aplicar costos de hardware, energía o software',
+    'No requiere una suscripción de API para el modelo local; revisa las licencias de cada herramienta y modelo',
+    'Puede funcionar sin conexión después de instalar los modelos y dependencias necesarios',
+    'El rendimiento depende del equipo, la GPU y el modelo elegido',
     'Modular: Elige el modelo según tu hardware y necesidad',
   ],
   models: [
@@ -241,72 +241,19 @@ export const DEV_STACK = [
 export const FAQ = [
   {
     q: '¿Con qué tecnologías se desarrollan las páginas web y cuánto tiempo toma?',
-    a: 'Desarrollo 100% personalizado directamente desde el código, sin plantillas. El tiempo de entrega varía según el alcance del proyecto. Desde 72 horas hasta 4 semanas.',
+    a: 'Desarrollo a medida según el alcance acordado, sin depender de plantillas prediseñadas. El cronograma se define para cada proyecto.',
   },
   {
     q: '¿Tu sitio necesita ajustes, optimización, soporte o garantía?',
-    a: 'Sí. Incluyo mantenimiento continuo y soporte técnico. Además, los primeros 3 meses incluyen asistencia gratuita, de texto sin costo y descuentos en mejoras.',
+    a: 'Puedo cotizar mantenimiento y soporte técnico según las necesidades del sitio. El alcance, la frecuencia y el precio se acuerdan antes de iniciar.',
   },
   {
     q: '¿Trabajas con clientes internacionales?',
-    a: '¡Absolutamente! Colaboro con clientes de todo el mundo por medio de reuniones virtuales y métodos de pago como PayPal, transferencias bancarias y MercadoPago.',
+    a: 'Puedo atender consultas de clientes en otras ubicaciones por medios virtuales. Los métodos de pago disponibles se confirman para cada proyecto.',
   },
   {
     q: '¿Qué incluye el marketing digital?',
-    a: 'Edición profesional de foto y video, análisis de datos y estrategias personalizadas, Email/SMS, gestión de redes sociales, SEO, SEM y optimización de conversiones.',
-  },
-]
-
-export const REVIEWS = [
-  {
-    name: 'María González',
-    role: 'Emprendedora Digital — Tienda Online',
-    text: 'Juan Pablo hizo realidad mi sueño de tener una tienda en línea. Su trabajo es increíble, todo se ve perfecto y fácil de usar. Mis ventas subieron mucho gracias a él.',
-  },
-  {
-    name: 'Sofia Ramírez',
-    role: 'Estudiante Universitaria — Proyecto Académico',
-    text: 'Juan Pablo me ayudó con mi tesis de grado. Su apoyo en el desarrollo académico fue excepcional, entregó todo a tiempo y con la calidad que necesitaba. ¡Altamente recomendado!',
-  },
-  {
-    name: 'Carlos Rodríguez',
-    role: 'Gerente de Marketing — Tech',
-    text: 'Trabajar con Juan fue una gran experiencia. Sus ideas para promocionar nuestro negocio nos dieron mucho más alcance y conexión con la gente.',
-  },
-  {
-    name: 'Miguel Ángel',
-    role: 'Desarrollador Junior — Clases de Programación',
-    text: 'Las clases personalizadas de Juan Pablo fueron increíbles. Aprendí programación de manera práctica y aplicada. Los materiales y el certificado que incluye son un plus excelente.',
-  },
-  {
-    name: 'Ana López',
-    role: 'Freelancer — Diseñadora Gráfica',
-    text: 'Mi nuevo portafolio luce fantástico. Juan Pa lo hizo todo tan bonito y profesional que ahora recibo más trabajos. ¡Estoy encantada!',
-  },
-  {
-    name: 'Roberto Silva',
-    role: 'Emprendedor — Venta Online',
-    text: 'Juan Pablo optimizó mi tienda en MercadoLibre y otros marketplaces. Sus estrategias de publicación y gestión hicieron que mis ventas se multiplicaran. ¡Un experto en ventas digitales!',
-  },
-  {
-    name: 'Pedro Martínez',
-    role: 'Propietario — Restaurante Local',
-    text: 'Desde que tengo mi sitio web, más personas vienen a mi restaurante. Todo está cuidado al detalle y es muy fácil de navegar tanto en móvil como en computadora.',
-  },
-  {
-    name: 'Isabella Morales',
-    role: 'Profesional — Asesoría de CV',
-    text: 'Juan Pablo creó mi CV profesional y optimizado para ATS. Su asesoría fue clave para conseguir el trabajo de mis sueños. ¡Totalmente transformó mi presentación laboral!',
-  },
-  {
-    name: 'Laura Sánchez',
-    role: 'Directora de Marketing — Startup Innovadora',
-    text: 'Juan Pablo logra que cada foto y video se vean impecables. Su edición realza la calidad y aporta un toque creativo que hace destacar nuestro contenido.',
-  },
-  {
-    name: 'Diego Torres',
-    role: 'Consultor Independiente — Consultoría Digital',
-    text: 'La mezcla de creatividad y resultados es perfecta. Mi sitio web es rápido, atractivo y realmente trae más clientes.',
+    a: 'El alcance de marketing digital puede incluir producción audiovisual, análisis, campañas de Email/SMS, redes sociales, CRM, SEO o SEM, según la propuesta acordada.',
   },
 ]
 

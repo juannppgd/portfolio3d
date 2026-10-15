@@ -446,66 +446,6 @@
         "q": "What does digital marketing include?",
         "a": "Professional photo and video editing, data analysis and personalized strategies, Email/SMS, social media management, SEO, SEM and conversion optimization."
       }
-    ],
-    "reviewsHeading": "Client ",
-    "reviewsHighlight": "Reviews.",
-    "reviewsSubtitle": "What people I've worked with say."
-  },
-  "reviews": {
-    "ariaLabel": "View review {{n}}",
-    "prevAria": "Previous review",
-    "nextAria": "Next review",
-    "items": [
-      {
-        "name": "Pedro Martínez",
-        "role": "Owner — Local Restaurant",
-        "text": "Ever since Juan Pablo built my website, my restaurant shows up on Google and customers come in on their own. The site is fast, looks professional, and I can even update the menu myself. My reservations doubled in the first month."
-      },
-      {
-        "name": "María González",
-        "role": "Digital Entrepreneur — Online Store",
-        "text": "Juan Pablo made my dream of having an online store come true. Everything looks incredible, it's easy to use, and my customers tell me the navigation is very intuitive. My sales went up significantly thanks to him."
-      },
-      {
-        "name": "Carlos Rodríguez",
-        "role": "Marketing Manager — Tech Company",
-        "text": "Working with Juan was a great decision. His digital marketing strategies gave us much more reach and a real connection with our audience. The campaigns he designed exceeded all our expectations in both engagement and conversions."
-      },
-      {
-        "name": "Laura Sánchez",
-        "role": "Marketing Director — Innovative Startup",
-        "text": "Juan Pablo transformed our social media presence. His focus on video and visual content made our campaigns stand out. The results in reach and leads were incredible from the very first week."
-      },
-      {
-        "name": "Sofia Ramírez",
-        "role": "University Student",
-        "text": "Juan Pablo helped me with my graduation project and it was an excellent experience. He delivered everything on time with the academic quality I needed. I got a great grade and it helped me graduate with honors. Highly recommended."
-      },
-      {
-        "name": "Miguel Ángel",
-        "role": "Junior Developer",
-        "text": "Juan Pablo's personalized classes were amazing. I learned React and Python in just a few weeks with hands-on exercises on real projects. The materials and certificate helped me land my first job as a developer."
-      },
-      {
-        "name": "Roberto Silva",
-        "role": "Entrepreneur — Online Sales",
-        "text": "Juan Pablo optimized my store on MercadoLibre and Facebook Marketplace. His listing and inventory management strategies multiplied my sales in the first month. A true digital sales expert with measurable results."
-      },
-      {
-        "name": "Isabella Morales",
-        "role": "Professional — Corporate Sector",
-        "text": "Juan Pablo redesigned my professional resume optimized for ATS filters. His consulting was key to getting the job I wanted. He explained every change and the results speak for themselves: I was shortlisted in the first round."
-      },
-      {
-        "name": "Andrés Torres",
-        "role": "Freelancer — Personal Finance",
-        "text": "Juan Pablo's expense control template helped me get my finances in order in just a few days. The charts are super intuitive and the 50/30/20 rule let me save without effort. The best investment I've made for my productivity."
-      },
-      {
-        "name": "Felipe Herrera",
-        "role": "CEO — Tech Startup",
-        "text": "Implementing local AI with Juan Pablo was a game changer. We now process sensitive data without sending it to the cloud, no monthly subscriptions, and with impressive speed on our own GPU. Total privacy and zero usage limits."
-      }
     ]
   },
   "contact": {
@@ -526,6 +466,9 @@
     "formEmailPlaceholder": "your@email.com",
     "formMessage": "MESSAGE",
     "formMessagePlaceholder": "Tell me your idea or the service you need. Leave your WhatsApp... Websites, marketing, AI automations, smart apps and much more.",
+    "privacyConsentPrefix": "I have read and accept the",
+    "privacyConsentLink": "Privacy Policy",
+    "privacyConsentSuffix": ".",
     "formSubmit": "SEND MESSAGE",
     "formSubmitting": "Sending...",
     "modalTitle": "Message Sent!",
@@ -673,7 +616,7 @@
       },
       {
         "title": "Online Sales",
-        "desc": "Learn about my method of publishing, managing and optimizing products on online sales platforms so you can acquire yours with full guarantees.",
+        "desc": "Learn about my approach to publishing, managing and optimizing products online. Check each listing's terms before purchasing.",
         "cta": "Request online sales"
       },
       {
@@ -705,45 +648,7 @@
         { "icon": "lightbulb", "text": "Assisted copilot flow design" },
         { "icon": "chartLine", "text": "Scalable from 10 to millions of messages per month" }
       ]
-    },
-    "testimonials": [
-      {
-        "name": "María González",
-        "role": "Student",
-        "rating": 5,
-        "text": "Excellent service, very professional"
-      },
-      {
-        "name": "Sofia Ramírez",
-        "role": "Entrepreneur",
-        "rating": 5,
-        "text": "Helped me grow my online business"
-      },
-      {
-        "name": "Carlos Rodríguez",
-        "role": "Engineer",
-        "rating": 5,
-        "text": "Thanks to Juan my sales skyrocketed on MercadoLibre"
-      },
-      {
-        "name": "Miguel Ángel",
-        "role": "Seller",
-        "rating": 5,
-        "text": "My business got a boost and now I have more clients"
-      },
-      {
-        "name": "Ana López",
-        "role": "Professional",
-        "rating": 5,
-        "text": "Now I'm the number 1 seller in my category"
-      },
-      {
-        "name": "Roberto Silva",
-        "role": "Virtual Student",
-        "rating": 5,
-        "text": "Reliable and quality service"
-      }
-    ]
+    }
   },
   "chatbot": {
     "title": "Juan Pablo Assistant",
@@ -862,7 +767,7 @@
         ]
       },
       "email_marketing": {
-        "text": "Email and SMS marketing campaigns with:\n\n• Audience segmentation\n• A/B testing for optimization\n• Automation with EmailJS\n• Results analysis\n• Integrated CRM (HubSpot/Masivian)\n\nGuaranteed engagement increase.",
+        "text": "Email and SMS marketing campaigns can include:\n\n• Audience segmentation\n• A/B testing\n• EmailJS automation\n• Results analysis\n• CRM integrations where available\n\nResults depend on audience, content and campaign conditions.",
         "options": [
           "digital_marketing",
           "data_analytics",
@@ -914,7 +819,7 @@
         ]
       },
       "online_sales": {
-        "text": "Online garage sale through Marketplace and MercadoLibre\nLearn about my method for listing, managing and optimizing products on online sales platforms so you can acquire yours with full guarantees.\n\nExplore stores and learn to sell",
+        "text": "Online listings through Marketplace and MercadoLibre\nLearn about my approach to listing, managing and optimizing products. Check the terms of each listing before purchasing.\n\nExplore profiles and learn to sell",
         "options": [
           "view_sales_page",
           "contact",
@@ -1084,7 +989,7 @@
         ]
       },
       "maintenance": {
-        "text": "Maintenance plans:\n\n• Basic: Minor updates\n• Premium: Full support, backups\n• Annual: Discount available\n\nEnsures your site is always up to date.",
+        "text": "Maintenance plans can include:\n\n• Basic: Minor updates\n• Premium: Support and backups\n• Annual: Ask about current pricing\n\nScope and frequency are agreed for each project.",
         "options": [
           "faq",
           "contact"
@@ -1173,7 +1078,7 @@
       },
       "apoyo-academico": {
         "title": "Academic Support — University Work and Projects",
-        "description": "Professional and confidential support in academic work, evaluations and university projects. Guaranteed quality, on-time delivery. Service in Colombia and Latin America.",
+        "description": "Guidance and support for academic projects. Scope, timelines and conditions are agreed before work begins.",
         "keywords": "academic support Colombia, university work, academic projects, thesis help, university evaluations, homework support Colombia"
       },
       "clases-programacion": {
@@ -1188,7 +1093,7 @@
       },
       "optimizacion-cv": {
         "title": "CV Optimization — Resume for ATS Filters",
-        "description": "Professional resume design optimized for ATS filters. Strategic curriculum to get your dream job. Fast and personalized service.",
+        "description": "Resume design and review with attention to readability and formats used by applicant tracking systems. Outcomes depend on each hiring process.",
         "keywords": "CV optimization, professional resume, ATS curriculum, CV design Colombia, executive resume, job search"
       },
       "plantilla-gastos": {
@@ -1221,11 +1126,11 @@
       },
       "quickStats": [
         {
-          "label": "100% Confidential",
+          "label": "Confidential handling",
           "icon": "lock"
         },
         {
-          "label": "Guaranteed Quality",
+          "label": "Agreed scope",
           "icon": "check"
         },
         {
@@ -1262,7 +1167,7 @@
         },
         {
           "title": "On-Time Delivery",
-          "desc": "Guaranteed compliance with agreed deadlines"
+          "desc": "Delivery dates agreed for each project"
         },
         {
           "title": "Confidentiality",
@@ -1308,11 +1213,11 @@
       "guarantees": [
         {
           "title": "Confidentiality",
-          "desc": "Your privacy is absolute"
+          "desc": "Information handling is agreed before work begins"
         },
         {
           "title": "On-Time Delivery",
-          "desc": "Guaranteed compliance"
+          "desc": "Timelines are defined by the agreed scope"
         },
         {
           "title": "Constant Communication",
@@ -1337,20 +1242,6 @@
         "title": "Programming Classes",
         "subtitle": "Learn to code from scratch or improve your skills with modern languages and real projects."
       },
-      "stats": [
-        {
-          "label": "100% Personalized",
-          "value": "100%"
-        },
-        {
-          "label": "Rating",
-          "value": "5.0"
-        },
-        {
-          "label": "Students",
-          "value": "+50"
-        }
-      ],
       "featured": {
         "title": "Microsoft 365 - Excel Avanzado",
         "subtitle": "From beginner to advanced, we have the perfect course for you.",
@@ -1456,18 +1347,14 @@
       "stores": [
         {
           "name": "MercadoLibre",
-          "reputation": "4.9/5 stars",
-          "sales": "+500 sales",
-          "desc": "Established reputation",
+          "desc": "Profile and listings on MercadoLibre",
           "cta": "Visit Store",
           "url": "https://listado.mercadolibre.com.co/_CustId_458406036?item_id=MCO1405179747&category_id=MCO180874&seller_id=458406036&client=recoview-selleritems&recos_listing=true",
           "color": "#FFB100"
         },
         {
           "name": "Facebook Marketplace",
-          "reputation": "4.8/5 stars",
-          "sales": "Free Shipping",
-          "desc": "Direct local deal",
+          "desc": "Profile and listings on Facebook Marketplace",
           "cta": "See Store",
           "url": "https://www.facebook.com/marketplace/profile/100028152081570/",
           "color": "#1877F2"
@@ -1475,26 +1362,26 @@
       ],
       "whyUs": [
         {
-          "title": "Verified Products",
-          "desc": "Guaranteed quality in every sale"
+          "title": "External listings",
+          "desc": "Review listing details and terms directly on each platform."
         },
         {
-          "title": "Secure Payments",
-          "desc": "Reliable payment platforms"
+          "title": "Payment terms",
+          "desc": "Review the payment options and terms provided by each platform."
         },
         {
-          "title": "Reliable Shipping",
-          "desc": "Professional logistics and packaging"
+          "title": "Shipping",
+          "desc": "Availability and cost depend on each listing."
         },
         {
-          "title": "24/7 Support",
-          "desc": "Direct support with customers"
+          "title": "Questions",
+          "desc": "Contact me to ask about availability and details."
         }
       ],
       "ctas": [
         {
           "label": "Buy Online",
-          "desc": "Browse the catalog and buy directly with secure shipping.",
+          "desc": "Review listings, payment methods and shipping options on the platform.",
           "icon": "cart",
           "action": "buyOnline"
         },
@@ -1511,50 +1398,11 @@
           "action": "learn"
         }
       ],
-      "testimonials": [
-        {
-          "name": "María González",
-          "role": "Student",
-          "rating": 5,
-          "text": "Excellent service, very professional"
-        },
-        {
-          "name": "Sofia Ramirez",
-          "role": "Entrepreneur",
-          "rating": 5,
-          "text": "Helped me grow my online business"
-        },
-        {
-          "name": "Carlos Rodríguez",
-          "role": "Engineer",
-          "rating": 5,
-          "text": "Thanks to Juan, my sales skyrocketed on MercadoLibre"
-        },
-        {
-          "name": "Miguel Ángel",
-          "role": "Seller",
-          "rating": 5,
-          "text": "My business took off and now I have more clients"
-        },
-        {
-          "name": "Ana López",
-          "role": "Professional",
-          "rating": 5,
-          "text": "Now I am the number 1 seller in my category"
-        },
-        {
-          "name": "Roberto Silva",
-          "role": "Online Student",
-          "rating": 5,
-          "text": "Reliable and quality service"
-        }
-      ],
       "sectionTitles": {
         "heroButton": "Start Selling",
-        "storesTitle": "Verified Stores",
-        "storesDesc": "We help you set up on the most popular platforms.",
+        "storesTitle": "Profiles and listings",
+        "storesDesc": "Links lead to external profiles. Check listings, sellers and purchase terms there.",
         "whyUs": "Why us?",
-        "testimonials": "Testimonials",
         "nextStepTitle": "Your Next Step",
         "nextStepDesc": "Choose how you want to start.",
         "ctaStart": "Start",
@@ -1612,7 +1460,7 @@
         "pricingDesc": "Includes professional design, optimized content, ATS analysis, and presentation recommendations",
         "pricingButton": "Reserve Now",
         "trustTitle": "Satisfaction guarantee",
-        "trustConfidencial": "100% Confidential",
+        "trustConfidencial": "Confidential handling",
         "trustRevisiones": "Unlimited revisions",
         "trustSoporte": "Continuous support",
         "processTitle": "How it works",
@@ -1623,7 +1471,7 @@
         "processStep3": "Delivery and Support",
         "processStep3Desc": "You receive your optimized CV with presentation recommendations",
         "ctaTitle": "Ready to Land That Interview?",
-        "ctaDesc": "Invest in your professional future. Special offer available for a limited time.",
+        "ctaDesc": "Review the service scope and terms before requesting a proposal.",
         "ctaButton": "Request Optimization"
       }
     },
@@ -1634,8 +1482,7 @@
       },
       "pricing": {
         "colombia": "19.000 COP",
-        "international": "$7 USD",
-        "urgency": "Limited time offer"
+        "international": "$7 USD"
       },
       "features": [
         {
@@ -1738,56 +1585,6 @@
           }
         ]
       },
-      "transformations": [
-        {
-          "metric": "$1.200 USD",
-          "desc": "Average savings of our users"
-        },
-        {
-          "metric": "100%",
-          "desc": "Reduction in unnecessary expenses in the first month."
-        },
-        {
-          "metric": "7 days",
-          "desc": "Average time to notice a change"
-        },
-        {
-          "metric": "95%",
-          "desc": "Of users would recommend this template"
-        }
-      ],
-      "testimonialsGastos": [
-        {
-          "name": "Ana G.",
-          "badge": "+$200 saved",
-          "text": "I finally see where my money goes"
-        },
-        {
-          "name": "Carlos M.",
-          "badge": "No surprises",
-          "text": "I improved my finances drastically"
-        },
-        {
-          "name": "Laura S.",
-          "badge": "+$150/mo",
-          "text": "A fundamental tool"
-        },
-        {
-          "name": "Juan P.",
-          "badge": "Full control",
-          "text": "Changed my financial life"
-        },
-        {
-          "name": "Diego R.",
-          "badge": "+$180/mo",
-          "text": "Highly recommended"
-        },
-        {
-          "name": "Sofia L.",
-          "badge": "100% Useful",
-          "text": "The best purchase I ever made"
-        }
-      ],
       "science": [
         {
           "title": "Behavioral Finance",
@@ -1813,7 +1610,7 @@
         "Efecty",
         "Transferencia"
       ],
-      "warranty": "14-Day Money-Back Guarantee",
+      "warranty": "7-day money-back guarantee",
       "faqs": [
         {
           "q": "When do I receive the template after paying?",
@@ -1829,7 +1626,7 @@
         },
         {
           "q": "Can I use it on mobile?",
-          "a": "Yes, it is 100% responsive and works on Excel Mobile or Google Sheets on your phone."
+          "a": "Compatibility depends on the version of Excel or Google Sheets you use."
         }
       ],
       "sectionTitles": {
@@ -1841,11 +1638,9 @@
         "previewMonthly": "Monthly View",
         "previewWeekly": "Weekly View",
         "previewDistribution": "Expense Distribution",
-        "transformations": "Transformations",
-        "testimonials": "Customer Reviews",
         "science": "Behavioral Science",
         "paymentMethods": "Payment Methods",
-        "warrantyDesc": "If you don't like it, we will refund your money.",
+        "warrantyDesc": "Check the refund policy for the commercial guarantee terms and deadline.",
         "faq": "Frequently Asked Questions",
         "ctaTitle": "Ready to Control Your Expenses?",
         "ctaDesc": "Start organizing your finances today with a simple and effective tool.",
@@ -1857,20 +1652,6 @@
         "title": "Habit Tracker",
         "subtitle": "Smart spreadsheet to build habits, measure progress, and achieve your goals. Be consistent with data."
       },
-      "stats": [
-        {
-          "label": "Rating",
-          "value": "4.9/5"
-        },
-        {
-          "label": "Habits Tracked",
-          "value": "+1.2k"
-        },
-        {
-          "label": "Active Users",
-          "value": "+850"
-        }
-      ],
       "features": [
         {
           "title": "Progress in %",
@@ -1958,38 +1739,6 @@
           "totalHabits": 1200
         }
       },
-      "testimonialsHabitos": [
-        {
-          "name": "María G.",
-          "metric": "127 days",
-          "text": "My longest streak ever"
-        },
-        {
-          "name": "Carlos R.",
-          "metric": "+3x Productivity",
-          "text": "Completely changed my routine"
-        },
-        {
-          "name": "Sofia L.",
-          "metric": "98% Consistency",
-          "text": "The best way to stay disciplined"
-        },
-        {
-          "name": "Andres M.",
-          "metric": "+5 Habits",
-          "text": "Now I have a solid routine"
-        },
-        {
-          "name": "Pablo D.",
-          "metric": "180 days",
-          "text": "Never thought I would make it"
-        },
-        {
-          "name": "Laura P.",
-          "metric": "100% January",
-          "text": "January was my best month"
-        }
-      ],
       "science": [
         {
           "title": "Based on Atomic Habits",
@@ -2039,7 +1788,6 @@
         "metricStreak": "Current Streak",
         "metricBestMonth": "Best Month",
         "metricTotal": "Total Logged",
-        "testimonials": "Customer Reviews",
         "science": "The Science Behind It",
         "pricingTitle": "Investment",
         "pricingDesc": "One-time payment, lifetime access",
@@ -2059,8 +1807,8 @@
       },
       "stats": [
         { "value": "10", "label": "AI apps" },
-        { "value": "100%", "label": "Built by me" },
-        { "value": "24/7", "label": "Direct support" }
+        { "value": "Designed by me", "label": "Development" },
+        { "value": "Direct", "label": "Contact for support" }
       ],
       "featured": {
         "badge": "Main App",
@@ -2075,7 +1823,7 @@
           "Daily goals and habits with smart copy",
           "Optional smartwatch integration",
           "Dynamic at-a-glance dashboard",
-          "Full privacy and offline functionality"
+          "Local or offline processing depends on the model, configuration and enabled integrations"
         ],
         "gallery": {
           "hint": "Use the arrows to see every screenshot",
@@ -2325,7 +2073,7 @@
       "useCases": [
         {
           "title": "Customer Service",
-          "desc": "Agents that answer FAQs, schedule appointments and resolve inquiries 24/7"
+          "desc": "Agents can answer FAQs, schedule appointments and handle inquiries based on configuration and service availability."
         },
         {
           "title": "Ecommerce",

@@ -174,11 +174,11 @@
       },
       {
         "title": "Venta de garaje en línea por Marketplace y MercadoLibre",
-        "desc": "Conoce mi modalidad de Publicación, gestión y optimización de productos en plataformas de venta online para que adquieras los tuyos completamente garantizados.",
+        "desc": "Conoce mi modalidad de publicación, gestión y optimización de productos en plataformas de venta online. Verifica las condiciones de cada publicación.",
         "cta": "Solicitar venta en línea"
       },
       {
-        "title": "Asesoría en creación de tu CV para que entres al trabajo de tus sueños",
+        "title": "Asesoría para crear y mejorar tu CV",
         "desc": "Diseño un currículum profesional para un CV estratégico, atractivo y optimizado para procesos de selección laboral, filtros avanzados ATS.",
         "cta": "Solicitar asesoría CV"
       }
@@ -485,9 +485,6 @@
   "faq": {
     "heading": "FAQ.",
     "subtitle": "Respuestas rápidas a las dudas más frecuentes.",
-    "reviewsHeading": "Reseñas de ",
-    "reviewsHighlight": "Clientes.",
-    "reviewsSubtitle": "Lo que dicen las personas con las que he trabajado.",
     "items": [
       {
         "q": "¿Con qué tecnologías se desarrollan las páginas web y cuánto tiempo toma?",
@@ -507,63 +504,6 @@
       }
     ]
   },
-  "reviews": {
-    "items": [
-      {
-        "name": "Pedro Martínez",
-        "role": "Propietario — Restaurante Local",
-        "text": "Desde que Juan Pablo me creó la página web, mi restaurante aparece en Google y los clientes llegan solos. El sitio es rápido, se ve profesional y hasta puedo actualizar el menú yo mismo. Mis reservas se duplicaron en el primer mes."
-      },
-      {
-        "name": "María González",
-        "role": "Emprendedora Digital — Tienda Online",
-        "text": "Juan Pablo hizo realidad mi sueño de tener una tienda en línea. Todo se ve increíble, es fácil de usar y mis clientes me dicen que la navegación es muy intuitiva. Mis ventas subieron mucho gracias a él."
-      },
-      {
-        "name": "Carlos Rodríguez",
-        "role": "Gerente de Marketing — Empresa Tech",
-        "text": "Trabajar con Juan fue un acierto total. Sus estrategias de marketing digital nos dieron mucho más alcance y conexión con nuestra audiencia. Las campañas que diseñó superaron todas nuestras expectativas en engagement y conversión."
-      },
-      {
-        "name": "Laura Sánchez",
-        "role": "Directora de Marketing — Startup Innovadora",
-        "text": "Juan Pablo transformó nuestra presencia en redes sociales. Su enfoque en video y contenido visual hizo que nuestras campañas destacaran. Los resultados en alcance y leads fueron increíbles desde la primera semana."
-      },
-      {
-        "name": "Sofia Ramírez",
-        "role": "Estudiante Universitaria",
-        "text": "Juan Pablo me ayudó con mi proyecto de grado y fue una experiencia excelente. Entregó todo a tiempo con la calidad académica que necesitaba. Obtuve una gran calificación y eso me ayudó a graduarme con honores. Muy recomendado."
-      },
-      {
-        "name": "Miguel Ángel",
-        "role": "Desarrollador Junior",
-        "text": "Las clases personalizadas de Juan Pablo fueron increíbles. Aprendí React y Python en pocas semanas con ejercicios prácticos sobre proyectos reales. El material y el certificado me ayudaron a conseguir mi primer empleo como desarrollador."
-      },
-      {
-        "name": "Roberto Silva",
-        "role": "Emprendedor — Venta Online",
-        "text": "Juan Pablo optimizó mi tienda en MercadoLibre y Facebook Marketplace. Sus estrategias de publicación y gestión de inventario multiplicaron mis ventas en el primer mes. Un verdadero experto en ventas digitales con resultados medibles."
-      },
-      {
-        "name": "Isabella Morales",
-        "role": "Profesional — Sector Corporativo",
-        "text": "Juan Pablo rediseñó mi CV profesional optimizado para filtros ATS. Su asesoría fue clave para conseguir el trabajo que quería. Me explicó cada cambio y el resultado habla solo: quedé preseleccionada en la primera ronda."
-      },
-      {
-        "name": "Andrés Torres",
-        "role": "Freelancer — Finanzas Personales",
-        "text": "La plantilla de control de gastos de Juan Pablo me ayudó a ordenar mis finanzas en cuestión de días. Los gráficos son súper intuitivos y la regla 50/30/20 me permitió ahorrar sin esfuerzo. La mejor inversión para mi productividad."
-      },
-      {
-        "name": "Felipe Herrera",
-        "role": "CEO — Startup Tecnológica",
-        "text": "Implementamos IA local con Juan Pablo y fue un antes y un después. Procesamos datos confidenciales sin enviarlos a la nube, sin suscripciones mensuales y con velocidad impresionante en nuestra propia GPU. Privacidad total y sin límites."
-      }
-    ],
-    "ariaLabel": "Ver reseña {{n}}",
-    "prevAria": "Reseña anterior",
-    "nextAria": "Siguiente reseña"
-  },
   "contact": {
     "buttonLabel": "Contáctame",
     "heading": "CONTACTAME\n",
@@ -582,6 +522,9 @@
     "formEmailPlaceholder": "tuemail@ejemplo.com",
     "formMessage": "MENSAJE",
     "formMessagePlaceholder": "Cuéntame tu idea o servicio que necesitas. Déjame tu WhatsApp ... Páginas web, marketing, automatizaciones con IA, apps inteligentes y mucho más.",
+    "privacyConsentPrefix": "He leído y acepto la",
+    "privacyConsentLink": "Política de Privacidad",
+    "privacyConsentSuffix": ".",
     "formSubmit": "ENVIAR MENSAJE",
     "formSubmitting": "Enviando...",
     "modalTitle": "¡Mensaje Enviado!",
@@ -744,7 +687,7 @@
         ]
       },
       "email_marketing": {
-        "text": "Campañas de email y SMS marketing con:\n\n• Segmentación de audiencias\n• Pruebas A/B para optimización\n• Automatización con EmailJS\n• Análisis de resultados\n• CRM integrado (HubSpot/Masivian)\n\nAumento de engagement garantizado.",
+        "text": "Las campañas de email y SMS pueden incluir:\n\n• Segmentación de audiencias\n• Pruebas A/B\n• Automatización con EmailJS\n• Análisis de resultados\n• Integraciones con CRM según disponibilidad\n\nLos resultados dependen de la audiencia, el contenido y las condiciones de cada campaña.",
         "options": [
           "digital_marketing",
           "data_analytics",
@@ -796,7 +739,7 @@
         ]
       },
       "online_sales": {
-        "text": "Venta de garaje en línea por Marketplace y MercadoLibre\nConoce mi modalidad de Publicación, gestión y optimización de productos en plataformas de venta online para que adquieras los tuyos completamente garantizados.\n\nExplorar tiendas y aprender a vender",
+        "text": "Publicación y gestión de productos en Marketplace y MercadoLibre\nConoce el proceso de publicación y optimización. Verifica las condiciones de cada publicación antes de comprar.\n\nExplorar perfiles y aprender a vender",
         "options": [
           "view_sales_page",
           "contact",
@@ -804,7 +747,7 @@
         ]
       },
       "cv_advice": {
-        "text": "Asesoría en creación de tu CV para que entres al trabajo de tus sueños\nCreo tu CV para que entres al trabajo de tus sueños\nDiseño un currículum profesional para un CV estratégico, atractivo y optimizado para procesos de selección laboral, filtros avanzados ATS.\n\nContáctame haciendo clic aquí",
+        "text": "Asesoría para crear y mejorar tu CV\nOrganizo tu experiencia y perfil en un currículum claro, considerando formatos legibles por sistemas ATS. La selección depende de cada proceso de contratación.\n\nContáctame haciendo clic aquí",
         "options": [
           "view_cv_page",
           "contact",
@@ -966,7 +909,7 @@
         ]
       },
       "maintenance": {
-        "text": "Planes de mantenimiento:\n\n• Básico: Actualizaciones menores\n• Premium: Soporte completo, backups\n• Anual: Descuento disponible\n\nGarantiza que tu sitio esté siempre actualizado.",
+        "text": "Los planes de mantenimiento pueden incluir:\n\n• Básico: Actualizaciones menores\n• Premium: Soporte y copias de seguridad\n• Anual: Consulta el precio vigente\n\nEl alcance y la frecuencia se acuerdan para cada proyecto.",
         "options": [
           "faq",
           "contact"
@@ -1060,7 +1003,7 @@
       },
       "apoyo-academico": {
         "title": "Apoyo Académico Universitario — Trabajos y Proyectos",
-        "description": "Apoyo profesional y confidencial en trabajos académicos, evaluaciones y proyectos universitarios. Calidad garantizada, entregas a tiempo. Servicio en Colombia y Latinoamérica.",
+        "description": "Orientación y apoyo en trabajos y proyectos académicos. El alcance, los plazos y las condiciones se acuerdan antes de iniciar.",
         "keywords": "apoyo académico Colombia, trabajos universitarios, proyectos académicos, ayuda tesis, evaluaciones universitarias, apoyo tareas Colombia"
       },
       "clases-programacion": {
@@ -1075,7 +1018,7 @@
       },
       "optimizacion-cv": {
         "title": "Optimización de CV — Hoja de Vida para Filtros ATS",
-        "description": "Diseño profesional de hojas de vida optimizadas para filtros ATS. Currículum estratégico para conseguir el trabajo de tus sueños. Servicio rápido y personalizado.",
+        "description": "Diseño y revisión de hojas de vida con atención a la legibilidad y a los formatos utilizados por sistemas de selección. Los resultados dependen de cada proceso de contratación.",
         "keywords": "optimización CV, hoja de vida profesional, currículum ATS, diseño CV Colombia, hoja de vida ejecutiva, búsqueda de empleo"
       },
       "plantilla-gastos": {
@@ -1108,11 +1051,11 @@
       },
       "quickStats": [
         {
-          "label": "100% Confidencial",
+          "label": "Tratamiento confidencial",
           "icon": "lock"
         },
         {
-          "label": "Calidad Garantizada",
+          "label": "Alcance acordado",
           "icon": "check"
         },
         {
@@ -1149,7 +1092,7 @@
         },
         {
           "title": "Entrega a tiempo",
-          "desc": "Cumplimiento garantizado en fechas acordadas"
+          "desc": "Fechas de entrega acordadas para cada proyecto"
         },
         {
           "title": "Confidencialidad",
@@ -1195,11 +1138,11 @@
       "guarantees": [
         {
           "title": "Confidencialidad",
-          "desc": "Tu privacidad es absoluta"
+          "desc": "Se acuerda el manejo de información antes de iniciar"
         },
         {
           "title": "Entregas a tiempo",
-          "desc": "Cumplimiento garantizado"
+          "desc": "Plazos definidos según el alcance acordado"
         },
         {
           "title": "Comunicación constante",
@@ -1224,20 +1167,6 @@
         "title": "Domina la programación con clases 1 a 1",
         "subtitle": "Aprende haciendo: clases prácticas, proyectos reales y acompañamiento continuo. Material y certificado incluidos"
       },
-      "stats": [
-        {
-          "label": "100% Personalizado",
-          "value": "100%"
-        },
-        {
-          "label": "Calificación",
-          "value": "5.0"
-        },
-        {
-          "label": "Estudiantes",
-          "value": "+50"
-        }
-      ],
       "featured": {
         "title": "Microsoft 365 - Excel Avanzado",
         "subtitle": "Especialidad destacada",
@@ -1343,18 +1272,14 @@
       "stores": [
         {
           "name": "MercadoLibre",
-          "reputation": "4.9/5 estrellas",
-          "sales": "+500 ventas",
-          "desc": "Reputación consolidada",
+          "desc": "Perfil y publicaciones en MercadoLibre",
           "cta": "Visitar Tienda",
           "url": "https://listado.mercadolibre.com.co/_CustId_458406036?item_id=MCO1405179747&category_id=MCO180874&seller_id=458406036&client=recoview-selleritems&recos_listing=true",
           "color": "#FFB100"
         },
         {
           "name": "Facebook Marketplace",
-          "reputation": "4.8/5 estrellas",
-          "sales": "Envío gratis",
-          "desc": "Trato directo local",
+          "desc": "Perfil y publicaciones en Facebook Marketplace",
           "cta": "Ver Tienda",
           "url": "https://www.facebook.com/marketplace/profile/100028152081570/",
           "color": "#1877F2"
@@ -1362,26 +1287,26 @@
       ],
       "whyUs": [
         {
-          "title": "Productos verificados",
-          "desc": "Calidad garantizada en cada venta"
+          "title": "Publicaciones externas",
+          "desc": "Consulta detalles y condiciones directamente en la plataforma."
         },
         {
-          "title": "Pagos seguros",
-          "desc": "Plataformas de pago confiables"
+          "title": "Condiciones de pago",
+          "desc": "Revisa las opciones y condiciones que informa cada plataforma."
         },
         {
-          "title": "Envíos confiables",
-          "desc": "Logística y empaque profesional"
+          "title": "Envíos",
+          "desc": "La disponibilidad y el costo dependen de cada publicación."
         },
         {
-          "title": "Atención 24/7",
-          "desc": "Soporte directo con clientes"
+          "title": "Consultas",
+          "desc": "Escríbeme para consultar disponibilidad y detalles."
         }
       ],
       "ctas": [
         {
           "label": "Compra en Línea",
-          "desc": "Explora el catálogo y compra directo con envío seguro.",
+          "desc": "Consulta publicaciones, medios de pago y opciones de envío en la plataforma.",
           "icon": "cart",
           "action": "buyOnline"
         },
@@ -1398,50 +1323,11 @@
           "action": "learn"
         }
       ],
-      "testimonials": [
-        {
-          "name": "María González",
-          "role": "Estudiante",
-          "rating": 5,
-          "text": "Excelente servicio, muy profesional"
-        },
-        {
-          "name": "Sofia Ramírez",
-          "role": "Emprendedora",
-          "rating": 5,
-          "text": "Me ayudó a crecer mi negocio en línea"
-        },
-        {
-          "name": "Carlos Rodríguez",
-          "role": "Ingeniero",
-          "rating": 5,
-          "text": "Gracias a Juan mis ventas se dispararon en MercadoLibre"
-        },
-        {
-          "name": "Miguel Ángel",
-          "role": "Vendedor",
-          "rating": 5,
-          "text": "Mi negocio se potenció y ahora tengo más clientes"
-        },
-        {
-          "name": "Ana López",
-          "role": "Profesional",
-          "rating": 5,
-          "text": "Ahora soy el vendedor número 1 en mi categoría"
-        },
-        {
-          "name": "Roberto Silva",
-          "role": "Estudiante Virtual",
-          "rating": 5,
-          "text": "Servicio confiable y de calidad"
-        }
-      ],
       "sectionTitles": {
         "heroButton": "Conectar con mis Tiendas",
-        "storesTitle": "Tiendas Verificadas",
-        "storesDesc": "Compra con confianza en plataformas consolidadas con alta reputación",
+        "storesTitle": "Perfiles y publicaciones",
+        "storesDesc": "Los enlaces llevan a perfiles externos. Verifica allí la publicación, el vendedor y las condiciones de compra.",
         "whyUs": "Por qué elegirnos",
-        "testimonials": "Lo que dicen nuestros clientes",
         "nextStepTitle": "Tu próximo paso",
         "nextStepDesc": "Elige cómo quieres comenzar tu experiencia de compra",
         "ctaStart": "Empezar",
@@ -1499,7 +1385,7 @@
         "pricingDesc": "Incluye diseño profesional, contenido optimizado, análisis ATS y recomendaciones de presentación",
         "pricingButton": "Reservar Ahora",
         "trustTitle": "Garantía de satisfacción",
-        "trustConfidencial": "100% Confidencial",
+        "trustConfidencial": "Tratamiento confidencial",
         "trustRevisiones": "Revisiones ilimitadas",
         "trustSoporte": "Soporte continuo",
         "processTitle": "Cómo funciona",
@@ -1510,19 +1396,18 @@
         "processStep3": "Entrega y Soporte",
         "processStep3Desc": "Recibes tu CV optimizado con recomendaciones de presentación",
         "ctaTitle": "¿Listo para conseguir esa entrevista?",
-        "ctaDesc": "Invierte en tu futuro profesional. Oferta especial disponible por tiempo limitado.",
+        "ctaDesc": "Revisa el alcance y las condiciones del servicio antes de solicitar una propuesta.",
         "ctaButton": "Solicitar Optimización"
       }
     },
     "plantillaGastos": {
       "hero": {
-        "title": "Domina tus finanzas en 5 min/día",
-        "subtitle": "Plantilla Excel profesional para control de gastos personales. Más de 330 personas ya la usan"
+        "title": "Organiza tus finanzas personales",
+        "subtitle": "Plantilla Excel para registrar gastos y consultar resúmenes de tu presupuesto."
       },
       "pricing": {
         "colombia": "19.000 COP",
-        "international": "$7 USD",
-        "urgency": "37 personas viendo esto ahora"
+        "international": "$7 USD"
       },
       "features": [
         {
@@ -1625,56 +1510,6 @@
           }
         ]
       },
-      "transformations": [
-        {
-          "metric": "$1.200 USA",
-          "desc": "Ahorro promedio de nuestros usuarios"
-        },
-        {
-          "metric": "100%",
-          "desc": "Control total de tus gastos"
-        },
-        {
-          "metric": "7 días",
-          "desc": "Tiempo promedio para notar cambio"
-        },
-        {
-          "metric": "95%",
-          "desc": "De usuarios recomendarían esta plantilla"
-        }
-      ],
-      "testimonialsGastos": [
-        {
-          "name": "Ana G.",
-          "badge": "+$200 ahorrado",
-          "text": "Finalmente veo dónde va mi dinero"
-        },
-        {
-          "name": "Carlos M.",
-          "badge": "Sin sorpresas",
-          "text": "He mejorado mis finanzas drasticamente"
-        },
-        {
-          "name": "Laura S.",
-          "badge": "+$150/mes",
-          "text": "Herramienta fundamental"
-        },
-        {
-          "name": "Juan P.",
-          "badge": "Control total",
-          "text": "Cambió mi vida financiera"
-        },
-        {
-          "name": "Diego R.",
-          "badge": "+$180/mes",
-          "text": "Súper recomendado"
-        },
-        {
-          "name": "Sofía L.",
-          "badge": "100% Útil",
-          "text": "La mejor compra que hice"
-        }
-      ],
       "science": [
         {
           "title": "Finanzas Conductuales",
@@ -1716,7 +1551,7 @@
         },
         {
           "q": "¿Puedo usarla en móvil?",
-          "a": "Sí, es 100% responsive y funciona en Excel Mobile o Google Sheets en tu teléfono."
+          "a": "La compatibilidad depende de la aplicación y versión de Excel o Google Sheets que utilices."
         }
       ],
       "sectionTitles": {
@@ -1728,36 +1563,20 @@
         "previewMonthly": "Vista Mensual",
         "previewWeekly": "Progreso Semanal",
         "previewDistribution": "Regla 50/30/20",
-        "transformations": "Transformaciones reales",
-        "testimonials": "Lo que dicen nuestros usuarios",
         "science": "¿Por qué funciona?",
         "paymentMethods": "Métodos de pago",
-        "warrantyDesc": "Compra con total confianza. Si no te convence, reembolso inmediato.",
+        "warrantyDesc": "Consulta las condiciones y el plazo de la garantía comercial en la política de reembolsos.",
         "faq": "Preguntas frecuentes",
         "ctaTitle": "Domina tus finanzas hoy",
-        "ctaDesc": "Únete a más de 330 personas que ya controlan sus gastos y ahorran más cada mes",
+        "ctaDesc": "Revisa las funciones, el precio y las condiciones antes de solicitar la plantilla.",
         "ctaButton": "Comprar Plantilla de Gastos"
       }
     },
     "plantillaHabitos": {
       "hero": {
         "title": "Rastreo de Hábitos - Sigue tu Progreso Diario",
-        "subtitle": "Plantilla interactiva para monitorear tus hábitos con gráficos visuales y rachas. Construye consistencia en 66 días"
+        "subtitle": "Plantilla interactiva para registrar hábitos y consultar gráficos de progreso y rachas."
       },
-      "stats": [
-        {
-          "label": "Calificación",
-          "value": "4.9/5"
-        },
-        {
-          "label": "Hábitos Rastreados",
-          "value": "+1.2k"
-        },
-        {
-          "label": "Usuarios Activos",
-          "value": "+850"
-        }
-      ],
       "features": [
         {
           "title": "Progreso en %",
@@ -1845,38 +1664,6 @@
           "totalHabits": 1200
         }
       },
-      "testimonialsHabitos": [
-        {
-          "name": "María G.",
-          "metric": "127 días",
-          "text": "Mi racha más larga jamás alcanzada"
-        },
-        {
-          "name": "Carlos R.",
-          "metric": "+3x Productividad",
-          "text": "Cambió mi rutina completamente"
-        },
-        {
-          "name": "Sofia L.",
-          "metric": "98% Consistencia",
-          "text": "Lo mejor para mantener disciplina"
-        },
-        {
-          "name": "Andrés M.",
-          "metric": "+5 Hábitos",
-          "text": "Ahora tengo rutina sólida"
-        },
-        {
-          "name": "Pablo D.",
-          "metric": "180 días",
-          "text": "Nunca creí que lo lograría"
-        },
-        {
-          "name": "Laura P.",
-          "metric": "100% Enero",
-          "text": "Enero fue mi mejor mes"
-        }
-      ],
       "science": [
         {
           "title": "Basado en Hábitos Atómicos",
@@ -1926,14 +1713,13 @@
         "metricStreak": "Racha actual",
         "metricBestMonth": "Mejor mes",
         "metricTotal": "Total completados",
-        "testimonials": "Historias de éxito",
         "science": "Basado en ciencia",
         "pricingTitle": "Precio especial",
-        "pricingDesc": "Acceso inmediato. Sin suscripción. Tuyo para siempre.",
+        "pricingDesc": "Consulta las condiciones de acceso y uso antes de solicitar la plantilla.",
         "pricingButton": "Comprar Plantilla de Hábitos",
         "faq": "Preguntas frecuentes",
         "ctaTitle": "Empieza tu racha hoy",
-        "ctaDesc": "Únete a cientos de personas construyendo hábitos duraderos. La racha más larga comienza con un solo checkmark.",
+        "ctaDesc": "Registra hábitos y revisa tu propio progreso con la plantilla.",
         "ctaButton": "Obtener Plantilla Ahora"
       }
     },
@@ -1946,8 +1732,8 @@
       },
       "stats": [
         { "value": "10", "label": "Apps con IA" },
-        { "value": "100%", "label": "Hechas por mí" },
-        { "value": "24/7", "label": "Soporte directo" }
+        { "value": "Diseñadas por mí", "label": "Desarrollo" },
+        { "value": "Directo", "label": "Soporte por contacto" }
       ],
       "featured": {
         "badge": "App Principal",
@@ -1962,7 +1748,7 @@
           "Metas y hábitos diarios con copia inteligente",
           "Integración opcional con reloj inteligente",
           "Dashboard dinámico de un solo vistazo",
-          "Privacidad total y funcionamiento offline"
+          "Procesamiento local u offline según el modelo, la configuración y las integraciones activas"
         ],
         "gallery": {
           "hint": "Toca las flechas para ver todas las capturas",
@@ -2165,7 +1951,7 @@
     "iaLocal": {
       "hero": {
         "title": "Automatización con Agentes de IA",
-        "subtitle": "Diseño e implementación de agentes inteligentes para WhatsApp, web, ecommerce y más. Soluciones 100% personalizadas según las necesidades de tu negocio."
+        "subtitle": "Diseño e implementación de agentes inteligentes para WhatsApp, web y ecommerce, con alcance definido según las necesidades de cada negocio."
       },
       "strengths": [
         {
@@ -2212,7 +1998,7 @@
       "useCases": [
         {
           "title": "Atención al Cliente",
-          "desc": "Agentes que responden preguntas frecuentes, agendan citas y resuelven consultas 24/7"
+          "desc": "Agentes que pueden responder preguntas frecuentes, agendar citas y atender consultas según su configuración y disponibilidad."
         },
         {
           "title": "Ecommerce",

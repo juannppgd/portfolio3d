@@ -100,7 +100,7 @@ export default function IaAppsPage() {
   }, [nextShot, prevShot])
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-28 md:pt-32 pb-10 md:pb-14 overflow-hidden">
         <div

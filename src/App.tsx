@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
@@ -16,16 +16,10 @@ import {
   faqPageSchema,
   itemListSchema,
 } from './data/schema'
-import { GA_ID, SITE_URL } from './lib/constants'
-
-function useGtagPageview() {
-  const location = useLocation()
-  useEffect(() => {
-    if (typeof window.gtag === 'function') {
-      window.gtag('config', GA_ID, { page_path: location.pathname + location.search })
-    }
-  }, [location])
-}
+import { SITE_URL } from './lib/constants'
+import CookieBanner from './components/CookieBanner'
+import { ConsentProvider, useConsent } from './context/ConsentContext'
+import type { ContactFormData } from './sections/ContactSection'
 
 const MarqueeSection = lazy(() => import('./sections/MarqueeSection'))
 const AboutSection = lazy(() => import('./sections/AboutSection'))
@@ -46,8 +40,8 @@ const IaAppsPage = lazy(() => import('./pages/IaAppsPage'))
 const Page404 = lazy(() => import('./pages/Page404'))
 const Chatbot = lazy(() => import('./components/Chatbot'))
 const ShareModal = lazy(() => import('./components/ShareModal'))
-
-type Page = 'home' | 'apoyo-academico' | 'clases-programacion' | 'ventas-online' | 'optimizacion-cv' | 'plantilla-gastos' | 'plantilla-habitos' | 'ia-local' | 'ia-apps'
+const LegalPage = lazy(() => import('./pages/LegalPage'))
+type Page = 'home' | 'apoyo-academico' | 'clases-programacion' | 'ventas-online' | 'optimizacion-cv' | 'plantilla-gastos' | 'plantilla-habitos' | 'ia-local' | 'ia-apps' | 'privacidad' | 'politica-de-cookies' | 'terminos-y-condiciones' | 'reembolsos'
 
 function SectionFallback() {
   return <div className="h-32" />
@@ -114,12 +108,15 @@ function PageSEO({ page }: { page: Page }) {
   )
 }
 
-function HomePage({ onShareClick }: { onShareClick?: () => void }) {
-  const navigate = useNavigate()
+interface HomePageProps {
+  contactFormData: ContactFormData
+  setContactFormData: Dispatch<SetStateAction<ContactFormData>>
+  privacyAccepted: boolean
+  setPrivacyAccepted: Dispatch<SetStateAction<boolean>>
+}
+
+function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPrivacyAccepted }: HomePageProps) {
   const location = useLocation()
-  const scrollToSection = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }, [])
 
   useEffect(() => {
     const state = location.state as Record<string, string> | null
@@ -132,14 +129,22 @@ function HomePage({ onShareClick }: { onShareClick?: () => void }) {
 
   return (
     <>
-      <HeroSection />
-      <Suspense fallback={<SectionFallback />}><MarqueeSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><AboutSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><ServicesSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><KnowledgeSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><FaqSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><ContactSection /></Suspense>
-      <Suspense fallback={<SectionFallback />}><Footer onShareClick={onShareClick} /></Suspense>
+      <main id="main-content">
+        <HeroSection />
+        <Suspense fallback={<SectionFallback />}><MarqueeSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><AboutSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><ServicesSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><KnowledgeSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}><FaqSection /></Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <ContactSection
+            formData={contactFormData}
+            setFormData={setContactFormData}
+            privacyAccepted={privacyAccepted}
+            setPrivacyAccepted={setPrivacyAccepted}
+          />
+        </Suspense>
+      </main>
     </>
   )
 }
@@ -150,8 +155,22 @@ function AppShell() {
   const { t } = useTranslation()
   const page = location.pathname === '/' ? 'home' : location.pathname.slice(1) as Page
   const [showShareModal, setShowShareModal] = useState(false)
+  const [contactFormData, setContactFormData] = useState<ContactFormData>({ name: '', email: '', message: '' })
+  const [privacyAccepted, setPrivacyAccepted] = useState(false)
+  const { analyticsReady, openSettings } = useConsent()
 
-  useGtagPageview()
+  useEffect(() => {
+    if (analyticsReady && typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: location.pathname + location.search,
+        page_title: document.title,
+      })
+    }
+  }, [analyticsReady, location.pathname, location.search])
+
+  useEffect(() => {
+    if (!location.state?.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [location.pathname])
 
   const scrollToSection = useCallback((id: string) => {
     if (location.pathname !== '/') {
@@ -168,9 +187,18 @@ function AppShell() {
       </a>
       <PageSEO page={page} />
       <Navbar currentPage={page} />
-      <main id="main-content">
-        <Routes>
-          <Route path="/" element={<HomePage onShareClick={() => setShowShareModal(true)} />} />
+      <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                contactFormData={contactFormData}
+                setContactFormData={setContactFormData}
+                privacyAccepted={privacyAccepted}
+                setPrivacyAccepted={setPrivacyAccepted}
+              />
+            }
+          />
           <Route path="/apoyo-academico" element={<Suspense fallback={<LoadingScreen />}><ApoyoAcademicoPage /></Suspense>} />
           <Route path="/clases-programacion" element={<Suspense fallback={<LoadingScreen />}><ClasesProgramacionPage /></Suspense>} />
           <Route path="/ventas-online" element={<Suspense fallback={<LoadingScreen />}><VentasOnlinePage /></Suspense>} />
@@ -180,9 +208,19 @@ function AppShell() {
           <Route path="/ia-local" element={<Suspense fallback={<LoadingScreen />}><IaLocalPage /></Suspense>} />
           <Route path="/recomp-app" element={<Navigate to="/ia-apps" replace />} />
           <Route path="/ia-apps" element={<Suspense fallback={<LoadingScreen />}><IaAppsPage /></Suspense>} />
+          <Route path="/privacidad" element={<Suspense fallback={<LoadingScreen />}><LegalPage /></Suspense>} />
+          <Route path="/politica-de-cookies" element={<Suspense fallback={<LoadingScreen />}><LegalPage /></Suspense>} />
+          <Route path="/terminos-y-condiciones" element={<Suspense fallback={<LoadingScreen />}><LegalPage /></Suspense>} />
+          <Route path="/reembolsos" element={<Suspense fallback={<LoadingScreen />}><LegalPage /></Suspense>} />
           <Route path="*" element={<Suspense fallback={<LoadingScreen />}><Page404 /></Suspense>} />
-        </Routes>
-      </main>
+      </Routes>
+      <Suspense fallback={null}>
+        <Footer
+          onShareClick={() => setShowShareModal(true)}
+          onCookieSettingsClick={openSettings}
+        />
+      </Suspense>
+      <CookieBanner />
       <Suspense fallback={null}>
         <Chatbot
           onShare={() => setShowShareModal(true)}
@@ -203,7 +241,9 @@ export default function App() {
     <HelmetProvider>
       <ThemeProvider>
         <BrowserRouter>
-          <AppShell />
+          <ConsentProvider>
+            <AppShell />
+          </ConsentProvider>
         </BrowserRouter>
       </ThemeProvider>
     </HelmetProvider>

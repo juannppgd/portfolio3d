@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useState, useCallback, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
+import { useDialogFocus } from '../hooks/useDialogFocus'
 import FadeIn from '../components/FadeIn'
 import { EMAILJS, CONTACT_EMAIL, SOCIAL } from '../lib/constants'
 
@@ -16,24 +18,31 @@ const validateEmail = (email: string) => {
   return re.test(email)
 }
 
-export default function ContactSection() {
+export interface ContactFormData {
+  name: string
+  email: string
+  message: string
+}
+
+interface ContactSectionProps {
+  formData: ContactFormData
+  setFormData: Dispatch<SetStateAction<ContactFormData>>
+  privacyAccepted: boolean
+  setPrivacyAccepted: Dispatch<SetStateAction<boolean>>
+}
+
+export default function ContactSection({
+  formData,
+  setFormData,
+  privacyAccepted,
+  setPrivacyAccepted,
+}: ContactSectionProps) {
   const { t } = useTranslation()
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const modalRefC = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!showModal) return
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowModal(false)
-    }
-    document.addEventListener('keydown', handleKey)
-    modalRefC.current?.focus()
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [showModal])
+  const modalRefC = useDialogFocus<HTMLDivElement>(showModal, () => setShowModal(false))
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -43,6 +52,7 @@ export default function ContactSection() {
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!privacyAccepted) return
 
     const form = e.currentTarget as HTMLFormElement
     const honeypot = (form.querySelector<HTMLInputElement>('input[name="honeypot"]')?.value ?? '')
@@ -62,7 +72,7 @@ export default function ContactSection() {
     try {
       const emailjs = await import('@emailjs/browser')
 
-      await Promise.allSettled([
+      await Promise.all([
         emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_AUTO_REPLY, {
           to_email: formData.email,
           from_name: 'Juan Pablo',
@@ -85,7 +95,7 @@ export default function ContactSection() {
     } finally {
       setIsSubmitting(false)
     }
-  }, [formData, t])
+  }, [formData, privacyAccepted, t])
 
   return (
     <>
@@ -191,9 +201,9 @@ export default function ContactSection() {
 
             <div>
               <FadeIn y={15}>
-                <span className="font-syne font-bold uppercase tracking-tight block mb-6" style={{ fontSize: 'clamp(18px,1.8vw,22px)', color: 'var(--white)' }}>
+                <h3 className="font-syne font-bold uppercase tracking-tight block mb-6" style={{ fontSize: 'clamp(18px,1.8vw,22px)', color: 'var(--white)' }}>
                   {t('contact.formTitle')}
-                </span>
+                </h3>
               </FadeIn>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -201,14 +211,17 @@ export default function ContactSection() {
 
                 <FadeIn y={10}>
                   <div>
-                    <label className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
+                    <label htmlFor="contact-name" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
                       {t('contact.formName')}
                     </label>
                     <input
                       type="text"
+                      id="contact-name"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder={t('contact.formNamePlaceholder')}
                       className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200"
                       style={{
@@ -219,6 +232,8 @@ export default function ContactSection() {
                     />
                     {errors.name && (
                       <motion.p
+                        id="contact-name-error"
+                        role="alert"
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="font-mono text-[11px] mt-1.5"
@@ -232,14 +247,17 @@ export default function ContactSection() {
 
                 <FadeIn y={10} delay={0.05}>
                   <div>
-                    <label className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
+                    <label htmlFor="contact-email" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
                       {t('contact.formEmail')}
                     </label>
                     <input
                       type="email"
+                      id="contact-email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder={t('contact.formEmailPlaceholder')}
                       className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200"
                       style={{
@@ -250,6 +268,8 @@ export default function ContactSection() {
                     />
                     {errors.email && (
                       <motion.p
+                        id="contact-email-error"
+                        role="alert"
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="font-mono text-[11px] mt-1.5"
@@ -263,13 +283,16 @@ export default function ContactSection() {
 
                 <FadeIn y={10} delay={0.1}>
                   <div>
-                    <label className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
+                    <label htmlFor="contact-message" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
                       {t('contact.formMessage')}
                     </label>
                     <textarea
                       name="message"
+                      id="contact-message"
                       value={formData.message}
                       onChange={handleChange}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       rows={5}
                       placeholder={t('contact.formMessagePlaceholder')}
                       className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none resize-none transition-colors duration-200"
@@ -281,6 +304,8 @@ export default function ContactSection() {
                     />
                     {errors.message && (
                       <motion.p
+                        id="contact-message-error"
+                        role="alert"
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="font-mono text-[11px] mt-1.5"
@@ -294,6 +319,7 @@ export default function ContactSection() {
 
                 {submitError && (
                   <motion.p
+                    role="alert"
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="font-mono text-xs text-center"
@@ -303,10 +329,25 @@ export default function ContactSection() {
                   </motion.p>
                 )}
 
+                <label htmlFor="contact-privacy-consent" className="flex items-start gap-2.5 font-mono text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  <input
+                    id="contact-privacy-consent"
+                    type="checkbox"
+                    required
+                    checked={privacyAccepted}
+                    onChange={(event) => setPrivacyAccepted(event.target.checked)}
+                    className="privacy-checkbox mt-0.5"
+                  />
+                  <span>
+                    {t('contact.privacyConsentPrefix')} <Link to="/privacidad" state={{ returnToContact: true }} className="font-bold underline decoration-[var(--accent)] decoration-2 underline-offset-2">{t('contact.privacyConsentLink')}</Link>
+                    {t('contact.privacyConsentSuffix')}
+                  </span>
+                </label>
+
                 <FadeIn y={10} delay={0.15}>
                   <motion.button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !privacyAccepted}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="w-full font-syne font-bold text-xs tracking-widest uppercase px-8 py-4 rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none"

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaFacebook, FaWhatsapp, FaTelegram } from 'react-icons/fa'
 import { SITE_URL } from '../lib/constants'
+import { useDialogFocus } from '../hooks/useDialogFocus'
 
 interface ShareModalProps {
   isOpen: boolean
@@ -12,17 +13,7 @@ interface ShareModalProps {
 export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
-  const modalRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!isOpen) return
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', handleKey)
-    modalRef.current?.focus()
-    return () => document.removeEventListener('keydown', handleKey)
-  }, [isOpen, onClose])
+  const modalRef = useDialogFocus<HTMLDivElement>(isOpen, onClose)
 
   const url = SITE_URL + '/'
   const title = 'Juan Pablo Portfolio'

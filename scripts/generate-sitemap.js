@@ -5,6 +5,12 @@ const ROOT = path.resolve(process.cwd())
 const seoFile = path.join(ROOT, 'src', 'data', 'pageSeo.ts')
 const outputFile = path.join(ROOT, 'public', 'sitemap.xml')
 const SITE_URL = process.env.VITE_SITE_URL || 'https://juanpablogd.com'
+const LEGAL_PATHS = [
+  '/privacidad',
+  '/politica-de-cookies',
+  '/terminos-y-condiciones',
+  '/reembolsos',
+]
 
 const source = fs.readFileSync(seoFile, 'utf8')
 const paths = Array.from(source.matchAll(/path\s*:\s*['\"]([^'\"]+)['\"]/g))
@@ -14,6 +20,10 @@ const paths = Array.from(source.matchAll(/path\s*:\s*['\"]([^'\"]+)['\"]/g))
     if (!unique.includes(path)) unique.push(path)
     return unique
   }, [])
+
+for (const legalPath of LEGAL_PATHS) {
+  if (!paths.includes(legalPath)) paths.push(legalPath)
+}
 
 if (!paths.includes('/')) {
   paths.unshift('/')

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { WHATSAPP_USERNAME, CONTACT_EMAIL, SOCIAL } from '../lib/constants'
+import { useDialogFocus } from '../hooks/useDialogFocus'
 
 type Page = 'home' | 'apoyo-academico' | 'clases-programacion' | 'ventas-online' | 'optimizacion-cv' | 'plantilla-gastos' | 'plantilla-habitos' | 'ia-local' | 'ia-apps'
 
@@ -120,6 +121,8 @@ export default function Chatbot({
   const [isOpen, setIsOpen] = useState(forceOpen)
   const [messages, setMessages] = useState<Message[]>([])
   const [isLoading, setIsLoading] = useState(false)
+  const closeChat = useCallback(() => setIsOpen(false), [])
+  const panelRef = useDialogFocus<HTMLDivElement>(isOpen, closeChat)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const initialized = useRef(false)
@@ -235,27 +238,27 @@ export default function Chatbot({
 
   return (
     <>
-      {!isOpen && (
-        <motion.button
+      <motion.button
           variants={floatingVariants}
           initial="initial"
           animate="animate"
           exit="exit"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 p-3 md:p-4 rounded-full shadow-2xl"
+          className={`${isOpen ? 'pointer-events-none opacity-0' : ''} fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 p-3 md:p-4 rounded-full shadow-2xl`}
           style={{
             background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
             color: 'var(--on-accent)',
           }}
           aria-label={t('chatbot.ariaOpen')}
+          aria-hidden={isOpen}
+          tabIndex={isOpen ? -1 : undefined}
         >
           <BotIcon />
           <span
             className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border-2 animate-pulse"
             style={{ background: '#10B981', borderColor: 'var(--bg)' }}
           />
-        </motion.button>
-      )}
+      </motion.button>
 
       <AnimatePresence>
         {isOpen && (
@@ -269,6 +272,7 @@ export default function Chatbot({
             />
 
             <motion.div
+              ref={panelRef}
               variants={panelVariants}
               initial="hidden"
               animate="visible"
@@ -276,6 +280,10 @@ export default function Chatbot({
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               className="fixed inset-x-0 bottom-0 md:bottom-6 md:right-6 md:left-auto w-full md:w-[400px] h-[85vh] md:h-[600px] md:max-h-[85vh] z-50 flex flex-col overflow-hidden rounded-t-3xl md:rounded-2xl shadow-2xl"
               style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t('chatbot.title')}
+              tabIndex={-1}
             >
               <div
                 className="flex items-center justify-between p-4 md:p-5"
@@ -303,7 +311,7 @@ export default function Chatbot({
                 </div>
                 <motion.button
                   whileTap={{ scale: 0.9 }}
-                  onClick={() => setIsOpen(false)}
+                  onClick={closeChat}
                   className="p-2 rounded-lg flex-shrink-0"
                   style={{ color: 'var(--muted)' }}
                   aria-label={t('chatbot.ariaClose')}

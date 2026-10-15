@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -17,6 +17,10 @@ type Page =
   | 'plantilla-habitos'
   | 'ia-local'
   | 'ia-apps'
+  | 'privacidad'
+  | 'politica-de-cookies'
+  | 'terminos-y-condiciones'
+  | 'reembolsos'
 
 interface NavbarProps {
   currentPage: Page
@@ -32,6 +36,7 @@ const linkKeys = [
 
 export default function Navbar({ currentPage }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const { theme }      = useTheme()
   const activeSection  = useActiveSection()
   const navigate       = useNavigate()
@@ -42,6 +47,18 @@ export default function Navbar({ currentPage }: NavbarProps) {
   useEffect(() => {
     document.documentElement.lang = i18n.language?.startsWith('en') ? 'en' : 'es'
   }, [i18n.language])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [menuOpen])
 
   // ── Helpers ──────────────────────────────────────────────────────────────
   const scrollTo = (id: string) => {
@@ -162,6 +179,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Hamburger — solo mobile */}
             <button
+              ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
               className="min-[990px]:hidden flex flex-col justify-center items-center gap-[5px] p-2 -mr-1
                          focus-visible:outline-none rounded"

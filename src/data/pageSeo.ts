@@ -14,7 +14,7 @@ export const PAGE_META: Record<string, {
   },
   'apoyo-academico': {
     title: 'Apoyo Académico Universitario — Trabajos y Proyectos',
-    description: 'Apoyo profesional y confidencial en trabajos académicos, evaluaciones y proyectos universitarios. Calidad garantizada, entregas a tiempo. Servicio en Colombia y Latinoamérica.',
+    description: 'Orientación y apoyo en trabajos y proyectos académicos. El alcance, los plazos y las condiciones se acuerdan antes de iniciar.',
     keywords: 'apoyo académico Colombia, trabajos universitarios, proyectos académicos, ayuda tesis, evaluaciones universitarias, apoyo tareas Colombia',
     path: '/apoyo-academico',
   },
@@ -32,7 +32,7 @@ export const PAGE_META: Record<string, {
   },
   'optimizacion-cv': {
     title: 'Optimización de CV — Hoja de Vida para Filtros ATS',
-    description: 'Diseño profesional de hojas de vida optimizadas para filtros ATS. Currículum estratégico para conseguir el trabajo de tus sueños. Servicio rápido y personalizado.',
+    description: 'Diseño y revisión de hojas de vida con atención a la legibilidad y a los formatos utilizados por sistemas de selección. Los resultados dependen de cada proceso de contratación.',
     keywords: 'optimización CV, hoja de vida profesional, currículum ATS, diseño CV Colombia, hoja de vida ejecutiva, búsqueda de empleo',
     path: '/optimizacion-cv',
   },
@@ -44,7 +44,7 @@ export const PAGE_META: Record<string, {
   },
   'plantilla-habitos': {
     title: 'Plantilla Excel Rastreo de Hábitos — Productividad 2026',
-    description: 'Plantilla Excel para rastrear hábitos diarios con gráficos dinámicos, rachas y análisis inteligente. Incrementa tu productividad. Sólo $7 USD / 19.000 COP. Acceso inmediato.',
+    description: 'Plantilla Excel para registrar hábitos diarios con gráficos y seguimiento de rachas. Consulta las condiciones de acceso antes de solicitarla.',
     keywords: 'plantilla hábitos Excel, rastreador hábitos, productividad personal, gestión hábitos diarios, Excel productividad, plantilla 2026',
     path: '/plantilla-habitos',
   },

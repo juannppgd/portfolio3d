@@ -12,7 +12,7 @@ export default function PlantillaHabitosPage() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
         <div
@@ -37,28 +37,6 @@ export default function PlantillaHabitosPage() {
             >
               {data.hero.subtitle}
             </p>
-          </FadeIn>
-
-          {/* Stats */}
-          <FadeIn delay={0.2}>
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 mb-8 md:mb-12 max-w-2xl mx-auto">
-              {data.stats.map((stat: { value: string; label: string }, i: number) => (
-                <div key={i} className="text-center">
-                  <div
-                    className="font-syne font-black mb-1 md:mb-2"
-                    style={{ fontSize: 'clamp(20px,3vw,40px)', color: 'var(--accent)' }}
-                  >
-                    {stat.value}
-                  </div>
-                  <p
-                    className="font-mono text-[10px] sm:text-xs md:text-sm tracking-tight uppercase leading-tight"
-                    style={{ color: 'var(--muted)' }}
-                  >
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
           </FadeIn>
 
           <FadeIn delay={0.3}>
@@ -240,62 +218,6 @@ export default function PlantillaHabitosPage() {
               </div>
             </div>
           </FadeIn>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section
-        className="px-6 md:px-12 py-20 md:py-24"
-        style={{
-          background: 'var(--surface)',
-          borderTop: '1px solid var(--border)',
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
-            >
-              {data.sectionTitles.testimonials}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {data.testimonialsHabitos.map((testimonial: { name: string; metric: string; text: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
-                <div
-                  className="p-6 md:p-8 rounded-2xl"
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <p
-                      className="font-syne font-bold text-lg"
-                      style={{ color: 'var(--white)' }}
-                    >
-                      {testimonial.name}
-                    </p>
-                    <span
-                      className="px-3 py-1 rounded-full text-xs font-mono tracking-tight"
-                      style={{ background: 'rgba(79,127,255,0.12)', color: 'var(--accent2)' }}
-                    >
-                      {testimonial.metric}
-                    </span>
-                  </div>
-                  <p
-                    className="font-mono text-sm leading-relaxed"
-                    style={{ color: 'var(--text)' }}
-                  >
-                    "{testimonial.text}"
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
         </div>
       </section>
 

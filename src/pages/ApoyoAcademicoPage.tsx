@@ -17,7 +17,7 @@ export default function ApoyoAcademicoPage() {
     sectionTitles: t('servicePages.apoyoAcademico.sectionTitles', { returnObjects: true }) as Record<string, string>,
   }
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
         {/* Gradient background */}

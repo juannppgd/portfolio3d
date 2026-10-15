@@ -25,7 +25,6 @@ export default function ClasesProgramacionPage() {
   const { t } = useTranslation()
   const data = {
     hero: { title: t('servicePages.clasesProgramacion.hero.title'), subtitle: t('servicePages.clasesProgramacion.hero.subtitle') },
-    stats: t('servicePages.clasesProgramacion.stats', { returnObjects: true }) as { label: string; value: string }[],
     featured: {
       title: t('servicePages.clasesProgramacion.featured.title'),
       subtitle: t('servicePages.clasesProgramacion.featured.subtitle'),
@@ -40,7 +39,7 @@ export default function ClasesProgramacionPage() {
   }
 
   return (
-    <main className="min-h-screen" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
       <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
         {/* Gradient background */}
@@ -66,28 +65,6 @@ export default function ClasesProgramacionPage() {
             >
               {data.hero.subtitle}
             </p>
-          </FadeIn>
-
-          {/* Stats */}
-          <FadeIn delay={0.2}>
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 mb-8 md:mb-12 max-w-2xl mx-auto">
-              {data.stats.map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div
-                    className="font-syne font-black mb-1 md:mb-2"
-                    style={{ fontSize: 'clamp(22px,4vw,48px)', color: 'var(--accent)' }}
-                  >
-                    {stat.value}
-                  </div>
-                  <p
-                    className="font-mono text-[10px] sm:text-xs md:text-sm tracking-tight uppercase leading-tight"
-                    style={{ color: 'var(--muted)' }}
-                  >
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
           </FadeIn>
 
           <FadeIn delay={0.3}>

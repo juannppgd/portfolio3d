@@ -8,7 +8,7 @@ export default function Page404() {
   const navigate = useNavigate()
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6" style={{ background: 'var(--bg)' }}>
+    <main id="main-content" className="min-h-screen flex items-center justify-center px-6" style={{ background: 'var(--bg)' }}>
       <SEOHead title={t('page404.title')} description={t('page404.description')} noindex />
       <div className="text-center max-w-md">
         <FadeIn>
