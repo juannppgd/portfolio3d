@@ -2,10 +2,10 @@ import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
-import profileWebp230 from '../assets/juanpablogutierrez-230w.webp'
-import profileWebp400 from '../assets/juanpablogutierrez-400w.webp'
-import profileWebp440 from '../assets/juanpablogutierrez-440w.webp'
-import profileFallback from '../assets/juanpablogutierrez.jpeg'
+import profileWebp230 from '../assets/juanpgd-230w.webp'
+import profileWebp400 from '../assets/juanpgd-400w.webp'
+import profileWebp440 from '../assets/juanpgd-440w.webp'
+import profileFallback from '../assets/juanpgd-440w.jpg'
 
 const anim = (delay: number, y = 30) => ({
   initial: { opacity: 0, y },

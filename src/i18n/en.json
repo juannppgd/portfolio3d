@@ -469,6 +469,7 @@
     "privacyConsentPrefix": "I have read and accept the",
     "privacyConsentLink": "Privacy Policy",
     "privacyConsentSuffix": ".",
+    "errorConsent": "Please accept the Privacy Policy to send your message.",
     "formSubmit": "SEND MESSAGE",
     "formSubmitting": "Sending...",
     "modalTitle": "Message Sent!",

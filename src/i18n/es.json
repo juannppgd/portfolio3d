@@ -525,6 +525,7 @@
     "privacyConsentPrefix": "He leído y acepto la",
     "privacyConsentLink": "Política de Privacidad",
     "privacyConsentSuffix": ".",
+    "errorConsent": "Acepta la Política de Privacidad para enviar el mensaje.",
     "formSubmit": "ENVIAR MENSAJE",
     "formSubmitting": "Enviando...",
     "modalTitle": "¡Mensaje Enviado!",

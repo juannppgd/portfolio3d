@@ -1,4 +1,4 @@
-import { useState, useCallback, type Dispatch, type SetStateAction } from 'react'
+import { useState, useCallback, useRef, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
@@ -42,6 +42,8 @@ export default function ContactSection({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const [consentError, setConsentError] = useState('')
+  const consentRef = useRef<HTMLInputElement>(null)
   const modalRefC = useDialogFocus<HTMLDivElement>(showModal, () => setShowModal(false))
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -52,7 +54,13 @@ export default function ContactSection({
 
   const handleSubmit = useCallback(async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!privacyAccepted) return
+    if (isSubmitting) return
+    if (!privacyAccepted) {
+      setConsentError(t('contact.errorConsent'))
+      consentRef.current?.focus()
+      consentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      return
+    }
 
     const form = e.currentTarget as HTMLFormElement
     const honeypot = (form.querySelector<HTMLInputElement>('input[name="honeypot"]')?.value ?? '')
@@ -67,35 +75,41 @@ export default function ContactSection({
 
     if (Object.keys(newErrors).length > 0) return
 
+    setSubmitError('')
     setIsSubmitting(true)
 
     try {
       const emailjs = await import('@emailjs/browser')
 
-      await Promise.all([
-        emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_AUTO_REPLY, {
+      await emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_NOTIFICATION, {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      }, EMAILJS.PUBLIC_KEY)
+
+      await new Promise(resolve => window.setTimeout(resolve, 1000))
+
+      try {
+        await emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_AUTO_REPLY, {
           to_email: formData.email,
           from_name: 'Juan Pablo',
           name: formData.name,
           message: formData.message,
-        }, EMAILJS.PUBLIC_KEY),
-        emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_NOTIFICATION, {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        }, EMAILJS.PUBLIC_KEY),
-      ])
+        }, EMAILJS.PUBLIC_KEY)
+      } catch (error) {
+        console.error('Contact notification sent, but the auto-reply failed:', error)
+      }
 
       setFormData({ name: '', email: '', message: '' })
-      setSubmitError('')
       setShowModal(true)
       setTimeout(() => setShowModal(false), 6000)
-    } catch {
+    } catch (error) {
+      console.error('Contact form notification failed:', error)
       setSubmitError(t('contact.errorSubmit', { email: CONTACT_EMAIL }))
     } finally {
       setIsSubmitting(false)
     }
-  }, [formData, privacyAccepted, t])
+  }, [formData, isSubmitting, privacyAccepted, setFormData, t])
 
   return (
     <>
@@ -328,14 +342,19 @@ export default function ContactSection({
                     {submitError}
                   </motion.p>
                 )}
-
                 <label htmlFor="contact-privacy-consent" className="flex items-start gap-2.5 font-mono text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
                   <input
+                    ref={consentRef}
                     id="contact-privacy-consent"
                     type="checkbox"
-                    required
                     checked={privacyAccepted}
-                    onChange={(event) => setPrivacyAccepted(event.target.checked)}
+                    onChange={(event) => {
+                      setPrivacyAccepted(event.target.checked)
+                      setConsentError('')
+                    }}
+                    aria-required="true"
+                    aria-invalid={Boolean(consentError)}
+                    aria-describedby={consentError ? 'contact-privacy-consent-error' : undefined}
                     className="privacy-checkbox mt-0.5"
                   />
                   <span>
@@ -343,11 +362,23 @@ export default function ContactSection({
                     {t('contact.privacyConsentSuffix')}
                   </span>
                 </label>
+                {consentError && (
+                  <motion.p
+                    id="contact-privacy-consent-error"
+                    role="alert"
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="font-mono text-[11px] -mt-2"
+                    style={{ color: '#EF4444' }}
+                  >
+                    {consentError}
+                  </motion.p>
+                )}
 
                 <FadeIn y={10} delay={0.15}>
                   <motion.button
                     type="submit"
-                    disabled={isSubmitting || !privacyAccepted}
+                    disabled={isSubmitting}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="w-full font-syne font-bold text-xs tracking-widest uppercase px-8 py-4 rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none"
