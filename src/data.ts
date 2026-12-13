@@ -1,12 +1,12 @@
 export const MAIN_SERVICES = [
   {
     id: 'web',
-    title: 'Páginas Web para Profesionales, Emprendedores y Pymes',
+    title: 'Páginas Web para Profesionales, Emprendedores y Empresas',
     discount: '25% OFF',
     description: '¿Necesitas destacar en la web? Desarrollo páginas web profesionales y atractivas para que tu negocio tenga presencia en línea. Perfectas para:',
     targets: [
       'Emprendedores que quieren destacar su negocio',
-      'Pymes que necesitan presencia digital',
+      'Empresas que necesitan presencia digital',
       'Profesionales independientes que quieren atraer más clientes',
     ],
     includes: 'Mis páginas web incluyen diseño responsivo, optimización de SEO, son completamente personalizadas según las necesidades de tu negocio, creadas para destacar y mucho más.',
@@ -18,7 +18,7 @@ export const MAIN_SERVICES = [
     discount: '35% OFF',
     description: '¿Quieres aumentar tus ventas y presencia online? Ofrezco servicios de marketing digital completos para impulsar tu negocio y destacar en el mercado. Ideales para:',
     targets: [
-      'Pymes que buscan crecimiento digital',
+      'Empresas que buscan crecimiento digital',
       'Negocios que quieren expandirse en la Web',
       'Profesionales que necesitan más leads',
     ],

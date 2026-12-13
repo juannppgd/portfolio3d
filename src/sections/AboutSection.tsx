@@ -84,8 +84,8 @@ export default function AboutSection() {
           {/* Stats */}
           <div className="flex gap-4 md:gap-10 mb-2 flex-wrap">
             {[
-              { num: '5+', label: t('about.statYears') },
-              { num: '60+', label: t('about.statProjects') },
+              { num: '6+', label: t('about.statYears') },
+              { num: '85+', label: t('about.statProjects') },
               { num: '100%', label: t('about.statCommitment') },
             ].map((s) => (
               <div key={s.label}>

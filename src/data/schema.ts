@@ -8,7 +8,7 @@ export const personSchema = {
   givenName: 'Juan Pablo',
   familyName: 'Gutiérrez Díaz',
   jobTitle: 'Desarrollador Web & Marketing Digital',
-  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y Pymes que quieren crecer en Internet.',
+  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y empresas que quieren crecer en Internet.',
   url: SITE_URL + BASE,
   image: SITE_URL + '/apple-touch-icon.png',
   sameAs: [
@@ -40,7 +40,7 @@ export const websiteSchema = {
   '@type': 'WebSite',
   name: 'Juan Pablo Gutiérrez — Dev & Marketing Digital',
   url: SITE_URL + BASE,
-  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y Pymes.',
+  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y empresas.',
   inLanguage: 'es-CO',
 }
 

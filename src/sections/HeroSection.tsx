@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
@@ -21,6 +21,52 @@ export default function HeroSection() {
   const isLight       = theme === 'light'
   const reducedMotion = useReducedMotion()
   const floatRef      = useRef<HTMLDivElement>(null)
+  const videoRef      = useRef<HTMLVideoElement>(null)
+  const sectionRef    = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    const section = sectionRef.current
+    if (!video || !section) return
+
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let shouldReduceMotion = Boolean(reducedMotion) || motionPreference.matches
+    let isInViewport = false
+    const syncPlayback = () => {
+      if (shouldReduceMotion) {
+        video.pause()
+        video.currentTime = 0
+        return
+      }
+
+      if (isInViewport && document.visibilityState === 'visible' && video.paused) {
+        void video.play().catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === 'AbortError') return
+          console.error('Hero video could not start', error)
+        })
+      } else {
+        video.pause()
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isInViewport = entry.isIntersecting
+      syncPlayback()
+    }, { threshold: 0.01 })
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      shouldReduceMotion = event.matches
+      syncPlayback()
+    }
+
+    observer.observe(section)
+    document.addEventListener('visibilitychange', syncPlayback)
+    motionPreference.addEventListener('change', onMotionPreferenceChange)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', syncPlayback)
+      motionPreference.removeEventListener('change', onMotionPreferenceChange)
+    }
+  }, [reducedMotion])
 
   const onEntranceDone = () => {
     if (reducedMotion || !floatRef.current) return
@@ -29,10 +75,40 @@ export default function HeroSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col"
+      className="relative isolate min-h-screen flex flex-col"
       style={{ padding: 'clamp(80px, 12vw, 96px) clamp(20px, 5vw, 48px) 88px' }}
     >
+      <video
+        ref={videoRef}
+        aria-hidden="true"
+        tabIndex={-1}
+        className="absolute inset-0 z-[-2] h-full w-full object-cover"
+        src="/videos/hero-rings.mp4"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        onLoadedData={(event) => {
+          if (reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            event.currentTarget.pause()
+            event.currentTarget.currentTime = 0
+          }
+        }}
+        onError={(event) => {
+          console.error('Hero video failed to load', event.currentTarget.error)
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[-1]"
+        style={{
+          background: isLight
+            ? 'linear-gradient(90deg, rgba(244,246,250,0.86) 0%, rgba(244,246,250,0.72) 48%, rgba(244,246,250,0.28) 100%), linear-gradient(180deg, rgba(244,246,250,0.18) 0%, rgba(244,246,250,0.76) 100%)'
+            : 'linear-gradient(90deg, rgba(8,10,15,0.72) 0%, rgba(8,10,15,0.46) 48%, rgba(8,10,15,0.18) 100%), linear-gradient(180deg, rgba(8,10,15,0.12) 0%, rgba(8,10,15,0.72) 100%)',
+        }}
+      />
       {/* ── Ambient glow superior ────────────────────────────────────────── */}
       <div
         aria-hidden="true"
@@ -74,24 +150,16 @@ export default function HeroSection() {
       />
 
       {/* ── Desktop spacer ───────────────────────────────────────────────── */}
-      <div className="hidden lg:block flex-1" aria-hidden="true" />
+      <div className="hero-desktop-spacer hidden lg:block flex-1" aria-hidden="true" />
 
       {/* ── Portrait ─────────────────────────────────────────────────────── */}
       {/*
-        · Mobile/tablet (<lg): flujo normal, centrado, encima del texto.
-        · Desktop (≥lg): absoluto a la derecha, centrado verticalmente.
-
-        FIX COLISIÓN:
-        Antes el breakpoint de la imagen absoluta era lg=1024px.
-        Entre 1024–1140px la imagen y el texto se solapaban porque
-        el texto no tenía espacio reservado a la derecha.
-        Solución: subimos el breakpoint de la imagen a xl=1280px.
-        Entre 1024–1279px se mantiene el layout mobile (imagen arriba,
-        texto abajo) que NO tiene colisión.
-        En ≥1280px hay suficiente ancho para que coexistan sin tocarse.
+        · Mobile/tablet (<lg): flujo original, centrado, encima del texto.
+        · Desktop (≥lg): foto y texto en columnas centradas.
       */}
       <div
         className="
+          hero-portrait-container
           relative z-10 flex justify-center
           mt-6 sm:mt-8 mb-10 sm:mb-12
           xl:absolute xl:right-[4%] xl:top-1/2 xl:-translate-y-1/2
@@ -156,12 +224,8 @@ export default function HeroSection() {
                   width:     '100%',
                   height:    'auto',
                   filter:   'grayscale(10%) contrast(1.05)',
-                  maskImage:         isLight
-                    ? 'none'
-                    : 'linear-gradient(to bottom, black 76%, transparent 100%)',
-                  WebkitMaskImage:   isLight
-                    ? 'none'
-                    : 'linear-gradient(to bottom, black 76%, transparent 100%)',
+                  maskImage:         'linear-gradient(to bottom, black 76%, transparent 100%)',
+                  WebkitMaskImage:   'linear-gradient(to bottom, black 76%, transparent 100%)',
                   border:            isLight ? '1px solid rgba(0,0,0,0.06)' : 'none',
                 }}
               />
@@ -182,7 +246,7 @@ export default function HeroSection() {
       <div className="relative z-20 hero-text-content">
         {/* Tag */}
         <motion.div
-          className="flex items-center gap-3 font-mono uppercase mb-5 sm:mb-6"
+          className="hero-available flex items-center gap-3 font-mono uppercase mb-5 sm:mb-6"
           style={{
             color:         'var(--accent2)',
             fontSize:      '11px',
@@ -207,16 +271,16 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <span className="block" style={{ fontSize: 'clamp(44px, 12vw, 100px)', color: 'var(--white)' }}>
+            <span className="hero-name-first block" style={{ fontSize: 'clamp(44px, 12vw, 100px)', color: 'var(--white)' }}>
               {t('hero.firstName')}
             </span>
-            <span className="block gradient-heading" style={{ fontSize: 'clamp(47px, 13vw, 110px)' }}>
+            <span className="hero-name-second block gradient-heading" style={{ fontSize: 'clamp(47px, 13vw, 110px)' }}>
               {t('hero.middleName')}
             </span>
-            <span className="block" style={{ fontSize: 'clamp(26px, 7vw, 64px)', color: 'var(--white)' }}>
+            <span className="hero-name-third block" style={{ fontSize: 'clamp(26px, 7vw, 64px)', color: 'var(--white)' }}>
               {t('hero.lastName')}
             </span>
-            <span className="block" style={{ fontSize: 'clamp(30px, 8vw, 72px)', color: 'var(--white)' }}>
+            <span className="hero-name-fourth block" style={{ fontSize: 'clamp(30px, 8vw, 72px)', color: 'var(--white)' }}>
               {t('hero.secondLastName')}
             </span>
           </motion.h1>
@@ -224,7 +288,7 @@ export default function HeroSection() {
 
         {/* Descripción */}
         <motion.p
-          className="font-mono font-light"
+          className="hero-description font-mono font-light"
           style={{
             fontSize:   'clamp(13px, 1.8vw, 15px)',
             lineHeight:  1.75,
@@ -233,20 +297,20 @@ export default function HeroSection() {
           }}
           {...anim(0.35, 20)}
         >
-          <strong style={{ color: 'var(--text)', fontWeight: 400 }}>{t('hero.devWeb')}</strong>
+          <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.devWeb')}</strong>
           {', '}
-          <strong style={{ color: 'var(--text)', fontWeight: 400 }}>{t('hero.devApps')}</strong>
+          <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.devApps')}</strong>
           {', '}
-          <strong style={{ color: 'var(--text)', fontWeight: 400 }}>{t('hero.automation')}</strong>
-          {' & '}
-          <strong style={{ color: 'var(--text)', fontWeight: 400 }}>{t('hero.marketingDigital')}</strong>
+          <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.automation')}</strong>
+          <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.connector')}</strong>
+          <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.marketingDigital')}</strong>
           <br />
           {t('hero.tagline')}
         </motion.p>
       </div>
 
       {/* ── Spacer mobile ─────────────────────────────────────────────────── */}
-      <div className="xl:hidden" style={{ minHeight: '56px' }} aria-hidden="true" />
+      <div className="hero-mobile-spacer xl:hidden" style={{ minHeight: '56px' }} aria-hidden="true" />
 
       {/* ── Scroll hint ──────────────────────────────────────────────────── */}
       <motion.div
@@ -326,7 +390,7 @@ export default function HeroSection() {
           En mobile/tablet (<xl) usa el float suave para no chocar con el navbar.
           El JS asigna 'hero-float' por defecto; aquí lo sobreescribimos en mobile.
         */
-        @media (max-width: 1279px) {
+        @media (max-width: 1023px) {
           .hero-portrait-float {
             animation-name: hero-float-mobile !important;
           }
@@ -355,6 +419,139 @@ export default function HeroSection() {
           */
           .hero-text-content {
             padding-right: 500px;
+          }
+        }
+
+        @media (min-width: 1024px) {
+          #hero {
+            display: grid;
+            min-height: max(100vh, 960px);
+            grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.78fr);
+            grid-template-rows: minmax(0, 1fr);
+            align-content: center;
+            align-items: center;
+            column-gap: clamp(28px, 4vw, 64px);
+            padding: clamp(96px, 10vh, 128px) max(48px, calc((100vw - 1440px) / 2)) !important;
+          }
+
+          #hero > .hero-desktop-spacer,
+          #hero > .hero-mobile-spacer {
+            display: none;
+          }
+
+          #hero > .hero-portrait-container {
+            position: relative;
+            top: auto;
+            right: auto;
+            width: 100%;
+            margin: 0;
+            transform: none;
+            grid-column: 2;
+            grid-row: 1;
+            justify-self: center;
+            pointer-events: auto;
+          }
+
+          #hero .hero-portrait-wrapper {
+            width: clamp(300px, 34vw, 400px) !important;
+          }
+
+          #hero .hero-text-content {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: end;
+            align-self: center;
+            width: 100%;
+            max-width: 660px;
+            padding-right: 0;
+          }
+
+          #hero .hero-available {
+            margin-bottom: clamp(20px, 2.4vh, 32px);
+            font-size: clamp(12px, 1vw, 15px) !important;
+          }
+
+          #hero .hero-name-first {
+            font-size: clamp(100px, 7vw, 132px) !important;
+          }
+
+          #hero .hero-name-second {
+            font-size: clamp(110px, 7.3vw, 140px) !important;
+          }
+
+          #hero .hero-name-third {
+            font-size: clamp(64px, 4.2vw, 82px) !important;
+          }
+
+          #hero .hero-name-fourth {
+            font-size: clamp(72px, 4.6vw, 92px) !important;
+          }
+
+          #hero .hero-description {
+            max-width: 520px;
+            font-size: clamp(15px, 1.25vw, 19px) !important;
+            line-height: 1.8;
+          }
+        }
+
+        @media (min-width: 1280px) {
+          #hero {
+            grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.82fr);
+            column-gap: clamp(48px, 5vw, 88px);
+          }
+
+          #hero .hero-portrait-wrapper {
+            width: clamp(400px, 32vw, 460px) !important;
+          }
+        }
+
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          #hero {
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.82fr);
+            column-gap: clamp(24px, 3vw, 40px);
+          }
+
+          #hero .hero-name-first {
+            font-size: clamp(88px, 9vw, 100px) !important;
+          }
+
+          #hero .hero-name-second {
+            font-size: clamp(84px, 8.5vw, 100px) !important;
+          }
+
+          #hero .hero-name-third {
+            font-size: clamp(48px, 5vw, 58px) !important;
+          }
+
+          #hero .hero-name-fourth {
+            font-size: clamp(62px, 6.1vw, 70px) !important;
+          }
+        }
+
+        @media (min-width: 1536px) {
+          #hero {
+            grid-template-columns: minmax(0, 1.08fr) minmax(460px, 0.82fr);
+            column-gap: clamp(72px, 6vw, 112px);
+          }
+
+          #hero .hero-portrait-wrapper {
+            width: clamp(460px, 30vw, 520px) !important;
+          }
+
+          #hero .hero-name-first {
+            font-size: clamp(100px, 6.4vw, 128px) !important;
+          }
+
+          #hero .hero-name-second {
+            font-size: clamp(100px, 6vw, 116px) !important;
+          }
+
+          #hero .hero-name-third {
+            font-size: clamp(58px, 3.3vw, 64px) !important;
+          }
+
+          #hero .hero-name-fourth {
+            font-size: clamp(72px, 4vw, 86px) !important;
           }
         }
 

@@ -58,7 +58,7 @@ export default function FaqSection() {
       }}
     >
       <div className="max-w-5xl mx-auto">
-        <div className="max-w-3xl">
+        <div>
           {/* Left: FAQ */}
           <div>
             <FadeIn>
@@ -76,7 +76,7 @@ export default function FaqSection() {
             </FadeIn>
 
             <FadeIn y={20}>
-              <div>
+              <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 sm:grid-cols-2">
                 {faqItems.map((item, i) => (
                   <AccordionItem
                     key={i}

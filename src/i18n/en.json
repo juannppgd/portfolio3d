@@ -26,11 +26,12 @@
     "middleName": "Pablo",
     "lastName": "Gutiérrez",
     "secondLastName": "Díaz",
-    "devWeb": "Web development",
-    "devApps": "Kotlin apps",
-    "automation": "Automation",
-    "marketingDigital": "Digital marketing",
-    "tagline": "For professionals, Entrepreneurs and SMBs that want to grow online.",
+    "devWeb": "Custom software",
+    "devApps": "mobile & web app development",
+    "automation": "automation",
+    "connector": ", and ",
+    "marketingDigital": "digital marketing",
+    "tagline": "For professionals, entrepreneurs, and businesses ready to grow online.",
     "scroll": "Scroll to learn more",
     "alt": "Juan Pablo Gutiérrez Díaz — Web Developer, Kotlin Apps and Digital Marketing in Tunja, Colombia"
   },
@@ -38,7 +39,7 @@
     "heading": "About<br />Me.",
     "headingHighlight": "Me",
     "tag": "// Who I Am",
-    "text": "With over five years creating digital solutions, I specialize in web development, native app development with Kotlin, digital marketing, and automation. I work with entrepreneurs and business owners who want to stand out online and see real results.",
+    "text": "With 6 years of experience creating digital solutions, I specialize in web development, native app development with Kotlin, digital marketing, and automation. I work with entrepreneurs and business owners who want to stand out online and see real results.",
     "statYears": "Years Exp.",
     "statProjects": "Projects",
     "statCommitment": "Commitment",
@@ -431,20 +432,36 @@
     "a": "A:",
     "items": [
       {
-        "q": "What technologies are used to develop websites and how long does it take?",
-        "a": "100% custom development directly from code, no templates. Delivery time varies by project scope. From 72 hours to 4 weeks."
+        "q": "How are websites built, and how long do they take?",
+        "a": "Each site is custom-built without templates. Timelines depend on scope and range from 72 hours to four weeks."
       },
       {
-        "q": "Does your site need adjustments, optimization, support or warranty?",
-        "a": "Yes. I include continuous maintenance and technical support. Plus, the first 3 months include free text assistance and discounts on improvements."
+        "q": "What does website support and maintenance include?",
+        "a": "I offer ongoing technical support and maintenance. Scope, warranty, and improvements are agreed for each service."
       },
       {
         "q": "Do you work with international clients?",
-        "a": "Absolutely! I collaborate with clients worldwide through virtual meetings and payment methods like PayPal, bank transfers and MercadoPago."
+        "a": "Yes. I work remotely with clients worldwide and coordinate meetings and payment options based on availability."
       },
       {
         "q": "What does digital marketing include?",
-        "a": "Professional photo and video editing, data analysis and personalized strategies, Email/SMS, social media management, SEO, SEM and conversion optimization."
+        "a": "Includes strategy, 360° social media management, audiovisual production and post-production, campaigns, and SEO/SEM."
+      },
+      {
+        "q": "Do you build custom software and apps?",
+        "a": "Yes. I build web and app solutions around your processes, users, and goals. Scope is agreed before work begins."
+      },
+      {
+        "q": "How can I request a project proposal?",
+        "a": "Tell me what you need through the contact form. We’ll review your goals and scope, then define a proposal and timeline."
+      },
+      {
+        "q": "Which payment methods do you accept?",
+        "a": "I accept PayPal, bank transfers, and MercadoPago. Available options can vary by country and payment provider."
+      },
+      {
+        "q": "Do you offer programming classes?",
+        "a": "Yes. One-to-one lessons are tailored to your level and goals, with practical exercises and ongoing guidance."
       }
     ]
   },
@@ -520,45 +537,45 @@
     "mainServices": [
       {
         "id": "web",
-        "title": "Websites for Professionals, Entrepreneurs and SMBs",
+        "title": "Custom Software, Web & Apps for Businesses",
         "discount": "25% OFF",
-        "description": "Need to stand out online? I develop professional and attractive websites so your business has an online presence. Perfect for:",
+        "description": "Custom software, websites, and apps for professionals, entrepreneurs, and businesses, built for speed, strong UX, and growth.",
         "targets": [
-          "Entrepreneurs who want to highlight their business",
-          "SMBs that need digital presence",
-          "Independent professionals looking to attract more clients"
+          "Professionals seeking a stronger online presence",
+          "Entrepreneurs ready to grow their business",
+          "Businesses aiming to reach more customers"
         ],
         "benefitsTitle": "Includes:",
         "benefits": [
           "Free hosting and domain",
-          "Custom-built software",
+          "Custom software, web, and apps",
           "Speed and UX optimization",
-          "Social media and CRM integration",
-          "DNS setup and corporate emails",
-          "EmailJS and Google Analytics integration",
-          "Responsive interfaces with React and Tailwind CSS"
+          "CRM and social platform integration",
+          "DNS setup and business email",
+          "EmailJS and Google Analytics",
+          "Responsive React and Tailwind UI"
         ],
         "cta": "Request your website"
       },
       {
         "id": "marketing",
-        "title": "Digital Marketing to Boost Your Business Online",
+        "title": "Digital Marketing & Content for Growth",
         "discount": "35% OFF",
-        "description": "Want to increase your sales and online presence? I offer complete digital marketing services to boost your business and stand out in the market. Ideal for:",
+        "description": "Grow online with 360° social media management, audiovisual production and post-production, and results-focused campaigns.",
         "targets": [
-          "SMBs looking for digital growth",
-          "Businesses that want to expand on the Web",
-          "Professionals who need more leads"
+          "Professionals looking to reach more clients",
+          "Entrepreneurs ready to generate more leads",
+          "Businesses aiming to grow their audience online"
         ],
         "benefitsTitle": "Includes:",
         "benefits": [
-          "Professional photo and video editing",
-          "Data analysis and segmentation",
-          "A/B testing campaigns focused on results",
-          "Personalized digital strategy",
-          "Social media management",
-          "Email and SMS Marketing",
-          "SEO optimization and effective SEM campaigns"
+          "Audiovisual production and post-production",
+          "Audience data and segmentation",
+          "Results-driven A/B campaigns",
+          "Tailored digital strategy",
+          "360° social media management",
+          "Email and SMS campaigns",
+          "SEO and SEM optimization"
         ],
         "cta": "Request your consultation"
       }
@@ -676,7 +693,7 @@
         ]
       },
       "web_dev": {
-        "text": "I develop modern websites with React, Vite and Tailwind CSS. 100% customized, responsive and optimized to convert visitors into customers. Ideal for entrepreneurs, SMBs and professionals. What would you like to know?",
+        "text": "I develop modern websites with React, Vite and Tailwind CSS. 100% customized, responsive and optimized to convert visitors into customers. Ideal for entrepreneurs, businesses and professionals. What would you like to know?",
         "options": [
           "view_tech",
           "dev_timeline",
@@ -1074,7 +1091,7 @@
     "meta": {
       "home": {
         "title": "Juan Pablo Gutiérrez — Dev & Digital Marketing",
-        "description": "Web development, native Kotlin apps, Automation & Digital marketing in Tunja, Boyacá. Professional websites, SEO, digital marketing for entrepreneurs and SMBs in Colombia.",
+        "description": "Web development, native Kotlin apps, Automation & Digital marketing in Tunja, Boyacá. Professional websites, SEO, digital marketing for entrepreneurs and businesses in Colombia.",
         "keywords": "web development Tunja, Kotlin app development, digital marketing Boyacá, professional websites Colombia, Juan Pablo Gutiérrez, web development Colombia, automation, entrepreneurs"
       },
       "apoyo-academico": {
@@ -1899,7 +1916,7 @@
             "name": "ContratOS",
             "tagline": "Protect your business before you sign.",
             "desc": "Detects and fixes errors or risks in legal contracts before they cost you money.",
-            "audience": "Freelancers, SMBs and agencies in Latin America."
+            "audience": "Freelancers, businesses and agencies in Latin America."
           },
           {
             "id": "clase-cards",
@@ -2066,7 +2083,7 @@
         "features": [
           "Free assessment of your needs and project scope",
           "Custom budget based on automation magnitude",
-          "Flexible options for SMBs, entrepreneurs and large companies",
+          "Flexible options for businesses, entrepreneurs and large companies",
           "No hidden costs — full transparency"
         ],
         "note": "Each project is unique. Pricing is agreed directly with you based on channels, volume and automation complexity."

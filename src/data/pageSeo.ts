@@ -7,7 +7,7 @@ export const PAGE_META: Record<string, {
 }> = {
   home: {
     title: 'Juan Pablo Gutiérrez — Dev & Marketing Digital',
-    description: 'Desarrollo web, Automatización & Marketing digital en Tunja, Boyacá. Páginas web profesionales, SEO, marketing digital para emprendedores y Pymes en Colombia.',
+    description: 'Desarrollo web, Automatización & Marketing digital en Tunja, Boyacá. Páginas web profesionales, SEO, marketing digital para emprendedores y empresas en Colombia.',
     keywords: 'desarrollo web Tunja, marketing digital Boyacá, páginas web profesionales Colombia, Juan Pablo Gutiérrez, desarrollo web Colombia, automatización, emprendedores',
     path: '/',
     ogType: 'website',

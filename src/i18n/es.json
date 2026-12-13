@@ -26,18 +26,19 @@
     "middleName": "Pablo",
     "lastName": "Gutiérrez",
     "secondLastName": "Díaz",
-    "devWeb": "Desarrollo web",
-    "devApps": "Apps Kotlin",
-    "automation": "Automatización",
-    "marketingDigital": "Marketing digital",
-    "tagline": "Para profesionales, Emprendedores y Pymes que quieren crecer en Internet.",
+    "devWeb": "Desarrollo de software a la medida",
+    "devApps": "apps y web",
+    "automation": "automatización",
+    "connector": " y ",
+    "marketingDigital": "marketing digital",
+    "tagline": "Para profesionales, emprendedores y empresas que quieren crecer en Internet.",
     "scroll": "Scroll",
     "alt": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps Kotlin y Marketing Digital en Tunja, Colombia"
   },
   "about": {
     "heading": "Sobre<br />mí.",
     "tag": "// Quién soy",
-    "text": "Con más de cinco años creando soluciones digitales, me especializo en desarrollo web, desarrollo de apps nativas con Kotlin, marketing digital y automatización. Trabajo con empresarios y emprendedores que quieren destacar en línea y ver resultados reales.",
+    "text": "Con 6 años de experiencia creando soluciones digitales, me especializo en desarrollo web, desarrollo de apps nativas con Kotlin, marketing digital y automatización. Trabajo con empresarios y emprendedores que quieren destacar en línea y ver resultados reales.",
     "statYears": "Años de exp.",
     "statProjects": "Proyectos",
     "statCommitment": "Compromiso",
@@ -75,45 +76,45 @@
     "mainServices": [
       {
         "id": "web",
-        "title": "Páginas Web para Profesionales, Emprendedores y Pymes",
+        "title": "Software a la Medida, Web y Apps para Empresas",
         "discount": "25% OFF",
-        "description": "¿Necesitas destacar en la web? Desarrollo páginas web profesionales y atractivas para que tu negocio tenga presencia en línea. Perfectas para:",
+        "description": "Software a la medida, web y apps para profesionales, emprendedores y empresas, con velocidad, buena UX y enfoque en resultados.",
         "targets": [
-          "Emprendedores que quieren destacar su negocio",
-          "Pymes que necesitan presencia digital",
-          "Profesionales independientes que quieren atraer más clientes"
+          "Profesionales que buscan presencia online",
+          "Emprendedores que quieren crecer",
+          "Empresas listas para llegar a más clientes"
         ],
         "benefitsTitle": "Incluye:",
         "benefits": [
-          "Hosting y dominio gratis",
-          "Software personalizado a tu medida",
-          "Optimización de velocidad y experiencia UX",
-          "Integración con redes sociales y CRM",
-          "Configuración DNS y correos corporativos",
-          "Integración con EmailJS y Google Analytics",
-          "Interfaces responsivas con React y Tailwind CSS"
+          "Hosting y dominio incluidos",
+          "Software, web y apps a tu medida",
+          "Optimización de velocidad y UX",
+          "Integración con CRM y redes sociales",
+          "DNS y correo corporativo",
+          "EmailJS y Google Analytics",
+          "Interfaz adaptable con React y Tailwind"
         ],
         "cta": "Solicita tu página web"
       },
       {
         "id": "marketing",
-        "title": "Marketing Digital para Impulsar tu Negocio en Internet",
+        "title": "Marketing Digital y Contenido para Crecer",
         "discount": "35% OFF",
-        "description": "¿Quieres aumentar tus ventas y presencia online? Ofrezco servicios de marketing digital completos para impulsar tu negocio y destacar en el mercado. Ideales para:",
+        "description": "Crece con manejo de redes 360°, producción y posproducción audiovisual, y campañas digitales enfocadas en resultados.",
         "targets": [
-          "Pymes que buscan crecimiento digital",
-          "Negocios que quieren expandirse en la Web",
-          "Profesionales que necesitan más leads"
+          "Profesionales que buscan más clientes",
+          "Emprendedores que quieren más leads",
+          "Empresas listas para crecer en digital"
         ],
         "benefitsTitle": "Incluye:",
         "benefits": [
-          "Edición profesional de foto y video",
-          "Análisis de datos y segmentación",
-          "Campañas A/B testing orientadas a resultados",
+          "Producción y posproducción audiovisual",
+          "Análisis de audiencias y segmentación",
+          "Campañas A/B orientadas a resultados",
           "Estrategia digital personalizada",
-          "Gestión de redes sociales",
-          "Email y SMS Marketing",
-          "Optimización SEO y campañas SEM efectivas"
+          "Manejo de redes 360°",
+          "Campañas de email y SMS",
+          "SEO y campañas SEM efectivas"
         ],
         "cta": "Solicita tu asesoría"
       }
@@ -487,20 +488,36 @@
     "subtitle": "Respuestas rápidas a las dudas más frecuentes.",
     "items": [
       {
-        "q": "¿Con qué tecnologías se desarrollan las páginas web y cuánto tiempo toma?",
-        "a": "Desarrollo 100% personalizado directamente desde el código, sin plantillas. El tiempo de entrega varía según el alcance del proyecto. Desde 72 horas hasta 4 semanas."
+        "q": "¿Cómo se desarrollan las páginas web y cuánto tardan?",
+        "a": "Cada sitio se crea a medida, sin plantillas. El plazo depende del alcance: desde 72 horas hasta 4 semanas."
       },
       {
-        "q": "¿Tu sitio necesita ajustes, optimización, soporte o garantía?",
-        "a": "Sí. Incluyo mantenimiento continuo y soporte técnico. Además, los primeros 3 meses incluyen asistencia gratuita, de texto sin costo y descuentos en mejoras."
+        "q": "¿Qué incluye el soporte y mantenimiento web?",
+        "a": "Ofrezco soporte técnico y mantenimiento continuo. El alcance, la garantía y las mejoras se acuerdan para cada servicio."
       },
       {
         "q": "¿Trabajas con clientes internacionales?",
-        "a": "¡Absolutamente! Colaboro con clientes de todo el mundo por medio de reuniones virtuales y métodos de pago como PayPal, transferencias bancarias y MercadoPago."
+        "a": "Sí. Trabajo de forma remota con clientes de otros países y coordinamos reuniones y opciones de pago según disponibilidad."
       },
       {
         "q": "¿Qué incluye el marketing digital?",
-        "a": "Edición profesional de foto y video, análisis de datos y estrategias personalizadas, Email/SMS, gestión de redes sociales, SEO, SEM y optimización de conversiones."
+        "a": "Incluye estrategia, manejo de redes 360°, producción y posproducción audiovisual, campañas y optimización SEO/SEM."
+      },
+      {
+        "q": "¿Desarrollas software y apps a la medida?",
+        "a": "Sí. Creo soluciones web y apps según tus procesos, usuarios y objetivos. Definimos el alcance antes de iniciar."
+      },
+      {
+        "q": "¿Cómo solicito una propuesta para mi proyecto?",
+        "a": "Cuéntame qué necesitas por el formulario de contacto. Revisamos objetivos y alcance para definir propuesta y plazos."
+      },
+      {
+        "q": "¿Qué métodos de pago aceptas?",
+        "a": "Acepto PayPal, transferencias bancarias y MercadoPago. Las opciones disponibles pueden variar según el país."
+      },
+      {
+        "q": "¿Ofreces clases de programación?",
+        "a": "Sí. Ofrezco clases 1 a 1 adaptadas a tu nivel y objetivos, con ejercicios prácticos y acompañamiento."
       }
     ]
   },
@@ -596,7 +613,7 @@
         ]
       },
       "web_dev": {
-        "text": "Desarrollo páginas web modernas con React, Vite y Tailwind CSS. Sitios 100% personalizados, responsivos y optimizados para convertir visitantes en clientes. Ideales para emprendedores, pymes y profesionales. ¿Qué te gustaría saber?",
+        "text": "Desarrollo páginas web modernas con React, Vite y Tailwind CSS. Sitios 100% personalizados, responsivos y optimizados para convertir visitantes en clientes. Ideales para emprendedores, empresas y profesionales. ¿Qué te gustaría saber?",
         "options": [
           "view_tech",
           "dev_timeline",
@@ -999,7 +1016,7 @@
     "meta": {
       "home": {
         "title": "Juan Pablo Gutiérrez — Dev & Marketing Digital",
-        "description": "Desarrollo web, apps nativas con Kotlin, Automatización & Marketing digital en Tunja, Boyacá. Páginas web profesionales, SEO, marketing digital para emprendedores y Pymes en Colombia.",
+        "description": "Desarrollo web, apps nativas con Kotlin, Automatización & Marketing digital en Tunja, Boyacá. Páginas web profesionales, SEO, marketing digital para emprendedores y empresas en Colombia.",
         "keywords": "desarrollo web Tunja, desarrollo apps Kotlin, marketing digital Boyacá, páginas web profesionales Colombia, Juan Pablo Gutiérrez, desarrollo web Colombia, automatización, emprendedores"
       },
       "apoyo-academico": {
@@ -1824,7 +1841,7 @@
             "name": "ContratOS",
             "tagline": "Protege tu negocio antes de firmar.",
             "desc": "Detecta y corrige errores o riesgos en contratos legales antes de que te cuesten dinero.",
-            "audience": "Freelancers, pymes y agencias en Latinoamérica."
+            "audience": "Freelancers, empresas y agencias en Latinoamérica."
           },
           {
             "id": "clase-cards",
@@ -1991,7 +2008,7 @@
         "features": [
           "Evaluación gratuita de tus necesidades y alcance del proyecto",
           "Presupuesto personalizado según la magnitud de la automatización",
-          "Opciones flexibles para PyMEs, emprendedores y grandes empresas",
+          "Opciones flexibles para empresas, emprendedores y grandes organizaciones",
           "Sin costos ocultos — transparencia total"
         ],
         "note": "Cada proyecto es único. El precio se acuerda directamente contigo según los canales, volumen y complejidad de la automatización."
