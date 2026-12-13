@@ -21,7 +21,6 @@ import CookieBanner from './components/CookieBanner'
 import { ConsentProvider, useConsent } from './context/ConsentContext'
 import type { ContactFormData } from './sections/ContactSection'
 
-const MarqueeSection = lazy(() => import('./sections/MarqueeSection'))
 const AboutSection = lazy(() => import('./sections/AboutSection'))
 const ServicesSection = lazy(() => import('./sections/ServicesSection'))
 const KnowledgeSection = lazy(() => import('./sections/KnowledgeSection'))
@@ -131,7 +130,6 @@ function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPri
     <>
       <main id="main-content">
         <HeroSection />
-        <Suspense fallback={<SectionFallback />}><MarqueeSection /></Suspense>
         <Suspense fallback={<SectionFallback />}><AboutSection /></Suspense>
         <Suspense fallback={<SectionFallback />}><ServicesSection /></Suspense>
         <Suspense fallback={<SectionFallback />}><KnowledgeSection /></Suspense>
