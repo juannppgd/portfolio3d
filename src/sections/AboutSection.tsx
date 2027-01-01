@@ -1,6 +1,6 @@
-import { useState, useRef } from 'react'
+import { memo, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import {
   FaServer, FaCode, FaBullhorn, FaMobileAlt, FaNewspaper,
   FaLaptop, FaChartLine, FaRocket, FaAd, FaChartBar, FaGlobe, FaShieldAlt, FaHeartbeat,
@@ -12,24 +12,76 @@ const ICONS: Record<string, React.ComponentType<{ className?: string; size?: num
   FaLaptop, FaChartLine, FaRocket, FaAd, FaChartBar, FaGlobe, FaShieldAlt, FaHeartbeat,
 }
 
-const MAX_CHARS = 500
+const ScrollChar = memo(function ScrollChar({
+  char,
+  progress,
+  start,
+  end,
+}: {
+  char: string
+  progress: MotionValue<number>
+  start: number
+  end: number
+}) {
+  const opacity = useTransform(progress, [start, end], [0.14, 1])
+  return (
+    <motion.span style={{ opacity, color: 'var(--text)' }}>
+      {char}
+    </motion.span>
+  )
+})
+
+function AnimatedBio({ text }: { text: string }) {
+  const containerRef = useRef<HTMLParagraphElement>(null)
+  const reducedMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 0.92', 'end 0.45'],
+  })
+
+  const chars = useMemo(() => text.split(''), [text])
+
+  if (reducedMotion) {
+    return (
+      <p
+        className="leading-relaxed mb-8 font-normal"
+        style={{ fontSize: 'clamp(0.9rem,1.7vw,1.1rem)', color: 'var(--text)', maxWidth: '58ch' }}
+      >
+        {text}
+      </p>
+    )
+  }
+
+  const total = Math.max(chars.length, 1)
+
+  return (
+    <p
+      ref={containerRef}
+      aria-label={text}
+      className="leading-relaxed mb-8 font-normal"
+      style={{ fontSize: 'clamp(0.9rem,1.7vw,1.1rem)', maxWidth: '58ch' }}
+    >
+      {chars.map((char, i) => {
+        const start = i / total
+        const end = Math.min(1, start + 0.08)
+        return (
+          <ScrollChar
+            key={`${i}-${char}`}
+            char={char}
+            progress={scrollYProgress}
+            start={start}
+            end={end}
+          />
+        )
+      })}
+    </p>
+  )
+}
 
 export default function AboutSection() {
   const { t } = useTranslation()
-  const paraRef = useRef<HTMLParagraphElement>(null)
+  const headingLines = t('about.heading').split(/<br\s*\/?>/i)
   const text = t('about.text')
-  const chars = text.split('')
-  const { scrollYProgress } = useScroll({
-    target: paraRef,
-    offset: ['start 0.9', 'end 0.1'],
-  })
-
-  const charOpacities: any[] = []
-  for (let i = 0; i < MAX_CHARS; i++) {
-    const start = i / MAX_CHARS
-    const end = Math.min(1, (i + 12) / MAX_CHARS)
-    charOpacities.push(useTransform(scrollYProgress, [start, end], [0.08, 1]))
-  }
 
   const [showAllCerts, setShowAllCerts] = useState(false)
   const allCerts = t('certifications.categories', { returnObjects: true }) as { category: string; icon: string; items: string[] }[]
@@ -41,48 +93,33 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="px-6 md:px-12 pt-12 md:pt-10 lg:pt-12 pb-20 md:pb-16 lg:pb-20 relative"
+      className="px-4 min-[320px]:px-6 md:px-12 pt-14 md:pt-16 pb-16 md:pb-20 relative"
       style={{ borderTop: '1px solid var(--border)' }}
     >
-      <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8 md:gap-6 lg:gap-12 items-center">
-        {/* Left heading */}
-        <FadeIn y={40}>
+      <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <FadeIn y={28}>
           <h2
-            className="font-syne font-black uppercase leading-none tracking-tight gradient-heading-mono break-words"
-            style={{ fontSize: 'clamp(42px,7vw,110px)' }}
+            className="about-heading font-syne font-black uppercase leading-[0.95] tracking-tight gradient-heading-mono"
           >
-            <span dangerouslySetInnerHTML={{ __html: t('about.heading') }} />
+            {headingLines.map((line, i) => (
+              <span key={i} className="block whitespace-nowrap">
+                {line.trim()}
+              </span>
+            ))}
           </h2>
         </FadeIn>
 
-        {/* Right content */}
-        <FadeIn delay={0.15} y={30}>
+        <FadeIn delay={0.1} y={24} className="min-w-0">
           <span
-            className="font-mono text-xs tracking-widest uppercase block mb-6"
+            className="font-mono text-xs tracking-widest uppercase block mb-5"
             style={{ color: 'var(--accent2)' }}
           >
             {t('about.tag')}
           </span>
 
-          {/* Animated character-by-character text */}
-          <p
-            ref={paraRef}
-            className="leading-relaxed mb-8 relative break-words overflow-hidden"
-            style={{ fontSize: 'clamp(0.85rem,2.5vw,1.15rem)', color: 'transparent', maxWidth: '100%' }}
-            aria-label={text}
-          >
-            {chars.map((char, i) => (
-              <motion.span
-                key={i}
-                style={{ opacity: charOpacities[i], color: 'var(--text)' }}
-              >
-                {char}
-              </motion.span>
-            ))}
-          </p>
+          <AnimatedBio text={text} />
 
-          {/* Stats */}
-          <div className="flex gap-4 md:gap-10 mb-2 flex-wrap">
+          <div className="grid grid-cols-1 min-[260px]:grid-cols-3 gap-4 sm:gap-8 mb-2">
             {[
               { num: '6+', label: t('about.statYears') },
               { num: '85+', label: t('about.statProjects') },
@@ -90,29 +127,27 @@ export default function AboutSection() {
             ].map((s) => (
               <div key={s.label}>
                 <div
-                  className="font-syne font-black leading-none"
-                  style={{ fontSize: 'clamp(28px,6vw,36px)', color: 'var(--white)' }}
+                  className="font-syne font-black leading-none tabular-nums"
+                  style={{ fontSize: 'clamp(24px,4.5vw,38px)', color: 'var(--white)' }}
                 >
                   {s.num}
                 </div>
                 <div
-                  className="font-mono text-[10px] tracking-widest uppercase mt-1"
+                  className="font-mono text-[10px] tracking-widest uppercase mt-1.5"
                   style={{ color: 'var(--muted)' }}
                 >
                   {s.label}
                 </div>
-                </div>
-              ))}
-            </div>
-
+              </div>
+            ))}
+          </div>
         </FadeIn>
       </div>
 
-      {/* Formación Académica & Certificaciones */}
-      <div className="max-w-4xl mx-auto mt-8 md:mt-6 lg:mt-10 pt-8 md:pt-6 lg:pt-8" style={{ borderTop: '1px solid var(--border)' }}>
-        <div className="grid md:grid-cols-2 gap-6 md:gap-6 lg:gap-10">
-          {/* Formal Education */}
-          <FadeIn y={30}>
+      {/* Formal Education & Certifications */}
+      <div className="max-w-5xl mx-auto mt-10 md:mt-14 pt-10" style={{ borderTop: '1px solid var(--border)' }}>
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+          <FadeIn y={24}>
             <span className="font-mono text-xs tracking-widest uppercase block mb-6" style={{ color: 'var(--accent2)' }}>
               {t('about.educationTitle')}
             </span>
@@ -121,21 +156,31 @@ export default function AboutSection() {
                 const EduIcon = item.icon ? ICONS[item.icon] : null
                 const statusText = eduStatuses[item.statusKey] || item.statusKey
                 return (
-                <div key={item.title} className="pb-5" style={{ borderBottom: '1px solid var(--border)' }}>
-                  <div className="flex items-center gap-2 font-syne font-bold tracking-tight" style={{ fontSize: 'clamp(14px,1.3vw,16px)', color: 'var(--white)' }}>
-                    {EduIcon && <span style={{ color: 'var(--accent)' }}><EduIcon size={16} /></span>}
-                    {item.title}
+                  <div key={item.title} className="pb-5" style={{ borderBottom: '1px solid var(--border)' }}>
+                    <div
+                      className="flex items-start gap-2.5 font-syne font-bold tracking-tight"
+                      style={{ fontSize: 'clamp(14px,1.3vw,16px)', color: 'var(--white)' }}
+                    >
+                      {EduIcon && (
+                        <span className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }}>
+                          <EduIcon size={16} />
+                        </span>
+                      )}
+                      <span>{item.title}</span>
+                    </div>
+                    <span
+                      className="font-mono text-[11px] tracking-widest uppercase block mt-1 pl-6"
+                      style={{ color: item.statusKey === 'enCurso' || item.statusKey === 'in-progress' ? 'var(--accent)' : 'var(--muted)' }}
+                    >
+                      {statusText}
+                    </span>
                   </div>
-                  <span className="font-mono text-[11px] tracking-widest uppercase" style={{ color: item.statusKey === 'enCurso' || item.statusKey === 'in-progress' ? 'var(--accent)' : 'var(--muted)' }}>
-                    {statusText}
-                  </span>
-                </div>
-              )})}
+                )
+              })}
             </div>
           </FadeIn>
 
-          {/* Certifications */}
-          <FadeIn y={30} delay={0.1}>
+          <FadeIn y={24} delay={0.1}>
             <span className="font-mono text-xs tracking-widest uppercase block mb-6" style={{ color: 'var(--accent2)' }}>
               {t('about.certsTitle')}
             </span>
@@ -165,9 +210,10 @@ export default function AboutSection() {
             </div>
             {allCerts.length > 3 && (
               <button
+                type="button"
                 onClick={() => setShowAllCerts(!showAllCerts)}
-                className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase mt-5 transition-colors duration-200 hover:text-accent"
-                style={{ color: 'var(--muted)' }}
+                className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase mt-6 transition-colors duration-200 hover:text-accent"
+                style={{ color: 'var(--accent2)' }}
               >
                 {showAllCerts ? t('about.showLess') : t('about.showMore')}
               </button>
@@ -175,6 +221,28 @@ export default function AboutSection() {
           </FadeIn>
         </div>
       </div>
+
+      <style>{`
+        .about-heading {
+          font-size: clamp(26px, 10.5vw, 52px);
+          padding-right: 0.08em;
+        }
+        @media (min-width: 768px) {
+          .about-heading {
+            font-size: clamp(38px, 4.6vw, 66px);
+          }
+        }
+        @media (min-width: 1024px) {
+          .about-heading {
+            font-size: clamp(50px, 4.8vw, 68px);
+          }
+        }
+        @media (max-width: 319px) {
+          .about-heading {
+            font-size: clamp(24px, 11.5vw, 32px);
+          }
+        }
+      `}</style>
     </section>
   )
 }

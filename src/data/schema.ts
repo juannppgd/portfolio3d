@@ -1,32 +1,66 @@
-import { SITE_URL } from '../lib/constants'
-const BASE = ''
+import { SITE_URL, CONTACT_EMAIL } from '../lib/constants'
+
+const PERSON_ID = `${SITE_URL}/#person`
+const WEBSITE_ID = `${SITE_URL}/#website`
+const BUSINESS_ID = `${SITE_URL}/#business`
 
 export const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': PERSON_ID,
   name: 'Juan Pablo Gutiérrez Díaz',
+  alternateName: [
+    'Juan Pablo Gutiérrez',
+    'Juan Pablo Gutierrez',
+    'Juan Pablo Tunja',
+    'Juan Pablo desarrollador',
+    'juannppgd',
+  ],
   givenName: 'Juan Pablo',
   familyName: 'Gutiérrez Díaz',
-  jobTitle: 'Desarrollador Web & Marketing Digital',
-  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y empresas que quieren crecer en Internet.',
-  url: SITE_URL + BASE,
-  image: SITE_URL + '/apple-touch-icon.png',
+  jobTitle: 'Desarrollador Web, Apps Móviles e IA & Especialista en Marketing Digital',
+  description: 'Juan Pablo Gutiérrez Díaz: desarrollador web, apps nativas con Kotlin, automatización con inteligencia artificial y marketing digital en Tunja, Boyacá, Colombia.',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og-image.png`,
+  email: `mailto:${CONTACT_EMAIL}`,
+  knowsLanguage: ['es', 'en'],
   sameAs: [
+    'https://github.com/juannppgd',
     'https://www.linkedin.com/in/juannppgd',
     'https://www.instagram.com/juannppgd',
     'https://www.facebook.com/juannppgd',
     'https://x.com/juannppgd',
+    'https://www.youtube.com/@juannppgd',
+    'https://www.tiktok.com/@juannppgd',
+    'https://www.threads.com/@juannppgd',
+    'https://www.pinterest.com/juannppgd',
   ],
   knowsAbout: [
     'Desarrollo Web',
-    'Marketing Digital',
+    'Software a la medida',
+    'Apps Móviles Kotlin',
     'React',
-    'JavaScript',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS',
+    'Node.js',
     'Python',
-    'SEO',
-    'Automatización',
     'Inteligencia Artificial',
+    'Automatización con Agentes de IA',
+    'SEO Técnico',
+    'Marketing Digital',
+    'Growth Hacking',
   ],
+  homeLocation: {
+    '@type': 'Place',
+    name: 'Tunja, Boyacá, Colombia',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Tunja',
+      addressRegion: 'Boyacá',
+      addressCountry: 'CO',
+    },
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Tunja',
@@ -35,13 +69,57 @@ export const personSchema = {
   },
 }
 
+export const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': BUSINESS_ID,
+  name: 'Juan Pablo Gutiérrez — Desarrollo Web, Apps & Marketing Digital en Tunja',
+  description: 'Servicios profesionales de desarrollo web, software a la medida, apps Android con Kotlin, automatización con agentes de IA, clases de programación y marketing digital desde Tunja, Boyacá, Colombia.',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/og-image.png`,
+  email: `mailto:${CONTACT_EMAIL}`,
+  priceRange: '$$',
+  founder: { '@id': PERSON_ID },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Tunja',
+    addressRegion: 'Boyacá',
+    addressCountry: 'CO',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 5.5353,
+    longitude: -73.3678,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Tunja' },
+    { '@type': 'AdministrativeArea', name: 'Boyacá' },
+    { '@type': 'City', name: 'Bogotá' },
+    { '@type': 'Country', name: 'Colombia' },
+    { '@type': 'Place', name: 'Latinoamérica' },
+  ],
+  sameAs: personSchema.sameAs,
+}
+
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Juan Pablo Gutiérrez — Dev & Marketing Digital',
-  url: SITE_URL + BASE,
-  description: 'Desarrollo web, Automatización & Marketing digital para profesionales, emprendedores y empresas.',
-  inLanguage: 'es-CO',
+  '@id': WEBSITE_ID,
+  name: 'Juan Pablo Gutiérrez Díaz — Dev & Marketing Digital',
+  alternateName: 'juannppgd',
+  url: `${SITE_URL}/`,
+  description: 'Portafolio oficial de Juan Pablo Gutiérrez Díaz: desarrollo web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia.',
+  inLanguage: ['es-CO', 'en-US'],
+  publisher: { '@id': PERSON_ID },
+}
+
+export const profilePageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${SITE_URL}/`,
+  name: 'Juan Pablo Gutiérrez Díaz — Portafolio Oficial',
+  mainEntity: { '@id': PERSON_ID },
+  isPartOf: { '@id': WEBSITE_ID },
 }
 
 export function professionalServiceSchema(title: string, description: string, path: string) {
@@ -50,13 +128,26 @@ export function professionalServiceSchema(title: string, description: string, pa
     '@type': 'ProfessionalService',
     name: title,
     description,
-    url: SITE_URL + BASE + path,
-    provider: {
-      '@type': 'Person',
-      name: 'Juan Pablo Gutiérrez Díaz',
+    url: `${SITE_URL}${path}`,
+    provider: { '@id': PERSON_ID },
+    areaServed: ['Tunja', 'Boyacá', 'Colombia', 'LATAM', 'Worldwide'],
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: `${SITE_URL}${path}`,
     },
-    areaServed: ['CO', 'LATAM', 'ES'],
-    availableChannel: { '@type': 'ServiceChannel', serviceUrl: SITE_URL + BASE + path },
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${item.path}`,
+    })),
   }
 }
 
@@ -72,14 +163,15 @@ export function productSchema(
     '@type': 'Product',
     name,
     description,
-    image: SITE_URL + '/apple-touch-icon.png',
+    image: `${SITE_URL}/og-image.png`,
+    brand: { '@type': 'Brand', name: 'Juan Pablo Gutiérrez Díaz' },
     offers: {
       '@type': 'Offer',
       price,
       priceCurrency,
       priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
-      url: SITE_URL + BASE + path,
+      url: `${SITE_URL}${path}`,
     },
   }
 }

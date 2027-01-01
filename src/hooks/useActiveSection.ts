@@ -1,44 +1,61 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const SECTION_IDS = ['about', 'servicios', 'conocimientos', 'faq', 'contacto']
 
-export function useActiveSection() {
-  const [active, setActive] = useState('')
-  const observerRef = useRef<IntersectionObserver | null>(null)
+export function useActiveSection(active = true) {
+  const [current, setCurrent] = useState('')
 
   useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-    if (!elements.length) return
+    if (!active) {
+      setCurrent('')
+      return
+    }
 
     const visible = new Map<string, number>()
+    let observer: IntersectionObserver | null = null
 
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visible.set(entry.target.id, entry.intersectionRatio)
-          } else {
-            visible.delete(entry.target.id)
-          }
-        })
+    const attach = () => {
+      const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+      if (!elements.length) return false
 
-        let bestId = ''
-        let bestRatio = 0
-        visible.forEach((ratio, id) => {
-          if (ratio > bestRatio) {
-            bestRatio = ratio
-            bestId = id
-          }
-        })
-        if (bestId) setActive(bestId)
-      },
-      { threshold: [0, 0.25, 0.5, 0.75, 1] },
-    )
+      observer?.disconnect()
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visible.set(entry.target.id, entry.intersectionRatio)
+            } else {
+              visible.delete(entry.target.id)
+            }
+          })
 
-    elements.forEach((el) => observerRef.current?.observe(el))
+          let bestId = ''
+          let bestRatio = 0
+          visible.forEach((ratio, id) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio
+              bestId = id
+            }
+          })
+          if (bestId) setCurrent(bestId)
+        },
+        { threshold: [0, 0.25, 0.5, 0.75, 1] },
+      )
 
-    return () => observerRef.current?.disconnect()
-  }, [])
+      elements.forEach((el) => observer?.observe(el))
+      return elements.length === SECTION_IDS.length
+    }
 
-  return active
+    attach()
+    const timer = window.setTimeout(attach, 600)
+    const timer2 = window.setTimeout(attach, 1500)
+
+    return () => {
+      window.clearTimeout(timer)
+      window.clearTimeout(timer2)
+      observer?.disconnect()
+    }
+  }, [active])
+
+  return current
 }

@@ -4,6 +4,12 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import es from './es.json'
 import en from './en.json'
 
+const syncHtmlLang = (lng: string) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lng?.startsWith('en') ? 'en' : 'es'
+  }
+}
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
@@ -13,14 +19,20 @@ i18n
       en: { translation: en },
     },
     fallbackLng: 'es',
+    supportedLngs: ['es', 'en'],
+    nonExplicitSupportedLngs: true,
     debug: false,
     interpolation: {
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['querystring', 'localStorage', 'navigator', 'htmlTag'],
+      lookupQuerystring: 'lang',
       caches: ['localStorage'],
     },
   })
+
+syncHtmlLang(i18n.language)
+i18n.on('languageChanged', syncHtmlLang)
 
 export default i18n

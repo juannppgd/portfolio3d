@@ -47,7 +47,7 @@ export default function ApoyoAcademicoPage() {
 
           {/* Quick Stats */}
           <FadeIn delay={0.2}>
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 mb-8 md:mb-12 max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 min-[320px]:grid-cols-3 gap-2 sm:gap-4 md:gap-6 mb-8 md:mb-12 max-w-2xl mx-auto">
               {data.quickStats.map((stat, i) => (
                 <div
                   key={i}

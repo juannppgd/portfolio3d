@@ -124,18 +124,18 @@ export default function PlantillaHabitosPage() {
                     >
                       <DataIcon icon={habit.emoji} size={20} style={{ marginRight: 8 }} /> {habit.name}
                     </p>
-                    <div className="flex gap-2">
+                    <div className="grid grid-cols-7 gap-1 min-[320px]:gap-2 max-w-xs">
                       {habit.progress.map((completed: boolean, dayIdx: number) => (
                         <div
                           key={dayIdx}
-                          className="w-10 h-10 rounded-lg flex items-center justify-center font-bold transition-all duration-300"
+                          className="aspect-square w-full max-w-10 rounded-lg flex items-center justify-center font-bold text-[10px] min-[320px]:text-xs transition-all duration-300"
                           style={{
                             background: completed ? 'var(--accent)' : 'var(--bg)',
                             border: completed ? 'none' : '2px solid var(--border)',
                             color: completed ? 'var(--on-accent)' : 'var(--muted)',
                           }}
                         >
-                          {completed ? <FaCheck size={12} /> : dayIdx + 1}
+                          {completed ? <FaCheck size={11} /> : dayIdx + 1}
                         </div>
                       ))}
                     </div>
@@ -154,7 +154,7 @@ export default function PlantillaHabitosPage() {
               >
                 <DataIcon icon="chart" size={20} style={{ marginRight: 8 }} /> {data.sectionTitles.previewYearlyTitle}
               </h3>
-              <div className="grid grid-cols-3 gap-2 sm:gap-4">
+              <div className="grid grid-cols-1 min-[290px]:grid-cols-3 gap-2 sm:gap-4">
                 <div
                   className="p-3 sm:p-4 md:p-6 rounded-xl text-center"
                   style={{
@@ -335,38 +335,40 @@ export default function PlantillaHabitosPage() {
                   }}
                 >
                   <button
+                    type="button"
                     onClick={() => setExpandedFaq(expandedFaq === i ? null : i)}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedFaq(expandedFaq === i ? null : i); } }}
                     aria-expanded={expandedFaq === i}
-                    className="w-full text-left cursor-pointer bg-transparent border-none p-0"
+                    aria-controls={`faq-habitos-answer-${i}`}
+                    className="w-full text-left cursor-pointer bg-transparent border-none p-0 flex items-center justify-between gap-4"
                     style={{ color: 'inherit' }}
                   >
-                  <div className="flex items-center justify-between">
-                    <h3
+                    <span
                       className="font-syne font-bold text-sm md:text-base tracking-tight"
                       style={{ color: 'var(--white)' }}
                     >
                       {faq.q}
-                    </h3>
+                    </span>
                     <FaChevronDown
-                      className="transition-transform duration-300"
+                      aria-hidden="true"
+                      className="transition-transform duration-300 shrink-0"
                       size={18}
                       style={{
                         transform: expandedFaq === i ? 'rotate(180deg)' : 'rotate(0deg)',
                         color: 'var(--accent)',
                       }}
                     />
-                  </div>
+                  </button>
 
                   {expandedFaq === i && (
-                    <p
+                    <div
+                      id={`faq-habitos-answer-${i}`}
+                      role="region"
                       className="font-mono text-sm leading-relaxed mt-4"
                       style={{ color: 'var(--muted)' }}
                     >
                       {faq.a}
-                    </p>
+                    </div>
                   )}
-                  </button>
                 </div>
               </FadeIn>
             ))}

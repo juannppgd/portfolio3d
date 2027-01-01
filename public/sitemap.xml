@@ -1,81 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://juanpablogd.com/</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/apoyo-academico</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/apoyo-academico?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/apoyo-academico?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/apoyo-academico" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/clases-programacion</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/clases-programacion?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/clases-programacion?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/clases-programacion" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/ventas-online</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/ventas-online?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/ventas-online?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/ventas-online" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/optimizacion-cv</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/optimizacion-cv?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/optimizacion-cv?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/optimizacion-cv" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/plantilla-gastos</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/plantilla-gastos?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/plantilla-gastos?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/plantilla-gastos" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/plantilla-habitos</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/plantilla-habitos?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/plantilla-habitos?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/plantilla-habitos" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/ia-local</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/ia-local?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/ia-local?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/ia-local" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/ia-apps</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/ia-apps?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/ia-apps?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/ia-apps" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/privacidad</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/privacidad?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/privacidad?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/privacidad" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/politica-de-cookies</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/politica-de-cookies?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/politica-de-cookies?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/politica-de-cookies" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/terminos-y-condiciones</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/terminos-y-condiciones?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/terminos-y-condiciones?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/terminos-y-condiciones" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://juanpablogd.com/reembolsos</loc>
-    <lastmod>2026-10-15T22:18:17.209Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://juanpablogd.com/reembolsos?lang=es" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://juanpablogd.com/reembolsos?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://juanpablogd.com/reembolsos" />
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

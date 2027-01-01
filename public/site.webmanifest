@@ -1,0 +1,23 @@
+{
+  "name": "Juan Pablo Gutiérrez Díaz — Dev & Marketing Digital",
+  "short_name": "juannppgd",
+  "description": "Portafolio profesional de Juan Pablo Gutiérrez Díaz: desarrollo web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080A0F",
+  "theme_color": "#4F7FFF",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

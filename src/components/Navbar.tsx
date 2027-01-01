@@ -24,25 +24,26 @@ type Page =
 
 interface NavbarProps {
   currentPage: Page
+  onNavigateSection?: (id: string) => void
 }
 
 const linkKeys = [
-  { key: 'about',    href: '#about'         },
-  { key: 'services', href: '#servicios'      },
-  { key: 'skills',   href: '#conocimientos'  },
-  { key: 'faq',      href: '#faq'            },
-  { key: 'contact',  href: '#contacto'       },
+  { key: 'about', href: '#about', id: 'about' },
+  { key: 'services', href: '#servicios', id: 'servicios' },
+  { key: 'skills', href: '#conocimientos', id: 'conocimientos' },
+  { key: 'faq', href: '#faq', id: 'faq' },
+  { key: 'contact', href: '#contacto', id: 'contacto' },
 ]
 
-export default function Navbar({ currentPage }: NavbarProps) {
+export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const { theme }      = useTheme()
-  const activeSection  = useActiveSection()
-  const navigate       = useNavigate()
-  const { t, i18n }    = useTranslation()
-  const isHome         = currentPage === 'home'
-  const isDark         = theme === 'dark'
+  const { theme } = useTheme()
+  const isHome = currentPage === 'home'
+  const activeSection = useActiveSection(isHome)
+  const navigate = useNavigate()
+  const { t, i18n } = useTranslation()
+  const isDark = theme === 'dark'
 
   useEffect(() => {
     document.documentElement.lang = i18n.language?.startsWith('en') ? 'en' : 'es'
@@ -60,10 +61,13 @@ export default function Navbar({ currentPage }: NavbarProps) {
     return () => document.removeEventListener('keydown', handleEscape)
   }, [menuOpen])
 
-  // ── Helpers ──────────────────────────────────────────────────────────────
   const scrollTo = (id: string) => {
     setMenuOpen(false)
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
+    if (onNavigateSection) {
+      onNavigateSection(id)
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    }
   }
 
   const goHome = () => {
@@ -73,32 +77,24 @@ export default function Navbar({ currentPage }: NavbarProps) {
   }
 
   const handleCTA = () => {
-    if (isHome) {
-      scrollTo('#contacto')
-    } else {
-      goHome()
-    }
+    scrollTo('contacto')
   }
 
-  // ── Hamburger geometry ───────────────────────────────────────────────────
-  // Spans: height 1px, gap-[5px] → centers separados por 6px.
-  // Para cruzarse perfectamente al rotar: translateY(±6px).
-  const barBase  = 'block h-px w-5 rounded-full transition-all duration-300'
+  const barBase = 'block h-px w-5 rounded-full transition-all duration-300'
   const barStyle = { background: 'var(--text)' }
 
   return (
     <>
       <motion.nav
         role="navigation"
-          aria-label={t('nav.ariaLabel')}
+        aria-label={t('nav.ariaLabel')}
         className="fixed top-0 left-0 right-0 z-50"
         initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y:   0 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
       >
-        {/* ── Barra principal ─────────────────────────────────────────────── */}
         <div
-          className="flex items-center justify-between px-5 md:px-10 pt-5 pb-4"
+          className="flex items-center justify-between gap-2 px-3 min-[320px]:px-5 md:px-10 pt-3 min-[320px]:pt-5 pb-3 min-[320px]:pb-4"
           style={{
             background: isDark
               ? 'linear-gradient(180deg, rgba(8,10,15,0.96) 0%, transparent 100%)'
@@ -107,10 +103,9 @@ export default function Navbar({ currentPage }: NavbarProps) {
             WebkitBackdropFilter: 'blur(8px)',
           }}
         >
-          {/* Logo ─────────────────────────────────────────────────────────── */}
           <button
             onClick={goHome}
-            className="font-syne font-bold text-sm tracking-widest uppercase
+            className="font-syne font-bold text-xs min-[320px]:text-sm tracking-widest uppercase shrink-0
                        transition-opacity duration-200 hover:opacity-70
                        focus-visible:outline-none focus-visible:opacity-70"
             style={{ color: 'var(--accent)' }}
@@ -118,23 +113,22 @@ export default function Navbar({ currentPage }: NavbarProps) {
             juannppgd
           </button>
 
-          {/* Desktop: links de sección (solo en home) ─────────────────────── */}
           {isHome && (
-            <nav
+            <div
               aria-label={t('nav.ariaSections')}
               className="hidden min-[990px]:flex items-center gap-1"
             >
               {linkKeys.map((l) => {
-                const sectionId = l.href.replace('#', '')
-                const isActive  = activeSection === sectionId
+                const isActive = activeSection === l.id
                 return (
                   <a
                     key={l.href}
                     href={l.href}
-                    onClick={(e) => { e.preventDefault(); scrollTo(l.href) }}
-                    className="relative font-syne text-xs tracking-widest uppercase
-                               px-3 py-2 transition-colors duration-200
-                               focus-visible:outline-none"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      scrollTo(l.id)
+                    }}
+                    className="relative font-syne text-xs tracking-widest uppercase px-3 py-2 transition-colors duration-200 focus-visible:outline-none"
                     style={{ color: isActive ? 'var(--accent)' : 'var(--muted)' }}
                     onMouseEnter={(e) => {
                       if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--accent)'
@@ -142,7 +136,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
                     onMouseLeave={(e) => {
                       if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--muted)'
                     }}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
                   >
                     {t('nav.' + l.key)}
                     {isActive && (
@@ -156,33 +150,32 @@ export default function Navbar({ currentPage }: NavbarProps) {
                   </a>
                 )
               })}
-            </nav>
+            </div>
           )}
 
-          {/* Desktop: "← Volver" en páginas de servicio ───────────────────── */}
           {!isHome && (
             <button
               onClick={goHome}
-              className="hidden min-[990px]:flex items-center gap-2
-                         font-syne text-xs tracking-widest uppercase
-                         px-3 py-2 transition-colors duration-200
-                         focus-visible:outline-none"
+              className="flex items-center gap-1.5 font-syne text-[11px] sm:text-xs tracking-widest uppercase px-2.5 sm:px-3 py-2 transition-colors duration-200 focus-visible:outline-none shrink-0"
               style={{ color: 'var(--muted)' }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--accent)' }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--muted)' }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.color = 'var(--accent)'
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.color = 'var(--muted)'
+              }}
+              aria-label={t('nav.backHome')}
             >
-               {t('nav.back')}
+              <span className="min-[380px]:hidden" aria-hidden="true">←</span>
+              <span className="hidden min-[380px]:inline">{t('nav.back')}</span>
             </button>
           )}
 
-          {/* Derecha: hamburger + theme + language + CTA ────────────────── */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Hamburger — solo mobile */}
+          <div className="flex items-center gap-1.5 min-[320px]:gap-2 sm:gap-3 shrink-0">
             <button
               ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
-              className="min-[990px]:hidden flex flex-col justify-center items-center gap-[5px] p-2 -mr-1
-                         focus-visible:outline-none rounded"
+              className="min-[990px]:hidden flex flex-col justify-center items-center gap-[5px] p-2 -mr-1 focus-visible:outline-none rounded"
               aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -214,80 +207,69 @@ export default function Navbar({ currentPage }: NavbarProps) {
             <LanguageToggle />
             <ThemeToggle />
 
-            {/* Botón CTA ────────────────────────────────────────────────── */}
             <button
               onClick={handleCTA}
-              className="font-syne text-xs font-bold tracking-wider uppercase
-                         px-4 sm:px-5 py-2.5 rounded-full
-                         transition-all duration-200
-                         focus-visible:outline-none
-                         max-[389px]:hidden"
+              className="font-syne text-xs font-bold tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 focus-visible:outline-none max-[420px]:hidden"
               style={{
-                border:  '1px solid var(--accent)',
-                color:   'var(--accent)',
-                /* El hover se gestiona inline para usar CSS vars correctamente */
+                border: '1px solid var(--accent)',
+                color: 'var(--accent)',
               }}
               onMouseEnter={(e) => {
                 const btn = e.currentTarget as HTMLButtonElement
                 btn.style.background = 'var(--accent)'
-                btn.style.color      = isDark ? '#080A0F' : '#ffffff'
+                btn.style.color = isDark ? '#080A0F' : '#ffffff'
               }}
               onMouseLeave={(e) => {
                 const btn = e.currentTarget as HTMLButtonElement
                 btn.style.background = 'transparent'
-                btn.style.color      = 'var(--accent)'
+                btn.style.color = 'var(--accent)'
               }}
             >
-              {isHome ? t('nav.ctaHome') : t('nav.ctaPage')}
+              {t('nav.ctaHome')}
             </button>
           </div>
         </div>
 
-        {/* ── Menú mobile ───────────────────────────────────────────────────── */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
               id="mobile-menu"
               role="menu"
               aria-label={t('nav.ariaMobile')}
-              className="min-[990px]:hidden"
+              className="min-[990px]:hidden max-h-[80dvh] overflow-y-auto"
               style={{
-                background: isDark
-                  ? 'rgba(8,10,15,0.98)'
-                  : 'rgba(244,246,250,0.98)',
+                background: isDark ? 'rgba(8,10,15,0.98)' : 'rgba(244,246,250,0.98)',
                 borderBottom: '1px solid var(--border)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)',
               }}
               initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y:  0 }}
-              exit={{    opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <ul className="flex flex-col px-5 py-5 gap-1">
+              <ul className="flex flex-col px-4 min-[320px]:px-5 py-4 gap-1">
                 {isHome ? (
                   linkKeys.map((l, i) => {
-                    const sectionId = l.href.replace('#', '')
-                    const isActive  = activeSection === sectionId
+                    const isActive = activeSection === l.id
                     return (
                       <motion.li
                         key={l.href}
                         role="menuitem"
                         initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x:   0 }}
+                        animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: i * 0.04, duration: 0.2 }}
                       >
                         <a
                           href={l.href}
-                          onClick={(e) => { e.preventDefault(); scrollTo(l.href) }}
-                          className="relative flex items-center font-syne text-sm
-                                     tracking-widest uppercase py-3 pl-4
-                                     transition-colors duration-200 w-full
-                                     focus-visible:outline-none"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            scrollTo(l.id)
+                          }}
+                          className="relative flex items-center font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 w-full focus-visible:outline-none"
                           style={{ color: isActive ? 'var(--accent)' : 'var(--text)' }}
-                          aria-current={isActive ? 'page' : undefined}
+                          aria-current={isActive ? 'location' : undefined}
                         >
-                          {/* Indicador lateral activo */}
                           {isActive && (
                             <motion.span
                               layoutId="nav-active-mobile"
@@ -305,27 +287,37 @@ export default function Navbar({ currentPage }: NavbarProps) {
                   <motion.li
                     role="menuitem"
                     initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x:   0 }}
+                    animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     <button
                       onClick={goHome}
-                      className="relative font-syne text-sm tracking-widest uppercase
-                                 py-3 pl-4 transition-colors duration-200
-                                 text-left w-full focus-visible:outline-none"
+                      className="relative font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 text-left w-full focus-visible:outline-none"
                       style={{ color: 'var(--accent)' }}
                     >
                       {t('nav.backHome')}
                     </button>
                   </motion.li>
                 )}
+
+                <li role="menuitem" className="pt-3 mt-2 border-t min-[421px]:hidden" style={{ borderColor: 'var(--border)' }}>
+                  <button
+                    onClick={handleCTA}
+                    className="w-full font-syne text-xs font-bold tracking-widest uppercase px-4 py-3 rounded-full"
+                    style={{
+                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      color: 'var(--on-accent)',
+                    }}
+                  >
+                    {t('nav.ctaHome')}
+                  </button>
+                </li>
               </ul>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
 
-      {/* ── Overlay: cierra el menú al tocar fuera ──────────────────────────── */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -333,7 +325,7 @@ export default function Navbar({ currentPage }: NavbarProps) {
             className="fixed inset-0 z-40 min-[990px]:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{    opacity: 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setMenuOpen(false)}
           />

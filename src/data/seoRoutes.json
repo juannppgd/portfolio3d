@@ -1,0 +1,107 @@
+{
+  "home": {
+    "title": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps & Marketing Digital en Tunja, Colombia",
+    "description": "Juan Pablo Gutiérrez Díaz: desarrollador web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia. Soluciones digitales para emprendedores y empresas.",
+    "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo desarrollador, desarrollador web Tunja Boyacá, desarrollo web Colombia, apps Kotlin, automatización IA, marketing digital Tunja",
+    "path": "/",
+    "ogType": "website",
+    "priority": "1.0",
+    "changefreq": "weekly"
+  },
+  "apoyo-academico": {
+    "title": "Apoyo Académico Universitario — Juan Pablo Gutiérrez",
+    "description": "Orientación y apoyo en trabajos, evaluaciones y proyectos académicos universitarios desde Tunja, Colombia para estudiantes virtuales y presenciales.",
+    "keywords": "apoyo académico Colombia, apoyo académico Tunja, trabajos universitarios, proyectos académicos, evaluaciones universitarias, Juan Pablo Gutiérrez",
+    "path": "/apoyo-academico",
+    "priority": "0.8",
+    "changefreq": "monthly"
+  },
+  "clases-programacion": {
+    "title": "Clases de Programación 1 a 1 y Excel Avanzado — Juan Pablo Gutiérrez",
+    "description": "Clases personalizadas de programación en JavaScript, Python, React, SQL y taller de Excel Avanzado (Microsoft 365). Mentoría 1 a 1 en Tunja y online con material y certificado.",
+    "keywords": "clases programación online, clases programación Tunja, mentorías programación, aprender a programar, Excel avanzado, React, Python, Juan Pablo desarrollador",
+    "path": "/clases-programacion",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "ventas-online": {
+    "title": "Venta Online en Marketplace y MercadoLibre — Juan Pablo Gutiérrez",
+    "description": "Consultoría, publicación y gestión de ventas en Facebook Marketplace y MercadoLibre en Colombia. Compra y venta transparente con perfiles verificados.",
+    "keywords": "vender en MercadoLibre Colombia, Facebook Marketplace Tunja, ventas online, marketplace Colombia, comercio electrónico, Juan Pablo Gutiérrez",
+    "path": "/ventas-online",
+    "priority": "0.8",
+    "changefreq": "monthly"
+  },
+  "optimizacion-cv": {
+    "title": "Optimización de CV para Filtros ATS — Hoja de Vida Profesional",
+    "description": "Diseño y optimización de hojas de vida profesionales adaptadas a filtros ATS por $19 USD. Mejora tu presentación en procesos de selección laboral.",
+    "keywords": "optimización CV, hoja de vida profesional, currículum ATS, diseño CV Colombia, hoja de vida ejecutiva, Tunja, Juan Pablo Gutiérrez",
+    "path": "/optimizacion-cv",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "plantilla-gastos": {
+    "title": "Plantilla Excel Control de Gastos — Regla 50/30/20",
+    "description": "Plantilla Excel profesional para control de gastos personales con la regla 50/30/20, gráficos automáticos y colores inteligentes. $7 USD / 19.000 COP.",
+    "keywords": "plantilla control gastos, Excel finanzas personales, regla 50/30/20, plantilla ahorro, presupuesto personal Excel, finanzas Colombia",
+    "path": "/plantilla-gastos",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "plantilla-habitos": {
+    "title": "Plantilla Excel Rastreo de Hábitos — Productividad 2027",
+    "description": "Plantilla Excel para rastrear hábitos diarios en 2027 con gráficos dinámicos, heatmap anual y seguimiento de rachas. $7 USD / 19.000 COP.",
+    "keywords": "plantilla hábitos Excel, rastreador hábitos 2027, productividad personal, gestión hábitos diarios, Excel productividad, plantilla 2027",
+    "path": "/plantilla-habitos",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "ia-local": {
+    "title": "Automatización con Agentes de IA — WhatsApp, Web y Ecommerce",
+    "description": "Diseño e implementación de agentes inteligentes con IA para WhatsApp, web y ecommerce en Colombia y Latinoamérica. Atención automatizada, leads y procesos internos.",
+    "keywords": "automatización agentes IA, chatbot WhatsApp Colombia, automatización ecommerce, agentes inteligentes Tunja, IA para negocios, Juan Pablo desarrollador",
+    "path": "/ia-local",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "ia-apps": {
+    "title": "Apps Android con Inteligencia Artificial — Recomp y más",
+    "description": "Descubre las 10 apps con IA creadas por Juan Pablo Gutiérrez Díaz en Tunja, Colombia: Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean y Escáner PDF.",
+    "keywords": "apps con IA Colombia, Recomp app, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean, Escáner PDF, Juan Pablo Gutiérrez apps Kotlin",
+    "path": "/ia-apps",
+    "priority": "0.9",
+    "changefreq": "monthly"
+  },
+  "privacidad": {
+    "title": "Política de Privacidad — Juan Pablo Gutiérrez Díaz",
+    "description": "Política de privacidad y tratamiento de datos personales de juanpablogd.com conforme a la Ley 1581 de 2012 (Colombia) y principios GDPR.",
+    "keywords": "política de privacidad, protección de datos Colombia, Ley 1581 de 2012, Juan Pablo Gutiérrez Díaz",
+    "path": "/privacidad",
+    "priority": "0.4",
+    "changefreq": "yearly"
+  },
+  "politica-de-cookies": {
+    "title": "Política de Cookies — Juan Pablo Gutiérrez Díaz",
+    "description": "Información sobre el almacenamiento local y las cookies analíticas opcionales utilizadas en juanpablogd.com.",
+    "keywords": "política de cookies, consentimiento analítico, almacenamiento local, juanpablogd",
+    "path": "/politica-de-cookies",
+    "priority": "0.4",
+    "changefreq": "yearly"
+  },
+  "terminos-y-condiciones": {
+    "title": "Términos y Condiciones — Juan Pablo Gutiérrez Díaz",
+    "description": "Términos y condiciones de uso del sitio web y contratación de servicios digitales de Juan Pablo Gutiérrez Díaz.",
+    "keywords": "términos y condiciones, servicios digitales Colombia, Juan Pablo Gutiérrez Díaz",
+    "path": "/terminos-y-condiciones",
+    "priority": "0.4",
+    "changefreq": "yearly"
+  },
+  "reembolsos": {
+    "title": "Política de Cancelaciones y Reembolsos — Juan Pablo Gutiérrez Díaz",
+    "description": "Condiciones de cancelación, derecho de retracto, garantías comerciales y reembolsos conforme al Estatuto del Consumidor colombiano (Ley 1480 de 2011).",
+    "keywords": "cancelaciones y reembolsos, garantía comercial, derecho de retracto Colombia, Ley 1480",
+    "path": "/reembolsos",
+    "priority": "0.4",
+    "changefreq": "yearly"
+  }
+}

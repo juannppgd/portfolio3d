@@ -12,10 +12,13 @@ export const EMAILJS = {
 } as const
 
 export const SOCIAL = {
+  GITHUB: 'https://github.com/juannppgd',
   LINKEDIN: 'https://www.linkedin.com/in/juannppgd',
   INSTAGRAM: 'https://www.instagram.com/juannppgd',
   YOUTUBE: 'https://www.youtube.com/@juannppgd',
   WHATSAPP: 'https://wa.me/juannppgd',
 } as const
+
+export const AI_CHAT_ENDPOINT = (import.meta.env.VITE_AI_CHAT_ENDPOINT as string | undefined)?.trim() || ''
 
 export const CONTACT_EMAIL = 'contact.juannppgd@gmail.com'

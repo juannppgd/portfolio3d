@@ -314,21 +314,21 @@ export default function IaLocalPage() {
                   }}
                 >
                   <button
+                    type="button"
                     onClick={() => setExpandedFaq(expandedFaq === i ? null : i)}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpandedFaq(expandedFaq === i ? null : i); } }}
                     aria-expanded={expandedFaq === i}
-                    aria-controls={`faq-answer-${i}`}
-                    className="w-full text-left cursor-pointer bg-transparent border-none p-0"
+                    aria-controls={`faq-ialocal-answer-${i}`}
+                    className="w-full text-left cursor-pointer bg-transparent border-none p-0 flex items-center justify-between gap-4"
                     style={{ color: 'inherit' }}
                   >
-                  <div className="flex items-center justify-between gap-4">
-                    <h3
+                    <span
                       className="font-syne font-bold text-sm md:text-base tracking-tight"
                       style={{ color: 'var(--white)' }}
                     >
                       {faq.q}
-                    </h3>
+                    </span>
                     <FaChevronDown
+                      aria-hidden="true"
                       className="transition-transform duration-300 shrink-0"
                       size={18}
                       style={{
@@ -336,19 +336,18 @@ export default function IaLocalPage() {
                         color: 'var(--accent)',
                       }}
                     />
-                  </div>
+                  </button>
 
                   {expandedFaq === i && (
-                    <p
-                      id={`faq-answer-${i}`}
+                    <div
+                      id={`faq-ialocal-answer-${i}`}
                       role="region"
                       className="font-mono text-sm leading-relaxed mt-4"
                       style={{ color: 'var(--muted)' }}
                     >
                       {faq.a}
-                    </p>
+                    </div>
                   )}
-                  </button>
                 </div>
               </FadeIn>
             ))}

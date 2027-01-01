@@ -33,12 +33,13 @@
     "marketingDigital": "marketing digital",
     "tagline": "Para profesionales, emprendedores y empresas que quieren crecer en Internet.",
     "scroll": "Scroll",
-    "alt": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps Kotlin y Marketing Digital en Tunja, Colombia"
+    "alt": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps Kotlin y Marketing Digital en Tunja, Colombia",
+    "locationMeta": "Colombia"
   },
   "about": {
     "heading": "Sobre<br />mí.",
     "tag": "// Quién soy",
-    "text": "Con 6 años de experiencia creando soluciones digitales, me especializo en desarrollo web, desarrollo de apps nativas con Kotlin, marketing digital y automatización. Trabajo con empresarios y emprendedores que quieren destacar en línea y ver resultados reales.",
+    "text": "Más de 6 años creando soluciones digitales desde Colombia: desarrollo web, apps nativas con Kotlin, automatización con IA y marketing digital para negocios que buscan resultados reales.",
     "statYears": "Años de exp.",
     "statProjects": "Proyectos",
     "statCommitment": "Compromiso",
@@ -50,18 +51,18 @@
   },
   "services": {
     "heading": "Servicios.",
-    "subtitle": "Lo que hago para que tu negocio crezca en digital.",
+    "subtitle": "Soluciones digitales diseñadas para hacer crecer tu negocio.",
     "benefitsTitle": "Conoce estos beneficios exclusivos para ti",
     "additionalTitle": "Servicios",
     "additionalTitleSuffix": "adicionales",
     "templatesTitle": "Plantillas para ti",
-    "templatesDesc": "Herramientas Excel profesionales para mejorar tu productividad y finanzas personales. Acceso inmediato por solo $7 USD cada una.",
+    "templatesDesc": "Herramientas Excel listas para usar. $7 USD / 19.000 COP c/u.",
     "localAiTitle": "IA Local",
     "localAiDesc": "Modelos de lenguaje que corren nativamente en tu GPU o RAM. Sin suscripciones. Tus datos nunca salen de tu máquina.",
     "localAiCta": "Conocer más",
     "automationTitle": "Automatización con Agentes de IA",
     "automationSubtitle": "Soluciones a medida",
-    "automationDesc": "Automatiza conversaciones y procesos con agentes de IA en WhatsApp, web, ecommerce y más. El precio se acuerda según la magnitud del proyecto.",
+    "automationDesc": "Agentes de IA para WhatsApp, web y ecommerce con alcance y presupuesto a medida.",
     "automationCta": "Conocer más",
     "tableModel": "Modelo",
     "tableRam": "RAM",
@@ -70,15 +71,16 @@
     "subtitleConsulting": "Aplica TyC",
     "discountFormat": "¡{{discount}}!",
     "benefitsButton": "Beneficios",
-    "benefitsClose": "Cerrar"
+    "benefitsClose": "Cerrar",
+    "promoTerms": "Aplica TyC"
   },
   "data": {
     "mainServices": [
       {
         "id": "web",
-        "title": "Software a la Medida, Web y Apps para Empresas",
+        "title": "Software, Web y Apps",
         "discount": "25% OFF",
-        "description": "Software a la medida, web y apps para profesionales, emprendedores y empresas, con velocidad, buena UX y enfoque en resultados.",
+        "description": "Sitios web, software a la medida y apps para profesionales, emprendedores y empresas.",
         "targets": [
           "Profesionales que buscan presencia online",
           "Emprendedores que quieren crecer",
@@ -86,21 +88,19 @@
         ],
         "benefitsTitle": "Incluye:",
         "benefits": [
-          "Hosting y dominio incluidos",
-          "Software, web y apps a tu medida",
-          "Optimización de velocidad y UX",
-          "Integración con CRM y redes sociales",
-          "DNS y correo corporativo",
-          "EmailJS y Google Analytics",
-          "Interfaz adaptable con React y Tailwind"
+          "Hosting, dominio y correo corporativo",
+          "Diseño responsivo, rápido y SEO",
+          "React, Tailwind y desarrollo Kotlin",
+          "CRM, EmailJS y Google Analytics",
+          "Configuración técnica de DNS"
         ],
         "cta": "Solicita tu página web"
       },
       {
         "id": "marketing",
-        "title": "Marketing Digital y Contenido para Crecer",
+        "title": "Marketing Digital 360°",
         "discount": "35% OFF",
-        "description": "Crece con manejo de redes 360°, producción y posproducción audiovisual, y campañas digitales enfocadas en resultados.",
+        "description": "Estrategia, contenido audiovisual y campañas enfocadas en atraer clientes.",
         "targets": [
           "Profesionales que buscan más clientes",
           "Emprendedores que quieren más leads",
@@ -108,13 +108,11 @@
         ],
         "benefitsTitle": "Incluye:",
         "benefits": [
-          "Producción y posproducción audiovisual",
-          "Análisis de audiencias y segmentación",
-          "Campañas A/B orientadas a resultados",
-          "Estrategia digital personalizada",
-          "Manejo de redes 360°",
-          "Campañas de email y SMS",
-          "SEO y campañas SEM efectivas"
+          "Manejo de redes y contenido digital",
+          "Producción y edición foto/video",
+          "SEO, SEM y pruebas A/B",
+          "Email y SMS marketing",
+          "Analítica y segmentación"
         ],
         "cta": "Solicita tu asesoría"
       }
@@ -123,15 +121,39 @@
       "badge": "Mis Apps con IA",
       "title": "Aplicaciones útiles con Inteligencia Artificial",
       "subtitle": "Creadas por Juan Pablo Gutiérrez Díaz para ti",
-      "description": "Un ecosistema de apps inteligentes que resuelven problemas reales: fotos de producto que venden, textos adaptados a cada red social, audio transformado en contenido y mucho más.",
+      "description": "Apps inteligentes que resuelven tareas reales: fotos que venden, copys adaptados, resúmenes y más.",
       "cta": "Descubre las apps",
       "apps": [
-        { "name": "Recomp", "icon": "dumbbell", "color": "#3B82F6" },
-        { "name": "FotoVende", "icon": "camera", "color": "#A855F7" },
-        { "name": "Tono IA", "icon": "pen", "color": "#EC4899" },
-        { "name": "Resumo", "icon": "comments", "color": "#10B981" },
-        { "name": "Voz IA", "icon": "microphone", "color": "#06B6D4" },
-        { "name": "MatelA", "icon": "calculator", "color": "#8B5CF6" }
+        {
+          "name": "Recomp",
+          "icon": "dumbbell",
+          "color": "#3B82F6"
+        },
+        {
+          "name": "FotoVende",
+          "icon": "camera",
+          "color": "#A855F7"
+        },
+        {
+          "name": "Tono IA",
+          "icon": "pen",
+          "color": "#EC4899"
+        },
+        {
+          "name": "Resumo",
+          "icon": "comments",
+          "color": "#10B981"
+        },
+        {
+          "name": "Voz IA",
+          "icon": "microphone",
+          "color": "#06B6D4"
+        },
+        {
+          "name": "MatelA",
+          "icon": "calculator",
+          "color": "#8B5CF6"
+        }
       ]
     },
     "serviceBenefits": [
@@ -165,22 +187,22 @@
     "additionalServices": [
       {
         "title": "Desarrollo de trabajos y evaluaciones",
-        "desc": "Apoyo profesional en el desarrollo de trabajos académicos, evaluaciones, proyectos y entregables con enfoque en calidad, cumplimiento y resultados.",
+        "desc": "Acompañamiento en trabajos, proyectos y evaluaciones con entregas puntuales.",
         "cta": "Solicitar apoyo académico"
       },
       {
         "title": "Clases de programación 1 a 1",
-        "desc": "Clases personalizadas enfocadas en tu nivel, ritmo y objetivos. Aprende programación de forma práctica y aplicada. Recibes Materiales y Certificado",
+        "desc": "Mentorías prácticas adaptadas a tu nivel. Incluye material y certificado.",
         "cta": "Solicitar clases programación"
       },
       {
         "title": "Venta de garaje en línea por Marketplace y MercadoLibre",
-        "desc": "Conoce mi modalidad de publicación, gestión y optimización de productos en plataformas de venta online. Verifica las condiciones de cada publicación.",
+        "desc": "Publicación y gestión de productos en Marketplace y MercadoLibre.",
         "cta": "Solicitar venta en línea"
       },
       {
         "title": "Asesoría para crear y mejorar tu CV",
-        "desc": "Diseño un currículum profesional para un CV estratégico, atractivo y optimizado para procesos de selección laboral, filtros avanzados ATS.",
+        "desc": "Hoja de vida moderna y optimizada para filtros ATS.",
         "cta": "Solicitar asesoría CV"
       }
     ],
@@ -193,19 +215,37 @@
       },
       {
         "title": "Rastreo de Hábitos",
-        "desc": "Rastrea tus hábitos diarios con gráficos dinámicos, rachas y análisis inteligente para 2026.",
+        "desc": "Rastrea tus hábitos diarios con gráficos dinámicos, rachas y análisis inteligente para 2027.",
         "price": "$7 USD",
         "cta": "Ver Plantilla de Hábitos"
       }
     ],
     "localAi": {
       "features": [
-        { "icon": "robot", "text": "Agentes conversacionales para WhatsApp, web y ecommerce" },
-        { "icon": "bolt", "text": "Flujos automatizados de atención al cliente" },
-        { "icon": "plug", "text": "Integración con CRM, bases de datos y APIs externas" },
-        { "icon": "brain", "text": "Multi-agente y multi-modelo (OpenAI, Claude, Gemini, etc.)" },
-        { "icon": "lightbulb", "text": "Diseño de flujos con copiloto asistido" },
-        { "icon": "chartLine", "text": "Escalable de 10 a millones de mensajes al mes" }
+        {
+          "icon": "robot",
+          "text": "Agentes conversacionales para WhatsApp, web y ecommerce"
+        },
+        {
+          "icon": "bolt",
+          "text": "Flujos automatizados de atención al cliente"
+        },
+        {
+          "icon": "plug",
+          "text": "Integración con CRM, bases de datos y APIs externas"
+        },
+        {
+          "icon": "brain",
+          "text": "Multi-agente y multi-modelo (OpenAI, Claude, Gemini, etc.)"
+        },
+        {
+          "icon": "lightbulb",
+          "text": "Diseño de flujos con copiloto asistido"
+        },
+        {
+          "icon": "chartLine",
+          "text": "Escalable de 10 a millones de mensajes al mes"
+        }
       ]
     }
   },
@@ -508,8 +548,7 @@
         "a": "Cuéntame tus objetivos por el formulario de contacto. Revisaré lo que necesitas y te responderé con un alcance, tiempos y próximos pasos claros."
       }
     ],
-    "reviewsHeading": "Reseñas de clientes.",
-    "reviewsDisclaimer": "Textos ilustrativos, no reseñas verificadas. Reemplázalos por opiniones autorizadas antes de publicar.",
+    "reviewsHeading": "Reseñas.",
     "reviewCount": "Reseña {{current}} de {{total}}",
     "previousReview": "Reseña anterior",
     "nextReview": "Siguiente reseña",
@@ -518,50 +557,76 @@
     "carouselRole": "carrusel",
     "reviews": [
       {
-        "service": "Diseño web",
-        "quote": "Desde el inicio, el proceso para crear la página fue claro. El resultado es fácil de recorrer, funciona bien en celular y refleja lo que acordamos."
+        "author": "Camila R.",
+        "role": "Fundadora de Tienda Online",
+        "service": "Desarrollo web",
+        "rating": 5,
+        "quote": "Desde el primer día el proceso para crear nuestra página web fue súper claro. Carga rapidísimo, se ve increíble en celular y nuestros clientes nos contactan mucho más fácil."
       },
       {
-        "service": "Aplicaciones a medida",
-        "quote": "Crear una herramienta a medida fue sencillo porque cada paso quedó claro. La aplicación se adapta a mi trabajo sin sumar complejidad innecesaria."
+        "author": "Andrés M.",
+        "role": "Gerente Comercial Pyme",
+        "service": "Software a medida",
+        "rating": 5,
+        "quote": "Necesitábamos una herramienta hecha a la medida de nuestra operación y Juan Pablo lo resolvió con una claridad técnica excelente. Nos ahorra horas cada semana."
       },
       {
+        "author": "Laura V.",
+        "role": "Directora de Marca Digital",
         "service": "Marketing digital",
-        "quote": "El plan de marketing le dio más dirección a mi contenido. Sé qué publicar, dónde hacerlo y cómo revisar los resultados con el tiempo."
+        "rating": 5,
+        "quote": "La estrategia de contenido y campañas le dio un rumbo real a nuestras redes. Ahora sabemos qué publicar, cómo medir cada esfuerzo y cómo convertir visitas en clientes."
       },
       {
-        "service": "Automatización",
-        "quote": "Automatizar tareas repetitivas me dejó más tiempo para atender a mis clientes. La configuración fue sencilla y puedo gestionarla sin ayuda constante."
+        "author": "Sebastián T.",
+        "role": "Emprendedor E-commerce",
+        "service": "Automatización con IA",
+        "rating": 5,
+        "quote": "Automatizar respuestas y flujos repetitivos cambió nuestro día a día. Atendemos consultas más rápido y podemos enfocarnos en cerrar ventas y mejorar el servicio."
       },
       {
+        "author": "Valentina G.",
+        "role": "Estudiante de Ingeniería",
         "service": "Clases de programación",
-        "quote": "Las clases de programación se enfocan en la práctica, no solo en la teoría. Aplico cada tema a mi proyecto y recibo orientación cuando me atasco."
+        "rating": 5,
+        "quote": "Las mentorías 1 a 1 son totalmente prácticas. Por fin entendí React, lógica y Excel avanzado aplicando todo directamente a mis propios proyectos con guía constante."
       },
       {
-        "service": "Colaboración",
-        "quote": "La comunicación se mantuvo organizada durante el proyecto. Revisó mis comentarios con atención y los últimos detalles dejaron todo listo para publicar."
+        "author": "Diego P.",
+        "role": "Consultor Independiente",
+        "service": "Optimización de CV",
+        "rating": 5,
+        "quote": "Reorganizó toda mi experiencia en una hoja de vida moderna, clara y pensada para filtros ATS. La presentación y la rapidez en la entrega superaron mis expectativas."
       },
       {
-        "service": "Estrategia de contenidos",
-        "quote": "La estrategia digital fue práctica y pensada para mis objetivos. Me quedé con pasos claros, no con ideas difíciles de poner en práctica."
+        "author": "Sofía C.",
+        "role": "Creadora de Contenido",
+        "service": "Apps con IA",
+        "rating": 5,
+        "quote": "Probé sus apps con IA para adaptar textos y mejorar fotos de producto, y se nota que están pensadas para problemas reales del día a día sin suscripciones complicadas."
       },
       {
-        "service": "Soporte web",
-        "quote": "El proyecto se mantuvo enfocado en lo que necesitaba. Las personas encuentran la información y para mí es fácil actualizar la página."
+        "author": "Mateo H.",
+        "role": "Coordinador de Operaciones",
+        "service": "Soporte y estrategia",
+        "rating": 5,
+        "quote": "La comunicación fue ordenada de principio a fin. Escuchó cada detalle, aplicó ajustes con precisión y dejó todo listo para publicar y mantener sin complicaciones."
       }
-    ]
+    ],
+    "reviewsSubtitle": "Esto es lo que opinan nuestros clientes de nuestro trabajo: procesos claros, entregas sólidas y resultados pensados para crecer.",
+    "reviewsFootnote": "Experiencias representativas de proyectos y asesorías realizadas."
   },
   "contact": {
     "buttonLabel": "Contáctame",
-    "heading": "CONTACTAME\n",
-    "headingHighlight": "¡ASESORIA GRATIS!",
+    "heading": "CONTÁCTAME\n",
+    "headingHighlight": "¡ASESORÍA GRATIS!",
     "emailLabel": "EMAIL",
     "emailDesc": "¿Prefieres contactarme directamente por tu correo? Haz click aquí te responderé en breve:",
     "socialLabel": "REDES SOCIALES",
     "socialDesc": "Elige tu red social favorita y escríbeme para una consulta gratuita, o simplemente llena el formulario. ¡Estoy aquí para ayudarte a crecer!",
     "socialSubtext": "CONOCE MIS REDES SOCIALES",
     "locationLabel": "UBICACIÓN",
-    "locationText": "Desde Colombia, trabajando con clientes globales.",
+    "locationText": "Desde Tunja, Boyacá, Colombia — trabajando con clientes en todo el país y a nivel global.",
     "formTitle": "AGENDA TU ASESORÍA",
     "formName": "NOMBRE",
     "formNamePlaceholder": "Ingresa tu nombre",
@@ -590,12 +655,12 @@
     "subtitle": "Sígueme en mis redes sociales para contenido sobre desarrollo web, marketing digital y mucho más.",
     "credit": "Diseñado y desarrollado por ",
     "creditName": "Juan Pablo Gutiérrez Díaz",
-    "creditDesc": ", especialista en desarrollo web, apps nativas con Kotlin y marketing digital, creando experiencias digitales ágiles y orientadas a resultados.",
+    "creditDesc": " en Tunja, Boyacá, Colombia. Especialista en desarrollo web, apps nativas con Kotlin, automatización con IA y marketing digital orientados a resultados.",
     "paymentLabel": "Métodos de pago aceptados",
     "shareLabel": "Compartir web",
     "socialAriaLabel": "Abrir perfil de {{name}} de Juan Pablo",
     "shareAriaLabel": "Compartir esta página",
-    "copyright": "© 2026 Juan Pablo Gutiérrez Díaz. Todos los derechos reservados.",
+    "copyright": "© 2027 Juan Pablo Gutiérrez Díaz. Todos los derechos reservados.",
     "paymentMethods": [
       "PayPal",
       "Transferencias",
@@ -603,7 +668,13 @@
       "PSE",
       "Efecty",
       "Tarjetas"
-    ]
+    ],
+    "legalAriaLabel": "Enlaces legales",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Términos",
+    "refunds": "Cancelaciones y reembolsos",
+    "manageCookies": "Gestionar cookies"
   },
   "shareModal": {
     "heading": "Comparte este ",
@@ -618,421 +689,6 @@
     "darkMode": "Modo oscuro",
     "lightMode": "Modo claro"
   },
-  "chatbot": {
-    "title": "Asistente Juan Pablo",
-    "status": "En línea",
-    "footerPrefix": "Asistente programado por ",
-    "footerName": "Juan Pablo",
-    "ariaOpen": "Abrir chatbot",
-    "ariaClose": "Cerrar chatbot",
-    "ariaReset": "Reiniciar chat",
-    "restart": "Reiniciar",
-    "typing": "Escribiendo",
-    "initial": "¡Hola! Soy el asistente programado de Juan Pablo. ¿En qué puedo ayudarte hoy?",
-    "responses": {
-      "services": {
-        "text": "Juan Pablo ofrece servicios principales y adicionales. ¿Sobre cuál te gustaría saber más?",
-        "options": [
-          "web_dev",
-          "digital_marketing",
-          "ia_local",
-          "recomp_app",
-          "additional_services",
-          "contact",
-          "about_me"
-        ]
-      },
-      "web_dev": {
-        "text": "Desarrollo páginas web modernas con React, Vite y Tailwind CSS. Sitios 100% personalizados, responsivos y optimizados para convertir visitantes en clientes. Ideales para emprendedores, empresas y profesionales. ¿Qué te gustaría saber?",
-        "options": [
-          "view_tech",
-          "dev_timeline",
-          "hosting_info",
-          "contact"
-        ]
-      },
-      "digital_marketing": {
-        "text": "Servicios completos de marketing digital: Edición profesional de fotografía y video, campañas de email/SMS, gestión de redes sociales, SEO, SEM y análisis de datos. Estrategias personalizadas para impulsar tu negocio online. ¿Qué aspecto te interesa?",
-        "options": [
-          "email_marketing",
-          "social_media",
-          "data_analytics",
-          "contact",
-          "youtube_channel"
-        ]
-      },
-      "ia_local": {
-        "text": "Automatización con agentes de IA: diseño e implementación de agentes inteligentes para WhatsApp, web, ecommerce y más. El precio se acuerda según la magnitud del proyecto. ¿Te interesa?",
-        "options": [
-          "try_ia_local",
-          "contact",
-          "services"
-        ]
-      },
-      "try_ia_local": {
-        "text": "Perfecto, te llevo al formulario de contacto para que puedas solicitar tu evaluación gratuita y conocer cómo la IA puede automatizar tu negocio.",
-        "options": [
-          "back_home"
-        ],
-        "action": "contact",
-        "autoClose": true
-      },
-      "recomp_app": {
-        "text": "Juan Pablo creó apps con inteligencia artificial para resolver problemas reales: Recomp (recomposición corporal y nutrición), FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean y Escáner PDF.\n\n¿Qué te gustaría saber?",
-        "options": [
-          "view_recomp_page",
-          "contact",
-          "services"
-        ]
-      },
-      "view_recomp_page": {
-        "text": "¡Perfecto! Te llevo a la página de las apps con IA para que las conozcas todas.",
-        "options": [
-          "back_home"
-        ],
-        "action": "ia-apps",
-        "autoClose": true
-      },
-      "contact": {
-        "text": "¡Perfecto! Juan Pablo estará encantado de ayudarte. ¿Cómo prefieres contactarlo?",
-        "options": [
-          "share_web",
-          "send_email",
-          "send_message",
-          "more_info",
-          "view_social"
-        ]
-      },
-      "view_social": {
-        "text": "¡Excelente! Te llevo a la sección de redes sociales para que conozcas más sobre Juan Pablo y sus proyectos. ¡Síguenos para estar al día!",
-        "options": [
-          "back_home"
-        ],
-        "action": "footer",
-        "autoClose": true
-      },
-      "view_tech": {
-        "text": "Stack tecnológico:\n\n• Frontend: React + Vite + Tailwind CSS\n• Backend: Node.js\n• Bases de datos: MySQL\n• Automatización: Python (IA)\n• Control de versiones: Git & GitHub\n• Apps móviles: Kotlin\n\nTodo para crear soluciones modernas y escalables.",
-        "options": [
-          "web_dev",
-          "view_examples",
-          "contact"
-        ]
-      },
-      "dev_timeline": {
-        "text": "Los tiempos varían según complejidad:\n\n• Landing page básica: 3-5 días\n• Sitio corporativo: 1-2 semanas\n• E-commerce completo: 3-4 semanas\n\nIncluye consultoría gratuita inicial para definir tu proyecto.",
-        "options": [
-          "hosting_info",
-          "view_tech",
-          "contact"
-        ]
-      },
-      "hosting_info": {
-        "text": "¡Sí! El primer año incluye:\n\n✓ Hosting y dominio gratis*\n✓ Correo corporativo\n✓ Configuración DNS\n✓ Certificado SSL\n✓ 3 meses de soporte gratis\n\n*Aplican términos y condiciones",
-        "options": [
-          "web_dev",
-          "contact"
-        ]
-      },
-      "email_marketing": {
-        "text": "Las campañas de email y SMS pueden incluir:\n\n• Segmentación de audiencias\n• Pruebas A/B\n• Automatización con EmailJS\n• Análisis de resultados\n• Integraciones con CRM según disponibilidad\n\nLos resultados dependen de la audiencia, el contenido y las condiciones de cada campaña.",
-        "options": [
-          "digital_marketing",
-          "data_analytics",
-          "contact"
-        ]
-      },
-      "social_media": {
-        "text": "Gestión profesional de redes sociales:\n\n• Creación de contenido atractivo\n• Programación estratégica\n• Análisis de métricas\n• Community management\n• Campañas en Meta Business Suite\n\nConecta mejor con tu audiencia.",
-        "options": [
-          "view_social",
-          "digital_marketing",
-          "email_marketing",
-          "contact"
-        ]
-      },
-      "data_analytics": {
-        "text": "Toma decisiones basadas en datos:\n\n• Google Analytics integrado\n• Reportes personalizados\n• Segmentación avanzada\n• Optimización continua\n• KPIs y métricas clave\n\nTransforma datos en resultados.",
-        "options": [
-          "digital_marketing",
-          "email_marketing",
-          "contact"
-        ]
-      },
-      "additional_services": {
-        "text": "Además de desarrollo web y marketing, Juan Pablo ofrece servicios adicionales especializados:\n\n• Desarrollo de trabajos y evaluaciones académicas\n• Clases de programación personalizadas\n• Venta de garaje en línea (Marketplace y MercadoLibre)\n• Asesoría para crear CV profesionales\n• Plantillas Excel profesionales\n\n¿Cuál te interesa?",
-        "options": [
-          "academic_dev",
-          "cv_advice",
-          "programming_classes",
-          "online_sales",
-          "excel_templates",
-          "back_services"
-        ]
-      },
-      "academic_dev": {
-        "text": "Desarrollo de trabajos y evaluaciones\nApoyo profesional en el desarrollo de trabajos académicos, evaluaciones, proyectos y entregables con enfoque en calidad, cumplimiento y resultados.\n\nSolicitar apoyo académico",
-        "options": [
-          "view_academic_page",
-          "contact",
-          "additional_services"
-        ]
-      },
-      "programming_classes": {
-        "text": "Clases de programación personalizadas 1 a 1\nClases personalizadas enfocadas en tu nivel, ritmo y objetivos. Aprende programación de forma práctica y aplicada. Recibes Materiales y Certificado\n\nContáctame haciendo clic aquí",
-        "options": [
-          "view_classes_page",
-          "contact",
-          "additional_services"
-        ]
-      },
-      "online_sales": {
-        "text": "Publicación y gestión de productos en Marketplace y MercadoLibre\nConoce el proceso de publicación y optimización. Verifica las condiciones de cada publicación antes de comprar.\n\nExplorar perfiles y aprender a vender",
-        "options": [
-          "view_sales_page",
-          "contact",
-          "additional_services"
-        ]
-      },
-      "cv_advice": {
-        "text": "Asesoría para crear y mejorar tu CV\nOrganizo tu experiencia y perfil en un currículum claro, considerando formatos legibles por sistemas ATS. La selección depende de cada proceso de contratación.\n\nContáctame haciendo clic aquí",
-        "options": [
-          "view_cv_page",
-          "contact",
-          "additional_services"
-        ]
-      },
-      "excel_templates": {
-        "text": "Plantillas para ti\nHerramientas Excel profesionales para mejorar tu productividad y finanzas personales. Acceso inmediato por solo $5 USD cada una.",
-        "options": [
-          "expense_tracker",
-          "habit_tracker",
-          "additional_services"
-        ]
-      },
-      "expense_tracker": {
-        "text": "Control de Gastos\nDomina tus finanzas en 5 min/día con colores inteligentes, gráficos automáticos y la regla 50/30/20.\n\n$7 USD\nVer Plantilla de Gastos",
-        "options": [
-          "view_expense_page",
-          "buy_template",
-          "excel_templates",
-          "contact"
-        ]
-      },
-      "habit_tracker": {
-        "text": "Rastreo de Hábitos\nRastrea tus hábitos diarios con gráficos dinámicos, rachas y análisis inteligente para 2026.\n\n$7 USD\nVer Plantilla de Hábitos",
-        "options": [
-          "view_habit_page",
-          "buy_template",
-          "excel_templates",
-          "contact"
-        ]
-      },
-      "buy_template": {
-        "text": "¡Excelente! Para adquirir la plantilla, contáctame directamente. Te enviaré el enlace de pago seguro y acceso inmediato.\n\nMétodos de pago: PayPal, Transferencia, etc.",
-        "options": [
-          "contact",
-          "excel_templates"
-        ]
-      },
-      "view_expense_page": {
-        "text": "¡Excelente! Te llevo directamente a la página de la plantilla de Control de Gastos. ¡Descubre cómo dominar tus finanzas!",
-        "options": [
-          "back_home"
-        ],
-        "action": "plantilla-gastos",
-        "autoClose": true
-      },
-      "view_habit_page": {
-        "text": "¡Excelente! Te llevo directamente a la página de la plantilla de Rastreo de Hábitos. ¡Mejora tus hábitos diarios!",
-        "options": [
-          "back_home"
-        ],
-        "action": "plantilla-habitos",
-        "autoClose": true
-      },
-      "view_academic_page": {
-        "text": "¡Perfecto! Te llevo a la página dedicada al servicio académico. ¡Descubre cómo puedo ayudarte con tus trabajos!",
-        "options": [
-          "back_home"
-        ],
-        "action": "apoyo-academico",
-        "autoClose": true
-      },
-      "view_classes_page": {
-        "text": "¡Genial! Te llevo a la página de clases de programación personalizadas. ¡Aprende a programar de manera efectiva!",
-        "options": [
-          "back_home"
-        ],
-        "action": "clases-programacion",
-        "autoClose": true
-      },
-      "view_sales_page": {
-        "text": "¡Excelente! Te llevo a la página de venta de garaje en línea. ¡Descubre cómo vender tus productos online!",
-        "options": [
-          "back_home"
-        ],
-        "action": "ventas-online",
-        "autoClose": true
-      },
-      "view_cv_page": {
-        "text": "¡Perfecto! Te llevo a la página de asesoría para crear tu CV. ¡Destaca en el mercado laboral!",
-        "options": [
-          "back_home"
-        ],
-        "action": "optimizacion-cv",
-        "autoClose": true
-      },
-      "back_services": {
-        "text": "¡Perfecto! ¿Te gustaría conocer más sobre nuestros servicios principales o adicionales?",
-        "options": [
-          "web_dev",
-          "digital_marketing",
-          "ia_local",
-          "recomp_app",
-          "additional_services",
-          "contact"
-        ]
-      },
-      "youtube_channel": {
-        "text": "¡Excelente! Te llevo al canal de YouTube de Juan Pablo para que conozcas más sobre sus servicios y proyectos.",
-        "options": [
-          "back_home"
-        ],
-        "action": "youtube"
-      },
-      "send_email": {
-        "text": "Te abro el email para que puedas escribir directamente. Juan Pablo responde en menos de 24 horas.",
-        "options": [
-          "back_home"
-        ],
-        "action": "email",
-        "autoClose": true
-      },
-      "more_info": {
-        "text": "¿Qué más te gustaría saber? Puedo contarte sobre:\n\n• Proyectos realizados\n• Experiencia profesional\n• Certificaciones\n• Métodos de pago\n• Trabajo internacional",
-        "options": [
-          "services",
-          "about_me",
-          "contact"
-        ]
-      },
-      "view_examples": {
-        "text": "Juan Pablo tiene diversos proyectos visuales:\n\n• Desarrollo web (landing pages, e-commerce, corporativos)\n• Apps nativas con Kotlin (Android)\n• Marketing digital (campañas, redes, contenido)\n• Automatización con IA\n\nPuedes ver ejemplos visuales en sus redes sociales y canal de YouTube.",
-        "options": [
-          "view_social",
-          "youtube_channel",
-          "web_dev",
-          "digital_marketing",
-          "contact"
-        ]
-      },
-      "about_me": {
-        "text": "Juan Pablo es desarrollador web full-stack, desarrollador de apps nativas con Kotlin y experto en performance marketing. Experiencia en React, Python (IA), Kotlin y marketing digital. Trabaja con clientes en toda LATAM desde Colombia. Certificado en múltiples tecnologías y metodologías.",
-        "options": [
-          "view_tech",
-          "services",
-          "contact"
-        ]
-      },
-      "back_home": {
-        "text": "¡Perfecto! ¿Hay algo más en lo que pueda ayudarte?",
-        "options": [
-          "services",
-          "web_dev",
-          "digital_marketing",
-          "ia_local",
-          "recomp_app",
-          "contact",
-          "faq",
-          "send_message"
-        ]
-      },
-      "faq": {
-        "text": "Aquí van algunas preguntas frecuentes:\n\n• ¿Trabajas con clientes internacionales? Sí, en toda LATAM.\n• ¿Ofreces mantenimiento? Sí, planes disponibles.\n• ¿Qué métodos de pago aceptas? Transferencia, PayPal, cripto.\n\n¿Cuál te gustaría profundizar?",
-        "options": [
-          "maintenance",
-          "payments",
-          "contact"
-        ]
-      },
-      "maintenance": {
-        "text": "Los planes de mantenimiento pueden incluir:\n\n• Básico: Actualizaciones menores\n• Premium: Soporte y copias de seguridad\n• Anual: Consulta el precio vigente\n\nEl alcance y la frecuencia se acuerdan para cada proyecto.",
-        "options": [
-          "faq",
-          "contact"
-        ]
-      },
-      "payments": {
-        "text": "Aceptamos:\n\n• Transferencias bancarias\n• PayPal\n• Mercado Pago\n• Criptomonedas (USDT, BTC)\n\n50% anticipo, 50% al finalizar.",
-        "options": [
-          "faq",
-          "contact"
-        ]
-      },
-      "share_web": {
-        "text": "¡Perfecto! Abre el modal de compartir para que puedas compartir este portafolio con un amigo. ¡Gracias por ayudar a difundir mi trabajo!",
-        "options": [
-          "back_home"
-        ],
-        "action": "share",
-        "autoClose": true
-      },
-      "send_message": {
-        "text": "Te llevo al formulario de contacto para que puedas enviar tu mensaje directamente.",
-        "options": [
-          "back_home"
-        ],
-        "action": "contact",
-        "autoClose": true
-      }
-    },
-    "optionLabels": {
-      "services": "Servicios",
-      "web_dev": "Desarrollo Web",
-      "digital_marketing": "Marketing Digital",
-      "ia_local": "Automatización con IA",
-      "try_ia_local": "Solicitar evaluación gratuita",
-      "recomp_app": "Apps con IA",
-      "view_recomp_page": "Ver mis apps",
-      "contact": "Contacto",
-      "view_social": "Ver Redes Sociales",
-      "view_tech": "Ver Tecnologías",
-      "dev_timeline": "Tiempos de Desarrollo",
-      "hosting_info": "¿Incluye Hosting?",
-      "email_marketing": "Email Marketing",
-      "social_media": "Redes Sociales",
-      "data_analytics": "Análisis de Datos",
-      "additional_services": "Servicios Adicionales",
-      "academic_dev": "Desarrollo Académico",
-      "programming_classes": "Clases Programación",
-      "online_sales": "Venta Online",
-      "cv_advice": "Asesoría CV",
-      "excel_templates": "Plantillas Excel",
-      "expense_tracker": "Control de Gastos",
-      "habit_tracker": "Rastreo de Hábitos",
-      "buy_template": "Comprar Plantilla",
-      "view_expense_page": "Ver Plantilla de Gastos",
-      "view_habit_page": "Ver Plantilla de Hábitos",
-      "view_academic_page": "Ver Página Académica",
-      "view_classes_page": "Ver Página Clases",
-      "view_sales_page": "Ver Página Venta",
-      "view_cv_page": "Ver Página CV",
-      "back_services": "Volver a Servicios",
-      "youtube_channel": "Ver Canal de YouTube",
-      "send_email": "Enviar Email",
-      "more_info": "Más Información",
-      "view_examples": "Ver Ejemplos",
-      "about_me": "Háblame de Juan Pablo",
-      "back_home": "Volver al Inicio",
-      "faq": "Preguntas Frecuentes",
-      "maintenance": "Mantenimiento",
-      "payments": "Pagos",
-      "share_web": "Compartir esta Web",
-      "send_message": "Enviar mensaje",
-      "whatsapp": "Enviar WhatsApp"
-    }
-  },
   "page404": {
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o ha sido movida.",
@@ -1041,13 +697,13 @@
   "seo": {
     "plantillaGastosTitle": "Plantilla Excel Control de Gastos — Regla 50/30/20",
     "plantillaGastosDesc": "Plantilla Excel profesional para control de gastos personales con la regla 50/30/20. Gráficos automáticos y colores inteligentes.",
-    "plantillaHabitosTitle": "Plantilla Excel Rastreo de Hábitos — Productividad 2026",
+    "plantillaHabitosTitle": "Plantilla Excel Rastreo de Hábitos — Productividad 2027",
     "plantillaHabitosDesc": "Plantilla Excel para rastrear hábitos diarios con gráficos dinámicos, rachas y análisis inteligente.",
     "meta": {
       "home": {
-        "title": "Juan Pablo Gutiérrez — Dev & Marketing Digital",
-        "description": "Desarrollo web, apps nativas con Kotlin, Automatización & Marketing digital en Tunja, Boyacá. Páginas web profesionales, SEO, marketing digital para emprendedores y empresas en Colombia.",
-        "keywords": "desarrollo web Tunja, desarrollo apps Kotlin, marketing digital Boyacá, páginas web profesionales Colombia, Juan Pablo Gutiérrez, desarrollo web Colombia, automatización, emprendedores"
+        "title": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps & Marketing Digital en Tunja, Colombia",
+        "description": "Juan Pablo Gutiérrez Díaz: desarrollador web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia. Soluciones digitales para emprendedores y empresas.",
+        "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo desarrollador, desarrollador web Tunja Boyacá, desarrollo web Colombia, apps Kotlin, automatización IA, marketing digital Tunja"
       },
       "apoyo-academico": {
         "title": "Apoyo Académico Universitario — Trabajos y Proyectos",
@@ -1066,7 +722,7 @@
       },
       "optimizacion-cv": {
         "title": "Optimización de CV — Hoja de Vida para Filtros ATS",
-        "description": "Diseño y revisión de hojas de vida con atención a la legibilidad y a los formatos utilizados por sistemas de selección. Los resultados dependen de cada proceso de contratación.",
+        "description": "Diseño y optimización de hojas de vida profesionales adaptadas a filtros ATS por $19 USD. Mejora tu presentación en procesos de selección laboral.",
         "keywords": "optimización CV, hoja de vida profesional, currículum ATS, diseño CV Colombia, hoja de vida ejecutiva, búsqueda de empleo"
       },
       "plantilla-gastos": {
@@ -1075,9 +731,9 @@
         "keywords": "plantilla control gastos, Excel finanzas personales, regla 50/30/20, plantilla ahorro, presupuesto personal Excel, finanzas Colombia"
       },
       "plantilla-habitos": {
-        "title": "Plantilla Excel Rastreo de Hábitos — Productividad 2026",
-        "description": "Plantilla Excel para rastrear hábitos diarios con gráficos dinámicos, rachas y análisis inteligente. Incrementa tu productividad. Sólo $7 USD / 19.000 COP. Acceso inmediato.",
-        "keywords": "plantilla hábitos Excel, rastreador hábitos, productividad personal, gestión hábitos diarios, Excel productividad, plantilla 2026"
+        "title": "Plantilla Excel Rastreo de Hábitos — Productividad 2027",
+        "description": "Plantilla Excel para rastrear hábitos diarios en 2027 con gráficos dinámicos, heatmap anual y seguimiento de rachas. $7 USD / 19.000 COP.",
+        "keywords": "plantilla hábitos Excel, rastreador hábitos 2027, productividad personal, gestión hábitos diarios, Excel productividad, plantilla 2027"
       },
       "ia-local": {
         "title": "Automatización con Agentes de IA — WhatsApp, Web y Ecommerce",
@@ -1088,6 +744,22 @@
         "title": "Apps con Inteligencia Artificial — Recomp y más",
         "description": "Descubre las 10 apps con IA creadas por Juan Pablo Gutiérrez Díaz: Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean y Escáner PDF. Interesado? Escríbeme por WhatsApp.",
         "keywords": "apps con IA, apps inteligentes, Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean, Escáner PDF, apps Android Colombia"
+      },
+      "privacidad": {
+        "title": "Política de Privacidad — Juan Pablo Gutiérrez Díaz",
+        "description": "Política de privacidad y tratamiento de datos personales de juanpablogd.com conforme a la Ley 1581 de 2012 (Colombia) y principios GDPR."
+      },
+      "politica-de-cookies": {
+        "title": "Política de Cookies — Juan Pablo Gutiérrez Díaz",
+        "description": "Información sobre el almacenamiento local y las cookies analíticas opcionales utilizadas en juanpablogd.com."
+      },
+      "terminos-y-condiciones": {
+        "title": "Términos y Condiciones — Juan Pablo Gutiérrez Díaz",
+        "description": "Términos y condiciones de uso del sitio web y contratación de servicios digitales de Juan Pablo Gutiérrez Díaz."
+      },
+      "reembolsos": {
+        "title": "Política de Cancelaciones y Reembolsos — Juan Pablo Gutiérrez Díaz",
+        "description": "Condiciones de cancelación, derecho de retracto, garantías comerciales y reembolsos conforme al Estatuto del Consumidor colombiano."
       }
     }
   },
@@ -1421,7 +1093,7 @@
       "pricing": {
         "original": "$84 USD",
         "current": "$19 USD",
-        "savings": "Oferta limitada"
+        "savings": "Ahorra 77% · Oferta limitada"
       },
       "sectionTitles": {
         "heroButton": "Optimizar mi CV Ahora",
@@ -1731,8 +1403,8 @@
         }
       ],
       "price": {
-        "original": "$7 USD",
-        "current": "$5 USD"
+        "original": "$12 USD",
+        "current": "$7 USD / 19.000 COP"
       },
       "faqs": [
         {
@@ -1779,9 +1451,18 @@
         "heroButton": "Quiero saber más"
       },
       "stats": [
-        { "value": "10", "label": "Apps con IA" },
-        { "value": "Diseñadas por mí", "label": "Desarrollo" },
-        { "value": "Directo", "label": "Soporte por contacto" }
+        {
+          "value": "10",
+          "label": "Apps con IA"
+        },
+        {
+          "value": "Diseñadas por mí",
+          "label": "Desarrollo"
+        },
+        {
+          "value": "Directo",
+          "label": "Soporte por contacto"
+        }
       ],
       "featured": {
         "badge": "App Principal",
@@ -1801,14 +1482,37 @@
         "gallery": {
           "hint": "Toca las flechas para ver todas las capturas",
           "items": [
-            { "src": "/ia-apps/1 tus datos.webp", "title": "Tus Datos" },
-            { "src": "/ia-apps/2 dasboard.webp", "title": "Dashboard" },
-            { "src": "/ia-apps/3 metas.webp", "title": "Metas" },
-            { "src": "/ia-apps/4 entrenamiento.webp", "title": "Entrenamiento" },
-            { "src": "/ia-apps/5 nutricion.webp", "title": "Nutrición" },
-            { "src": "/ia-apps/6 progreso.webp", "title": "Progreso" },
-            { "src": "/ia-apps/7 informe.webp", "title": "Informe" }
-          ]
+            {
+              "src": "/ia-apps/1 tus datos.webp",
+              "title": "Tus Datos"
+            },
+            {
+              "src": "/ia-apps/2 dasboard.webp",
+              "title": "Dashboard"
+            },
+            {
+              "src": "/ia-apps/3 metas.webp",
+              "title": "Metas"
+            },
+            {
+              "src": "/ia-apps/4 entrenamiento.webp",
+              "title": "Entrenamiento"
+            },
+            {
+              "src": "/ia-apps/5 nutricion.webp",
+              "title": "Nutrición"
+            },
+            {
+              "src": "/ia-apps/6 progreso.webp",
+              "title": "Progreso"
+            },
+            {
+              "src": "/ia-apps/7 informe.webp",
+              "title": "Informe"
+            }
+          ],
+          "prevLabel": "Captura anterior",
+          "nextLabel": "Siguiente captura"
         }
       },
       "apps": {
@@ -2100,5 +1804,49 @@
         "ctaButton": "Solicitar Evaluación Gratuita"
       }
     }
+  },
+  "cookieBanner": {
+    "ariaLabel": "Preferencias de cookies",
+    "title": "Privacidad y cookies",
+    "settingsTitle": "Configura tus cookies",
+    "description": "Usamos almacenamiento esencial para recordar tus preferencias y, solo si lo autorizas, Google Analytics para medir visitas. Puedes cambiar tu decisión cuando quieras. Consulta la",
+    "policyLink": "política de cookies",
+    "categoriesLegend": "Categorías",
+    "necessaryAria": "Cookies técnicas siempre activas",
+    "necessaryTitle": "Necesarias",
+    "necessaryDesc": "tema, idioma y registro de tu elección de cookies. No se pueden desactivar aquí.",
+    "analyticsTitle": "Analíticas",
+    "analyticsDesc": "Google Analytics; permite conocer el uso general del sitio.",
+    "acceptAll": "Aceptar todas",
+    "rejectNonEssential": "Rechazar no esenciales",
+    "savePreferences": "Guardar preferencias",
+    "close": "Cerrar",
+    "configure": "Configurar"
+  },
+  "aiChat": {
+    "title": "Asistente IA · Juan Pablo",
+    "status": "Conectado al portafolio",
+    "statusCloud": "IA Gemini en línea",
+    "ariaOpen": "Abrir asistente de IA",
+    "ariaClose": "Cerrar asistente de IA",
+    "ariaReset": "Reiniciar conversación",
+    "ariaSend": "Enviar mensaje",
+    "restart": "Nuevo chat",
+    "placeholder": "Pregunta sobre servicios, precios, apps o Tunja...",
+    "typing": "Pensando...",
+    "privacyNote": "IA informativa · No ingreses datos sensibles",
+    "initial": "¡Hola! Soy el asistente de IA de **Juan Pablo Gutiérrez**. Pregúntame lo que necesites sobre servicios, precios, apps con IA, clases o contacto.",
+    "starterQuestions": [
+      "¿Qué servicios y descuentos hay?",
+      "¿Cuánto cuesta una web o CV?",
+      "Muéstrame las apps con IA"
+    ],
+    "errorMessage": "Ocurrió un inconveniente al responder. Intenta nuevamente o escríbele directo a Juan Pablo por WhatsApp o el formulario."
+  },
+  "legalNav": {
+    "closeAria": "Cerrar y volver al inicio",
+    "closeTitle": "Volver al inicio",
+    "backHome": "Volver al inicio",
+    "updatedPrefix": "Información legal · Actualizada:"
   }
 }

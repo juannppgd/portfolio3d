@@ -298,8 +298,8 @@ export default function IaAppsPage() {
                     <GalleryArrow
                       dir="left"
                       onClick={prevShot}
-                      ariaLabel="Anterior"
-                      className="left-[-15px] sm:left-[-52px]"
+                      ariaLabel={data.featured.gallery.prevLabel}
+                      className="left-0 sm:left-[-52px]"
                     />
 
                     <div
@@ -331,8 +331,8 @@ export default function IaAppsPage() {
                     <GalleryArrow
                       dir="right"
                       onClick={nextShot}
-                      ariaLabel="Siguiente"
-                      className="right-[-15px] sm:right-[-52px]"
+                      ariaLabel={data.featured.gallery.nextLabel}
+                      className="right-0 sm:right-[-52px]"
                     />
                   </div>
 
