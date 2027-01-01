@@ -519,8 +519,7 @@
         "quote": "Communication stayed organized from start to finish. He listened carefully to every detail, refined everything smoothly, and made updates easy to manage."
       }
     ],
-    "reviewsSubtitle": "This is what clients say about working together: clear communication, thoughtful execution, and digital solutions built to grow.",
-    "reviewsFootnote": "Representative experiences from completed client projects and advisory sessions."
+    "reviewsSubtitle": "Here is what our clients say about our work."
   },
   "contact": {
     "buttonLabel": "Contact me",
@@ -604,9 +603,9 @@
     "mainServices": [
       {
         "id": "web",
-        "title": "Custom Software, Web & Apps",
+        "title": "Software, Web & Apps",
         "discount": "25% OFF",
-        "description": "Websites, custom software, and apps for professionals, founders, and businesses.",
+        "description": "Custom websites, software, and mobile apps built to help brands and businesses grow fast.",
         "targets": [
           "Professionals seeking a stronger online presence",
           "Entrepreneurs ready to grow their business",
@@ -614,11 +613,11 @@
         ],
         "benefitsTitle": "Includes:",
         "benefits": [
-          "Hosting, domain & business email",
-          "Fast, responsive, SEO-ready UX",
-          "React, Tailwind & Kotlin apps",
+          "Hosting, domain & corporate email",
+          "Fast, responsive, SEO-ready design",
+          "React, Tailwind & Kotlin development",
           "CRM, EmailJS & Google Analytics",
-          "Technical DNS setup"
+          "Complete technical DNS configuration"
         ],
         "cta": "Request your website"
       },
@@ -626,7 +625,7 @@
         "id": "marketing",
         "title": "360° Digital Marketing",
         "discount": "35% OFF",
-        "description": "Strategy, audiovisual content, and campaigns built to generate leads.",
+        "description": "Digital strategy, audiovisual content, and targeted campaigns built to win more clients.",
         "targets": [
           "Professionals looking to reach more clients",
           "Entrepreneurs ready to generate more leads",
@@ -634,11 +633,11 @@
         ],
         "benefitsTitle": "Includes:",
         "benefits": [
-          "Social media & content strategy",
-          "Photo & video production",
-          "SEO, SEM & A/B testing",
-          "Email & SMS marketing",
-          "Analytics & segmentation"
+          "Social media & content management",
+          "Photo and video editing & production",
+          "Targeted SEO, SEM & A/B campaigns",
+          "Email & SMS marketing automation",
+          "Web analytics & audience targeting"
         ],
         "cta": "Request your consultation"
       }
@@ -710,23 +709,23 @@
     ],
     "additionalServices": [
       {
-        "title": "Academic Support",
-        "desc": "Support for academic assignments, projects, and evaluations on schedule.",
+        "title": "Academic Projects & Support",
+        "desc": "Personalized support for university assignments, technical projects, and evaluations with on-time delivery, clean structure, and high quality.",
         "cta": "Request academic support"
       },
       {
-        "title": "Programming Classes",
-        "desc": "Hands-on mentoring tailored to your pace, with materials and certificate.",
-        "cta": "Request programming classes"
+        "title": "1-on-1 Programming Classes",
+        "desc": "Hands-on mentoring tailored to your pace in coding and advanced Excel, featuring real-world exercises, full study materials, and a certificate.",
+        "cta": "Request 1-on-1 classes"
       },
       {
-        "title": "Online Sales",
-        "desc": "Listing and sales guidance on Marketplace and MercadoLibre.",
+        "title": "Online Marketplace Sales",
+        "desc": "Professional product listings and complete store guidance on Marketplace and MercadoLibre to boost visibility and help you close sales faster.",
         "cta": "Request online sales"
       },
       {
-        "title": "CV Consulting",
-        "desc": "Clean, modern resume tailored for ATS filters.",
+        "title": "CV & Resume Optimization",
+        "desc": "Modern redesign and restructuring of your resume tailored for ATS hiring filters, spotlighting your key achievements to land more interviews.",
         "cta": "Request CV consulting"
       }
     ],
@@ -739,7 +738,7 @@
       },
       {
         "title": "Habit Tracker",
-        "desc": "Track your daily habits with dynamic charts, streaks and smart analysis for 2027.",
+        "desc": "Build daily discipline with an annual heatmap, dynamic charts, streaks, and 2027 analytics.",
         "price": "$7 USD",
         "cta": "View Habit Template"
       }

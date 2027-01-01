@@ -162,9 +162,44 @@ function AppShell() {
   const { t } = useTranslation()
   const page = location.pathname === '/' ? 'home' : location.pathname.replace(/^\/+|\/+$/g, '') as Page
   const [showShareModal, setShowShareModal] = useState(false)
+  const [mountAi, setMountAi] = useState(false)
   const [contactFormData, setContactFormData] = useState<ContactFormData>({ name: '', email: '', message: '' })
   const [privacyAccepted, setPrivacyAccepted] = useState(false)
   const { analyticsReady, openSettings } = useConsent()
+
+  useEffect(() => {
+    let done = false
+    let idleId: number | null = null
+    let timerId: number | null = null
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    const trigger = () => {
+      if (done) return
+      done = true
+      setMountAi(true)
+      cleanup()
+    }
+    const cleanup = () => {
+      window.removeEventListener('scroll', trigger)
+      window.removeEventListener('pointerdown', trigger)
+      window.removeEventListener('keydown', trigger)
+      if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId)
+      }
+      if (timerId !== null) window.clearTimeout(timerId)
+    }
+    window.addEventListener('scroll', trigger, { passive: true, once: true })
+    window.addEventListener('pointerdown', trigger, { passive: true, once: true })
+    window.addEventListener('keydown', trigger, { passive: true, once: true })
+    if (typeof win.requestIdleCallback === 'function') {
+      idleId = win.requestIdleCallback(trigger, { timeout: 1500 })
+    } else {
+      timerId = window.setTimeout(trigger, 1200)
+    }
+    return cleanup
+  }, [])
 
   useEffect(() => {
     if (analyticsReady && typeof window.gtag === 'function') {
@@ -230,17 +265,21 @@ function AppShell() {
         />
       </Suspense>
       <CookieBanner />
-      <Suspense fallback={null}>
-        <AiAssistant
-          onShare={() => setShowShareModal(true)}
-          onScrollToContact={() => scrollToSection('contacto')}
-          onScrollToFooter={() => scrollToSection('footer')}
-          onNavigateToPage={(targetPage) => navigate(`/${targetPage}`)}
-        />
-      </Suspense>
-      <Suspense fallback={null}>
-        <ShareModal isOpen={showShareModal} onClose={() => setShowShareModal(false)} />
-      </Suspense>
+      {mountAi && (
+        <Suspense fallback={null}>
+          <AiAssistant
+            onShare={() => setShowShareModal(true)}
+            onScrollToContact={() => scrollToSection('contacto')}
+            onScrollToFooter={() => scrollToSection('footer')}
+            onNavigateToPage={(targetPage) => navigate(`/${targetPage}`)}
+          />
+        </Suspense>
+      )}
+      {showShareModal && (
+        <Suspense fallback={null}>
+          <ShareModal isOpen={showShareModal} onClose={() => setShowShareModal(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }

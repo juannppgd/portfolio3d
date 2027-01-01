@@ -86,7 +86,7 @@ export default function ServicesSection() {
                     color: svc.id === 'web' ? 'var(--accent)' : 'var(--accent2)',
                   }}
                 >
-                  {svc.id === 'web' ? <FaLaptop size={24} /> : <FaChartLine size={24} />}
+                  {svc.id === 'web' ? <FaLaptop size={24} aria-hidden="true" /> : <FaChartLine size={24} aria-hidden="true" />}
                 </div>
                 <span
                   className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] tracking-widest uppercase px-3 sm:px-4 py-1.5 rounded-full"
@@ -116,14 +116,14 @@ export default function ServicesSection() {
                 {svc.description}
               </p>
 
-              <p className="font-syne font-bold text-xs tracking-widest uppercase mb-2.5" style={{ color: 'var(--accent2)' }}>
+              <p className="font-syne font-bold text-xs tracking-widest uppercase mb-2.5 text-center" style={{ color: 'var(--accent2)' }}>
                 {svc.benefitsTitle}
               </p>
 
-              <ul className="space-y-1.5 mb-6 flex-1">
+              <ul className="space-y-1.5 mb-6 flex-1 w-fit mx-auto text-left">
                 {svc.benefits.map((item: string) => (
                   <li key={item} className="flex items-start gap-2 font-mono text-xs sm:text-[13px]" style={{ color: 'var(--text)' }}>
-                    <FaCheck size={10} style={{ color: 'var(--accent2)', marginTop: 4, flexShrink: 0 }} />
+                    <FaCheck size={10} aria-hidden="true" style={{ color: 'var(--accent2)', marginTop: 4, flexShrink: 0 }} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -282,13 +282,13 @@ export default function ServicesSection() {
                       }}
                     >
                       {i === 0 ? (
-                        <FaGraduationCap size={20} />
+                        <FaGraduationCap size={20} aria-hidden="true" />
                       ) : i === 1 ? (
-                        <FaLaptopCode size={20} />
+                        <FaLaptopCode size={20} aria-hidden="true" />
                       ) : i === 2 ? (
-                        <FaStore size={20} />
+                        <FaStore size={20} aria-hidden="true" />
                       ) : (
-                        <FaFileAlt size={20} />
+                        <FaFileAlt size={20} aria-hidden="true" />
                       )}
                     </div>
                     <h4 className="font-syne font-bold uppercase tracking-tight" style={{ fontSize: 'clamp(13px,1.3vw,16px)', color: 'var(--white)' }}>

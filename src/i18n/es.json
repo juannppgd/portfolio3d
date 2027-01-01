@@ -80,7 +80,7 @@
         "id": "web",
         "title": "Software, Web y Apps",
         "discount": "25% OFF",
-        "description": "Sitios web, software a la medida y apps para profesionales, emprendedores y empresas.",
+        "description": "Sitios web, software a la medida y apps diseñadas para impulsar negocios y emprendedores.",
         "targets": [
           "Profesionales que buscan presencia online",
           "Emprendedores que quieren crecer",
@@ -89,10 +89,10 @@
         "benefitsTitle": "Incluye:",
         "benefits": [
           "Hosting, dominio y correo corporativo",
-          "Diseño responsivo, rápido y SEO",
+          "Diseño rápido, responsivo y con SEO",
           "React, Tailwind y desarrollo Kotlin",
-          "CRM, EmailJS y Google Analytics",
-          "Configuración técnica de DNS"
+          "CRM, EmailJS y analítica con Google",
+          "Configuración técnica total de DNS"
         ],
         "cta": "Solicita tu página web"
       },
@@ -100,7 +100,7 @@
         "id": "marketing",
         "title": "Marketing Digital 360°",
         "discount": "35% OFF",
-        "description": "Estrategia, contenido audiovisual y campañas enfocadas en atraer clientes.",
+        "description": "Estrategia digital, contenido audiovisual y campañas diseñadas para atraer más clientes.",
         "targets": [
           "Profesionales que buscan más clientes",
           "Emprendedores que quieren más leads",
@@ -108,11 +108,11 @@
         ],
         "benefitsTitle": "Incluye:",
         "benefits": [
-          "Manejo de redes y contenido digital",
-          "Producción y edición foto/video",
-          "SEO, SEM y pruebas A/B",
-          "Email y SMS marketing",
-          "Analítica y segmentación"
+          "Gestión de redes y contenido digital",
+          "Producción y edición de foto y video",
+          "Campañas SEO, SEM y pruebas A/B",
+          "Estrategias de Email y SMS marketing",
+          "Analítica web y segmentación activa"
         ],
         "cta": "Solicita tu asesoría"
       }
@@ -186,23 +186,23 @@
     ],
     "additionalServices": [
       {
-        "title": "Desarrollo de trabajos y evaluaciones",
-        "desc": "Acompañamiento en trabajos, proyectos y evaluaciones con entregas puntuales.",
+        "title": "Trabajos y Evaluaciones",
+        "desc": "Acompañamiento personalizado en talleres, proyectos universitarios y evaluaciones con entregas puntuales, buena presentación y calidad real.",
         "cta": "Solicitar apoyo académico"
       },
       {
-        "title": "Clases de programación 1 a 1",
-        "desc": "Mentorías prácticas adaptadas a tu nivel. Incluye material y certificado.",
-        "cta": "Solicitar clases programación"
+        "title": "Clases de Programación 1 a 1",
+        "desc": "Mentorías prácticas adaptadas a tu ritmo en código y Excel avanzado, con ejercicios reales, material de apoyo completo y certificado incluido.",
+        "cta": "Solicitar clases 1 a 1"
       },
       {
-        "title": "Venta de garaje en línea por Marketplace y MercadoLibre",
-        "desc": "Publicación y gestión de productos en Marketplace y MercadoLibre.",
+        "title": "Venta Online en Marketplaces",
+        "desc": "Publicación profesional y gestión completa de tus productos en Marketplace y MercadoLibre para mejorar visibilidad y cerrar ventas más rápido.",
         "cta": "Solicitar venta en línea"
       },
       {
-        "title": "Asesoría para crear y mejorar tu CV",
-        "desc": "Hoja de vida moderna y optimizada para filtros ATS.",
+        "title": "Asesoría y Optimización CV",
+        "desc": "Diseño y reestructuración moderna de tu hoja de vida optimizada para filtros ATS, destacando tus logros clave para conseguir más entrevistas.",
         "cta": "Solicitar asesoría CV"
       }
     ],
@@ -215,7 +215,7 @@
       },
       {
         "title": "Rastreo de Hábitos",
-        "desc": "Rastrea tus hábitos diarios con gráficos dinámicos, rachas y análisis inteligente para 2027.",
+        "desc": "Construye disciplina diaria con mapa de calor anual, gráficos dinámicos, rachas y análisis para 2027.",
         "price": "$7 USD",
         "cta": "Ver Plantilla de Hábitos"
       }
@@ -613,8 +613,7 @@
         "quote": "La comunicación fue ordenada de principio a fin. Escuchó cada detalle, aplicó ajustes con precisión y dejó todo listo para publicar y mantener sin complicaciones."
       }
     ],
-    "reviewsSubtitle": "Esto es lo que opinan nuestros clientes de nuestro trabajo: procesos claros, entregas sólidas y resultados pensados para crecer.",
-    "reviewsFootnote": "Experiencias representativas de proyectos y asesorías realizadas."
+    "reviewsSubtitle": "Esto es lo que opinan nuestros clientes de nuestro trabajo."
   },
   "contact": {
     "buttonLabel": "Contáctame",

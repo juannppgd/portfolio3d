@@ -114,10 +114,7 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
           </button>
 
           {isHome && (
-            <div
-              aria-label={t('nav.ariaSections')}
-              className="hidden min-[990px]:flex items-center gap-1"
-            >
+            <div className="hidden min-[990px]:flex items-center gap-1">
               {linkKeys.map((l) => {
                 const isActive = activeSection === l.id
                 return (

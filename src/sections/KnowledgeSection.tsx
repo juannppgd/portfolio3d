@@ -9,7 +9,7 @@ import {
 import { SiVite, SiCanva, SiShopify, SiWordpress } from 'react-icons/si'
 import FadeIn from '../components/FadeIn'
 
-type IconComponent = React.ComponentType<{ className?: string; size?: number }>
+type IconComponent = React.ComponentType<{ className?: string; size?: number; 'aria-hidden'?: boolean; role?: string }>
 
 const ICONS: Record<string, IconComponent> = {
   FaHtml5, FaReact, FaNodeJs, FaDatabase, FaGitAlt, FaMobileAlt, FaPython,
@@ -27,7 +27,7 @@ function SkillBar({ name, pct, index, icon }: { name: string; pct: number; index
     <div ref={ref}>
       <div className="flex items-center justify-between mb-1.5">
         <span className="flex items-center gap-2 font-mono text-sm" style={{ color: 'var(--text)' }}>
-          {Icon && <span style={{ color: 'var(--accent)' }}><Icon size={14} /></span>}
+          {Icon && <span style={{ color: 'var(--accent)' }}><Icon size={14} aria-hidden={true} role="presentation" /></span>}
           {name}
         </span>
         <span className="font-mono text-xs tabular-nums" style={{ color: 'var(--accent)' }}>{pct}%</span>
@@ -131,12 +131,12 @@ export default function KnowledgeSection() {
                     />
                     <span className="relative z-10 flex items-center gap-1.5 font-syne font-bold text-[11px] uppercase tracking-tight mb-1.5" style={{ color: 'var(--white)' }}>
                       {Ic && (
-                        <div
-                          className="w-7 h-7 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                        <span
+                          className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
                           style={{ background: `${st.color}18`, color: st.color }}
                         >
-                          <Ic size={14} />
-                        </div>
+                          <Ic size={14} aria-hidden={true} role="presentation" />
+                        </span>
                       )}
                       {st.name}
                     </span>
@@ -182,7 +182,7 @@ export default function KnowledgeSection() {
                           color: item.color,
                         }}
                       >
-                        <Icon size={16} />
+                        <Icon size={16} aria-hidden={true} role="presentation" />
                       </div>
                     )}
                     <span

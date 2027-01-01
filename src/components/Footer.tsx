@@ -12,7 +12,7 @@ import { useTheme } from '../context/ThemeContext'
 import { SOCIAL_LINKS_FULL } from '../data'
 import { CONTACT_EMAIL, SOCIAL } from '../lib/constants'
 
-type IconComponent = React.ComponentType<{ className?: string; size?: number }>
+type IconComponent = React.ComponentType<{ className?: string; size?: number; 'aria-hidden'?: boolean; role?: string }>
 
 const SOCIAL_ICONS: Record<string, IconComponent> = {
   FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaYoutube,
@@ -141,7 +141,7 @@ export default function Footer({ onShareClick, onCookieSettingsClick, onNavigate
                     >
                       {(() => {
                         const Ic = s.icon ? SOCIAL_ICONS[s.icon] : null
-                        return Ic ? <Ic size={18} /> : <span className="text-xs font-syne font-black uppercase">{s.name[0]}</span>
+                        return Ic ? <Ic size={18} aria-hidden={true} role="presentation" /> : <span className="text-xs font-syne font-black uppercase">{s.name[0]}</span>
                       })()}
                     </div>
                     <span className="font-syne font-bold text-[11px] sm:text-xs uppercase tracking-tight" style={{ color: 'var(--white)' }}>
@@ -178,7 +178,7 @@ export default function Footer({ onShareClick, onCookieSettingsClick, onNavigate
                   className="flex items-center justify-center w-8 h-8 rounded-full transition-transform duration-300 group-hover:scale-110"
                   style={{ background: 'rgba(79,127,255,0.1)', color: 'var(--accent)' }}
                 >
-                  <FaShareAlt size={18} />
+                  <FaShareAlt size={18} aria-hidden={true} />
                 </div>
                 <span className="font-syne font-bold text-[11px] sm:text-xs uppercase tracking-tight" style={{ color: 'var(--white)' }}>
                   {t('footer.shareLabel')}

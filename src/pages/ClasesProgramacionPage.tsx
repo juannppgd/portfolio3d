@@ -249,7 +249,7 @@ export default function ClasesProgramacionPage() {
                       color: tech.color,
                     }}
                   >
-                    <tech.icon />
+                    <tech.icon aria-hidden={true} role="presentation" />
                   </div>
 
                   {/* Name */}
