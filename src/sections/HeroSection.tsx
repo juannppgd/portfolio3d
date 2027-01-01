@@ -105,7 +105,7 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0 z-[-1]"
         style={{
           background: isLight
-            ? 'linear-gradient(90deg, rgba(244,246,250,0.86) 0%, rgba(244,246,250,0.72) 48%, rgba(244,246,250,0.28) 100%), linear-gradient(180deg, rgba(244,246,250,0.18) 0%, rgba(244,246,250,0.76) 100%)'
+            ? 'linear-gradient(90deg, rgba(244,246,250,0.64) 0%, rgba(244,246,250,0.42) 48%, rgba(244,246,250,0.18) 100%), linear-gradient(180deg, rgba(244,246,250,0.08) 0%, rgba(244,246,250,0.5) 100%)'
             : 'linear-gradient(90deg, rgba(8,10,15,0.72) 0%, rgba(8,10,15,0.46) 48%, rgba(8,10,15,0.18) 100%), linear-gradient(180deg, rgba(8,10,15,0.12) 0%, rgba(8,10,15,0.72) 100%)',
         }}
       />
@@ -293,7 +293,7 @@ export default function HeroSection() {
             fontSize:   'clamp(13px, 1.8vw, 15px)',
             lineHeight:  1.75,
             color:       'var(--muted)',
-            maxWidth:   'min(85%, 300px)',
+            maxWidth:   'min(85%, 520px)',
           }}
           {...anim(0.35, 20)}
         >
@@ -425,13 +425,14 @@ export default function HeroSection() {
         @media (min-width: 1024px) {
           #hero {
             display: grid;
-            min-height: max(100vh, 960px);
+            min-height: 100vh;
+            min-height: 100svh;
             grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.78fr);
             grid-template-rows: minmax(0, 1fr);
             align-content: center;
             align-items: center;
             column-gap: clamp(28px, 4vw, 64px);
-            padding: clamp(96px, 10vh, 128px) max(48px, calc((100vw - 1440px) / 2)) !important;
+            padding: clamp(64px, 8vh, 96px) max(48px, calc((100vw - 1440px) / 2)) !important;
           }
 
           #hero > .hero-desktop-spacer,
@@ -552,6 +553,37 @@ export default function HeroSection() {
 
           #hero .hero-name-fourth {
             font-size: clamp(72px, 4vw, 86px) !important;
+          }
+        }
+
+        @media (min-width: 1024px) and (max-height: 800px) {
+          #hero .hero-available {
+            margin-bottom: clamp(12px, 1.8vh, 16px) !important;
+          }
+
+          #hero .hero-text-content > .overflow-hidden {
+            margin-bottom: clamp(16px, 2vh, 20px) !important;
+          }
+
+          #hero .hero-name-first {
+            font-size: clamp(68px, 6vw, 84px) !important;
+          }
+
+          #hero .hero-name-second {
+            font-size: clamp(70px, 6.3vw, 88px) !important;
+          }
+
+          #hero .hero-name-third {
+            font-size: clamp(42px, 3.4vw, 50px) !important;
+          }
+
+          #hero .hero-name-fourth {
+            font-size: clamp(50px, 4vw, 58px) !important;
+          }
+
+          #hero .hero-description {
+            font-size: clamp(13px, 1.1vw, 15px) !important;
+            line-height: 1.6;
           }
         }
 

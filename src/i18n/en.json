@@ -433,35 +433,65 @@
     "items": [
       {
         "q": "How are websites built, and how long do they take?",
-        "a": "Each site is custom-built without templates. Timelines depend on scope and range from 72 hours to four weeks."
-      },
-      {
-        "q": "What does website support and maintenance include?",
-        "a": "I offer ongoing technical support and maintenance. Scope, warranty, and improvements are agreed for each service."
+        "a": "Each site is built to fit your needs, without templates. Timelines depend on scope and can range from 72 hours to four weeks."
       },
       {
         "q": "Do you work with international clients?",
         "a": "Yes. I work remotely with clients worldwide and coordinate meetings and payment options based on availability."
       },
       {
-        "q": "What does digital marketing include?",
-        "a": "Includes strategy, 360° social media management, audiovisual production and post-production, campaigns, and SEO/SEM."
-      },
-      {
         "q": "Do you build custom software and apps?",
-        "a": "Yes. I build web and app solutions around your processes, users, and goals. Scope is agreed before work begins."
-      },
-      {
-        "q": "How can I request a project proposal?",
-        "a": "Tell me what you need through the contact form. We’ll review your goals and scope, then define a proposal and timeline."
+        "a": "Yes. I build web and mobile apps around your processes, users, and goals. We agree on the scope before work begins."
       },
       {
         "q": "Which payment methods do you accept?",
         "a": "I accept PayPal, bank transfers, and MercadoPago. Available options can vary by country and payment provider."
       },
       {
-        "q": "Do you offer programming classes?",
-        "a": "Yes. One-to-one lessons are tailored to your level and goals, with practical exercises and ongoing guidance."
+        "q": "What do I need to get started?",
+        "a": "Share your goals through the contact form. I’ll review your needs and follow up with a clear scope, timeline, and next steps."
+      }
+    ],
+    "reviewsHeading": "Client reviews.",
+    "reviewsDisclaimer": "Illustrative drafts only—not verified client reviews. Replace with client-approved quotes before publishing.",
+    "reviewCount": "Review {{current}} of {{total}}",
+    "previousReview": "Previous review",
+    "nextReview": "Next review",
+    "reviewPagination": "Choose a review",
+    "goToReview": "Go to review {{number}}",
+    "carouselRole": "carousel",
+    "reviews": [
+      {
+        "service": "Web design",
+        "quote": "The website process felt clear from the start. The finished page is easy to navigate, works well on mobile, and reflects what we discussed."
+      },
+      {
+        "service": "Custom apps",
+        "quote": "Building a custom tool felt manageable because each step was explained clearly. The final app fits my workflow without adding needless complexity."
+      },
+      {
+        "service": "Digital marketing",
+        "quote": "The marketing plan gave my content more direction. I know what to publish, where it fits, and how to review the results over time."
+      },
+      {
+        "service": "Workflow automation",
+        "quote": "Automating repetitive tasks freed up time for customer requests. The setup was straightforward, and I can manage it without constant help."
+      },
+      {
+        "service": "Programming lessons",
+        "quote": "The programming lessons focus on practice, not just theory. I can apply each topic to my own project and get guidance when I get stuck."
+      },
+      {
+        "service": "Project collaboration",
+        "quote": "Communication stayed organized throughout the project. Feedback was handled thoughtfully, and the final details made the launch feel complete."
+      },
+      {
+        "service": "Content strategy",
+        "quote": "The digital strategy felt practical and tailored to my goals. I left with clear next steps instead of ideas that were hard to put into practice."
+      },
+      {
+        "service": "Website support",
+        "quote": "The project stayed focused on what I needed. Visitors can find information easily, and updating the page is simple for me."
       }
     ]
   },

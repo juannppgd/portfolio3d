@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import FadeIn from '../components/FadeIn'
 
 function AccordionItem({ q, a, isOpen, toggle, index }: { q: string; a: string; isOpen: boolean; toggle: () => void; index: number }) {
@@ -44,7 +45,14 @@ function AccordionItem({ q, a, isOpen, toggle, index }: { q: string; a: string; 
 export default function FaqSection() {
   const { t } = useTranslation()
   const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [activeReviewIndex, setActiveReviewIndex] = useState(0)
   const faqItems = t('faq.items', { returnObjects: true }) as { q: string; a: string }[]
+  const reviewItems = t('faq.reviews', { returnObjects: true }) as { quote: string; service: string }[]
+  const activeReview = reviewItems[activeReviewIndex]
+
+  const changeReview = (direction: number) => {
+    setActiveReviewIndex((current) => (current + direction + reviewItems.length) % reviewItems.length)
+  }
 
   return (
     <section
@@ -55,11 +63,11 @@ export default function FaqSection() {
         borderRadius: '40px 40px 0 0',
         marginTop: -40,
         borderTop: '1px solid var(--border)',
+        scrollMarginTop: '64px',
       }}
     >
-      <div className="max-w-5xl mx-auto">
-        <div>
-          {/* Left: FAQ */}
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <FadeIn>
               <h2
@@ -76,7 +84,7 @@ export default function FaqSection() {
             </FadeIn>
 
             <FadeIn y={20}>
-              <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 sm:grid-cols-2">
+              <div className="mt-8">
                 {faqItems.map((item, i) => (
                   <AccordionItem
                     key={i}
@@ -91,6 +99,115 @@ export default function FaqSection() {
             </FadeIn>
           </div>
 
+          <FadeIn delay={0.1} y={20}>
+            <div className="lg:pt-1">
+              <h3
+                className="font-syne font-bold uppercase leading-tight tracking-tight mb-3"
+                style={{ fontSize: 'clamp(24px,2.5vw,34px)', color: 'var(--white)' }}
+              >
+                {t('faq.reviewsHeading')}
+              </h3>
+              <p className="font-mono text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
+                {t('faq.reviewsDisclaimer')}
+              </p>
+
+              <div
+                className="mt-4"
+                role="region"
+                aria-roledescription={t('faq.carouselRole')}
+                aria-label={t('faq.reviewsHeading')}
+              >
+                <article
+                  id="faq-review-slide"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-3xl border p-6 sm:p-8"
+                  style={{
+                    background: 'linear-gradient(145deg, var(--surface), var(--bg))',
+                    borderColor: 'var(--border)',
+                    boxShadow: '0 20px 60px rgba(8,10,15,0.10)',
+                  }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-8 top-0 h-px"
+                    style={{ background: 'linear-gradient(90deg, transparent, var(--accent), transparent)' }}
+                  />
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <span
+                        className="inline-flex rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-widest"
+                        style={{ color: 'var(--accent)', borderColor: 'var(--border)' }}
+                      >
+                        {activeReview.service}
+                      </span>
+                      <span aria-hidden="true" className="font-syne text-5xl font-black leading-none" style={{ color: 'var(--accent)', opacity: 0.55 }}>
+                        “
+                      </span>
+                    </div>
+                    <blockquote className="mt-3 border-l-2 pl-4 font-syne text-base font-medium leading-relaxed sm:text-lg" style={{ color: 'var(--text)', borderColor: 'var(--accent)' }}>
+                      {activeReview.quote}
+                    </blockquote>
+                  </div>
+
+                  <div className="mt-8 flex items-center justify-between gap-4 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
+                    <span className="font-mono text-xs" style={{ color: 'var(--muted)' }}>
+                      {t('faq.reviewCount', { current: activeReviewIndex + 1, total: reviewItems.length })}
+                    </span>
+                  </div>
+                </article>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-y-2">
+                  <button
+                    type="button"
+                    onClick={() => changeReview(-1)}
+                    aria-label={t('faq.previousReview')}
+                    aria-controls="faq-review-slide"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
+                    style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
+                  >
+                    <FiChevronLeft aria-hidden="true" size={20} />
+                  </button>
+
+                  <div
+                    className="order-3 flex basis-full flex-wrap items-center justify-center sm:order-2 sm:basis-auto sm:flex-nowrap"
+                    role="group"
+                    aria-label={t('faq.reviewPagination')}
+                  >
+                    {reviewItems.map((_, index) => (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => setActiveReviewIndex(index)}
+                        aria-label={t('faq.goToReview', { number: index + 1 })}
+                        aria-current={index === activeReviewIndex ? 'true' : undefined}
+                        className="inline-flex h-11 w-9 shrink-0 items-center justify-center sm:w-11"
+                      >
+                        <span
+                          className="h-2 rounded-full transition-all"
+                          style={{
+                            width: index === activeReviewIndex ? 20 : 8,
+                            background: index === activeReviewIndex ? 'var(--accent)' : 'var(--border)',
+                          }}
+                        />
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => changeReview(1)}
+                    aria-label={t('faq.nextReview')}
+                    aria-controls="faq-review-slide"
+                    className="order-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent sm:order-3"
+                    style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
+                  >
+                    <FiChevronRight aria-hidden="true" size={20} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </section>

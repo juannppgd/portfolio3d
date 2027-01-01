@@ -489,35 +489,65 @@
     "items": [
       {
         "q": "¿Cómo se desarrollan las páginas web y cuánto tardan?",
-        "a": "Cada sitio se crea a medida, sin plantillas. El plazo depende del alcance: desde 72 horas hasta 4 semanas."
-      },
-      {
-        "q": "¿Qué incluye el soporte y mantenimiento web?",
-        "a": "Ofrezco soporte técnico y mantenimiento continuo. El alcance, la garantía y las mejoras se acuerdan para cada servicio."
+        "a": "Cada sitio se crea a la medida y sin plantillas. El plazo depende del alcance y puede ir de 72 horas a cuatro semanas."
       },
       {
         "q": "¿Trabajas con clientes internacionales?",
-        "a": "Sí. Trabajo de forma remota con clientes de otros países y coordinamos reuniones y opciones de pago según disponibilidad."
-      },
-      {
-        "q": "¿Qué incluye el marketing digital?",
-        "a": "Incluye estrategia, manejo de redes 360°, producción y posproducción audiovisual, campañas y optimización SEO/SEM."
+        "a": "Sí. Trabajo de forma remota con clientes de otros países y coordinamos reuniones y opciones de pago según la disponibilidad."
       },
       {
         "q": "¿Desarrollas software y apps a la medida?",
-        "a": "Sí. Creo soluciones web y apps según tus procesos, usuarios y objetivos. Definimos el alcance antes de iniciar."
-      },
-      {
-        "q": "¿Cómo solicito una propuesta para mi proyecto?",
-        "a": "Cuéntame qué necesitas por el formulario de contacto. Revisamos objetivos y alcance para definir propuesta y plazos."
+        "a": "Sí. Creo soluciones web y móviles según tus procesos, usuarios y objetivos. Definimos el alcance antes de iniciar."
       },
       {
         "q": "¿Qué métodos de pago aceptas?",
-        "a": "Acepto PayPal, transferencias bancarias y MercadoPago. Las opciones disponibles pueden variar según el país."
+        "a": "Acepto PayPal, transferencias bancarias y MercadoPago. Las opciones disponibles pueden variar según el país y el proveedor."
       },
       {
-        "q": "¿Ofreces clases de programación?",
-        "a": "Sí. Ofrezco clases 1 a 1 adaptadas a tu nivel y objetivos, con ejercicios prácticos y acompañamiento."
+        "q": "¿Qué necesito para iniciar un proyecto?",
+        "a": "Cuéntame tus objetivos por el formulario de contacto. Revisaré lo que necesitas y te responderé con un alcance, tiempos y próximos pasos claros."
+      }
+    ],
+    "reviewsHeading": "Reseñas de clientes.",
+    "reviewsDisclaimer": "Textos ilustrativos, no reseñas verificadas. Reemplázalos por opiniones autorizadas antes de publicar.",
+    "reviewCount": "Reseña {{current}} de {{total}}",
+    "previousReview": "Reseña anterior",
+    "nextReview": "Siguiente reseña",
+    "reviewPagination": "Elegir una reseña",
+    "goToReview": "Ir a la reseña {{number}}",
+    "carouselRole": "carrusel",
+    "reviews": [
+      {
+        "service": "Diseño web",
+        "quote": "Desde el inicio, el proceso para crear la página fue claro. El resultado es fácil de recorrer, funciona bien en celular y refleja lo que acordamos."
+      },
+      {
+        "service": "Aplicaciones a medida",
+        "quote": "Crear una herramienta a medida fue sencillo porque cada paso quedó claro. La aplicación se adapta a mi trabajo sin sumar complejidad innecesaria."
+      },
+      {
+        "service": "Marketing digital",
+        "quote": "El plan de marketing le dio más dirección a mi contenido. Sé qué publicar, dónde hacerlo y cómo revisar los resultados con el tiempo."
+      },
+      {
+        "service": "Automatización",
+        "quote": "Automatizar tareas repetitivas me dejó más tiempo para atender a mis clientes. La configuración fue sencilla y puedo gestionarla sin ayuda constante."
+      },
+      {
+        "service": "Clases de programación",
+        "quote": "Las clases de programación se enfocan en la práctica, no solo en la teoría. Aplico cada tema a mi proyecto y recibo orientación cuando me atasco."
+      },
+      {
+        "service": "Colaboración",
+        "quote": "La comunicación se mantuvo organizada durante el proyecto. Revisó mis comentarios con atención y los últimos detalles dejaron todo listo para publicar."
+      },
+      {
+        "service": "Estrategia de contenidos",
+        "quote": "La estrategia digital fue práctica y pensada para mis objetivos. Me quedé con pasos claros, no con ideas difíciles de poner en práctica."
+      },
+      {
+        "service": "Soporte web",
+        "quote": "El proyecto se mantuvo enfocado en lo que necesitaba. Las personas encuentran la información y para mí es fácil actualizar la página."
       }
     ]
   },
