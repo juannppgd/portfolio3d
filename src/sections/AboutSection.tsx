@@ -119,21 +119,21 @@ export default function AboutSection() {
 
           <AnimatedBio text={text} />
 
-          <div className="grid grid-cols-1 min-[260px]:grid-cols-3 gap-4 sm:gap-8 mb-2">
+          <div className="grid grid-cols-1 min-[300px]:grid-cols-3 gap-x-3 gap-y-4 sm:gap-x-5 md:gap-x-3 lg:gap-x-6 mb-2">
             {[
               { num: '6+', label: t('about.statYears') },
               { num: '85+', label: t('about.statProjects') },
               { num: '100%', label: t('about.statCommitment') },
             ].map((s) => (
-              <div key={s.label}>
+              <div key={s.label} className="min-w-0">
                 <div
-                  className="font-syne font-black leading-none tabular-nums"
-                  style={{ fontSize: 'clamp(24px,4.5vw,38px)', color: 'var(--white)' }}
+                  className="font-syne font-black leading-none tabular-nums whitespace-nowrap"
+                  style={{ fontSize: 'clamp(22px,2.6vw,36px)', color: 'var(--white)' }}
                 >
                   {s.num}
                 </div>
                 <div
-                  className="font-mono text-[10px] tracking-widest uppercase mt-1.5"
+                  className="font-mono text-[9.5px] lg:text-[10px] tracking-wide lg:tracking-widest uppercase mt-1.5 leading-snug"
                   style={{ color: 'var(--muted)' }}
                 >
                   {s.label}
