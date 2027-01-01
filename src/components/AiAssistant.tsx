@@ -39,9 +39,9 @@ const panelVariants = {
   exit: { opacity: 0, y: 32, scale: 0.96 },
 }
 
-/** Safely renders **bold** and `code` inline markdown without dangerouslySetInnerHTML */
+/** Safely renders **bold**, *italic*, and `code` inline markdown without dangerouslySetInnerHTML */
 function renderInline(line: string): ReactNode[] {
-  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g)
+  const parts = line.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\s][^*\n]*?\*)/g)
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
@@ -82,6 +82,14 @@ function FormattedMessage({ content }: { content: string }) {
         if (trimmed === '---') {
           return <hr key={i} className="my-2 border-0 border-t" style={{ borderColor: 'var(--border)' }} />
         }
+        if (/^[-*•]\s+/.test(trimmed)) {
+          return (
+            <div key={i} className="flex items-start gap-1.5">
+              <span style={{ color: 'var(--accent2)' }} aria-hidden="true">•</span>
+              <span className="min-w-0 flex-1">{renderInline(trimmed.replace(/^[-*•]\s+/, ''))}</span>
+            </div>
+          )
+        }
         return <p key={i}>{renderInline(line)}</p>
       })}
     </div>
@@ -96,6 +104,11 @@ function CloseIcon() {
     </svg>
   )
 }
+
+const isDesktopPointer = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(pointer: fine)').matches &&
+  window.innerWidth >= 768
 
 export default function AiAssistant({
   onShare,
@@ -146,16 +159,27 @@ export default function AiAssistant({
 
   useEffect(() => {
     if (!isOpen) return
+    const isMobile = window.innerWidth < 768
     const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    if (isMobile) {
+      document.body.style.overflow = 'hidden'
+    }
     const focusTimer = window.setTimeout(() => {
-      if (window.innerWidth >= 480) inputRef.current?.focus()
+      if (isDesktopPointer()) inputRef.current?.focus({ preventScroll: true })
     }, 150)
     return () => {
-      document.body.style.overflow = prevOverflow
+      if (isMobile) document.body.style.overflow = prevOverflow
       window.clearTimeout(focusTimer)
     }
   }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen || isLoading || !isDesktopPointer()) return
+    const frame = window.requestAnimationFrame(() => {
+      inputRef.current?.focus({ preventScroll: true })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [isOpen, isLoading])
 
   const sendMessage = useCallback(async (rawText: string) => {
     const trimmed = rawText.trim()
@@ -174,6 +198,11 @@ export default function AiAssistant({
     setMessages((prev) => [...prev, userMsg])
     setInput('')
     setIsLoading(true)
+    if (isDesktopPointer()) {
+      window.requestAnimationFrame(() => {
+        inputRef.current?.focus({ preventScroll: true })
+      })
+    }
 
     try {
       const reply = await askAiAssistant(trimmed, lang, history)
@@ -486,7 +515,7 @@ export default function AiAssistant({
                     onChange={(e) => setInput(e.target.value)}
                     maxLength={500}
                     placeholder={t('aiChat.placeholder')}
-                    disabled={isLoading}
+                    aria-busy={isLoading}
                     aria-label={t('aiChat.placeholder')}
                     className="flex-1 min-w-0 px-3.5 py-2.5 rounded-full font-mono text-xs outline-none transition-colors"
                     style={{

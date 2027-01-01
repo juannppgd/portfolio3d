@@ -6,6 +6,11 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:4173',
 ])
 
+const SPANISH_COUNTRIES = new Set([
+  'ES', 'MX', 'CO', 'AR', 'PE', 'VE', 'CL', 'EC', 'GT', 'CU',
+  'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR', 'GQ',
+])
+
 // Strictly free-tier Gemini models (Google AI Studio Free Tier, $0/month)
 const FREE_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest']
 
@@ -17,7 +22,7 @@ function corsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://juanpablogd.com'
   return {
     'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin',
   }
@@ -99,6 +104,20 @@ export default {
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers })
+    }
+
+    const url = new URL(request.url)
+    if (request.method === 'GET' && url.pathname === '/geo') {
+      const country = String(request.cf?.country || '').toUpperCase()
+      const lang = SPANISH_COUNTRIES.has(country) ? 'es' : 'en'
+      return new Response(JSON.stringify({ country, lang }), {
+        status: 200,
+        headers: {
+          ...headers,
+          'Content-Type': 'application/json',
+          'Cache-Control': 'private, max-age=3600',
+        },
+      })
     }
 
     if (request.method !== 'POST') {

@@ -673,28 +673,235 @@ function scoreTopic(topic: KnowledgeTopic, rawQuery: string, tokens: string[]): 
   return score * (topic.weight ?? 1)
 }
 
-function inferActionsFromText(text: string, lang: 'es' | 'en'): AiAction[] {
-  const n = normalize(text)
-  const actions: AiAction[] = []
-  if (SPECIFIC_APPS.some((app) => n.includes(normalize(app.name))) || n.includes('apps con ia') || n.includes('ai apps')) {
-    actions.push({ label: lang === 'en' ? 'Explore AI Apps' : 'Ver Apps con IA', type: 'navigate', page: 'ia-apps' })
+function inferActionsAndSuggestions(
+  query: string,
+  replyText: string,
+  lang: 'es' | 'en',
+): { actions: AiAction[]; suggestions: string[] } {
+  const q = normalize(query)
+  const isShortOrGeneric = q.length < 10 || /^(hola|hi|hello|hey|buenas|ok|gracias|thanks|mas info|more info|ayuda|help)\b/.test(q)
+  const source = isShortOrGeneric ? `${q} ${normalize(replyText)}` : q
+
+  const has = (re: RegExp) => re.test(source)
+
+  const specificApp = SPECIFIC_APPS.find((app) => {
+    const appName = normalize(app.name).replace(/\s+/g, '\\s*')
+    return new RegExp(`\\b${appName}\\b`).test(q)
+  })
+  if (specificApp) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: `Ask about ${specificApp.name}`, type: 'whatsapp', message: `Hi Juan Pablo, I'm interested in the ${specificApp.name} app` },
+            { label: 'Explore AI Apps', type: 'navigate', page: 'ia-apps' },
+          ],
+          suggestions: ['How do I get the apps?', 'See all AI apps'],
+        }
+      : {
+          actions: [
+            { label: `Pedir ${specificApp.name}`, type: 'whatsapp', message: `Hola Juan Pablo, estoy interesado en la app ${specificApp.name}` },
+            { label: 'Ver Apps con IA', type: 'navigate', page: 'ia-apps' },
+          ],
+          suggestions: ['¿Cómo se consiguen las apps?', 'Ver todas las apps'],
+        }
   }
-  if (n.includes('agente') || n.includes('automatiz') || n.includes('automation')) {
-    actions.push({ label: lang === 'en' ? 'AI Automation' : 'Automatización IA', type: 'navigate', page: 'ia-local' })
+
+  // Strict word boundaries so "ats" NEVER matches inside "whatsapp"
+  if (has(/\b(cv|ats|hoja de vida|curriculum|resume)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'CV Optimization', type: 'navigate', page: 'optimizacion-cv' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want to optimize my CV' },
+          ],
+          suggestions: ['How much is CV optimization?', 'Payment methods'],
+        }
+      : {
+          actions: [
+            { label: 'Optimización CV', type: 'navigate', page: 'optimizacion-cv' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero optimizar mi hoja de vida' },
+          ],
+          suggestions: ['¿Cuánto cuesta optimizar el CV?', '¿Qué métodos de pago acepta?'],
+        }
   }
-  if (n.includes('cv') || n.includes('ats') || n.includes('hoja de vida')) {
-    actions.push({ label: lang === 'en' ? 'CV Optimization' : 'Optimización CV', type: 'navigate', page: 'optimizacion-cv' })
+
+  if (has(/\b(gastos|50\/30\/20|expense|expenses)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Expense Template', type: 'navigate', page: 'plantilla-gastos' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want the Expense Control template' },
+          ],
+          suggestions: ['How much are the templates?', 'Payment methods'],
+        }
+      : {
+          actions: [
+            { label: 'Plantilla Gastos', type: 'navigate', page: 'plantilla-gastos' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, me interesa la plantilla de Control de Gastos' },
+          ],
+          suggestions: ['¿Cuánto cuestan las plantillas?', '¿Qué métodos de pago acepta?'],
+        }
   }
-  if (n.includes('gastos') || n.includes('expense')) {
-    actions.push({ label: lang === 'en' ? 'Expense Template' : 'Plantilla Gastos', type: 'navigate', page: 'plantilla-gastos' })
+
+  if (has(/\b(habitos|habit|habits|heatmap|rachas|streaks)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Habit Template', type: 'navigate', page: 'plantilla-habitos' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want the 2027 Habit Tracker template' },
+          ],
+          suggestions: ['How much are the templates?', 'Payment methods'],
+        }
+      : {
+          actions: [
+            { label: 'Plantilla Hábitos', type: 'navigate', page: 'plantilla-habitos' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, me interesa la plantilla de Rastreo de Hábitos 2027' },
+          ],
+          suggestions: ['¿Cuánto cuestan las plantillas?', '¿Qué métodos de pago acepta?'],
+        }
   }
-  if (n.includes('habitos') || n.includes('habit')) {
-    actions.push({ label: lang === 'en' ? 'Habit Template' : 'Plantilla Hábitos', type: 'navigate', page: 'plantilla-habitos' })
+
+  if (has(/\b(agentes? de ia|automatizacion|automation|chatbot|bot de whatsapp)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'AI Automation', type: 'navigate', page: 'ia-local' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want to automate my business with AI agents' },
+          ],
+          suggestions: ['How long does setup take?', 'Which AI models do you use?'],
+        }
+      : {
+          actions: [
+            { label: 'Automatización IA', type: 'navigate', page: 'ia-local' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero automatizar mi negocio con agentes de IA' },
+          ],
+          suggestions: ['¿Cuánto tarda la implementación?', '¿Qué modelos de IA usa?'],
+        }
   }
-  if (actions.length < 2) {
-    actions.push({ label: lang === 'en' ? 'Go to contact' : 'Ir al contacto', type: 'contact' })
+
+  if (has(/\b(apps con ia|ai apps|apk|aplicaciones con ia|android)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Explore AI Apps', type: 'navigate', page: 'ia-apps' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I have a question about your AI apps' },
+          ],
+          suggestions: ['How do I get the apps?', 'Are they on Google Play?'],
+        }
+      : {
+          actions: [
+            { label: 'Ver Apps con IA', type: 'navigate', page: 'ia-apps' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, tengo una pregunta sobre tus apps con IA' },
+          ],
+          suggestions: ['¿Cómo se consiguen las apps?', '¿Están en Google Play?'],
+        }
   }
-  return actions.slice(0, 3)
+
+  if (has(/\b(clases?|mentoria|mentorias|programacion|programming|excel avanzado|power query|vba)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: '1-on-1 Classes', type: 'navigate', page: 'clases-programacion' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want to book 1-on-1 classes' },
+          ],
+          suggestions: ['Does it include a certificate?', 'Which languages do you teach?'],
+        }
+      : {
+          actions: [
+            { label: 'Ver clases 1 a 1', type: 'navigate', page: 'clases-programacion' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero agendar clases 1 a 1' },
+          ],
+          suggestions: ['¿Incluye certificado?', '¿Qué lenguajes enseña?'],
+        }
+  }
+
+  if (has(/\b(apoyo academico|trabajos|evaluaciones|universidad|academico|academic)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Academic Support', type: 'navigate', page: 'apoyo-academico' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I need academic support' },
+          ],
+          suggestions: ['How do I request a quote?', 'Payment methods'],
+        }
+      : {
+          actions: [
+            { label: 'Apoyo Académico', type: 'navigate', page: 'apoyo-academico' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, necesito apoyo académico' },
+          ],
+          suggestions: ['¿Cómo solicito una cotización?', '¿Qué métodos de pago acepta?'],
+        }
+  }
+
+  if (has(/\b(marketplace|mercadolibre|mercado libre|venta de garaje|ventas online|online sales)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Online Sales', type: 'navigate', page: 'ventas-online' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want help selling on Marketplace / MercadoLibre' },
+          ],
+          suggestions: ['How does online sales work?', 'Payment methods'],
+        }
+      : {
+          actions: [
+            { label: 'Venta Online', type: 'navigate', page: 'ventas-online' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero asesoría para vender en Marketplace / MercadoLibre' },
+          ],
+          suggestions: ['¿Cómo funciona la venta online?', '¿Qué métodos de pago acepta?'],
+        }
+  }
+
+  if (has(/\b(marketing|redes|social media|seo|sem|google ads|meta|campana|campanas|publicidad)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Request consultation', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want a Digital Marketing consultation' },
+          ],
+          suggestions: ['What is included in 35% OFF?', 'Do you work internationally?'],
+        }
+      : {
+          actions: [
+            { label: 'Solicitar asesoría', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero una asesoría de Marketing Digital 360°' },
+          ],
+          suggestions: ['¿Qué incluye el 35% OFF?', '¿Trabaja con clientes internacionales?'],
+        }
+  }
+
+  if (has(/\b(web|pagina|paginas|sitio|sitios|website|software|landing|tienda|ecommerce|kotlin|app a medida|aplicacion a medida)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Request a quote', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want a quote for a website or app' },
+          ],
+          suggestions: ['How long does a website take?', 'What is included in 25% OFF?'],
+        }
+      : {
+          actions: [
+            { label: 'Cotizar proyecto', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero cotizar una página web o app' },
+          ],
+          suggestions: ['¿Cuánto tarda una página web?', '¿Qué incluye el 25% OFF?'],
+        }
+  }
+
+  return lang === 'en'
+    ? {
+        actions: [
+          { label: 'Go to contact', type: 'contact' },
+          { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I have a question from your website' },
+        ],
+        suggestions: ['What services do you offer?', 'Payment methods'],
+      }
+    : {
+        actions: [
+          { label: 'Ir al contacto', type: 'contact' },
+          { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, tengo una consulta desde tu web' },
+        ],
+        suggestions: ['¿Qué servicios ofrece?', '¿Qué métodos de pago acepta?'],
+      }
 }
 
 export function answerPortfolioQuestion(query: string, lang: 'es' | 'en', history: ChatTurn[] = []): AiReply {
@@ -848,13 +1055,11 @@ export async function askAiAssistant(
         const data = (await response.json()) as { reply?: string }
         if (typeof data.reply === 'string' && data.reply.trim().length > 0) {
           const replyText = data.reply.trim()
+          const { actions, suggestions } = inferActionsAndSuggestions(query, replyText, lang)
           return {
             text: replyText,
-            actions: inferActionsFromText(`${query} ${replyText}`, lang),
-            suggestions:
-              lang === 'en'
-                ? ['Payment methods', 'Contact Juan Pablo']
-                : ['¿Qué métodos de pago acepta?', 'Contactar a Juan Pablo'],
+            actions,
+            suggestions,
             source: 'gemini',
           }
         }

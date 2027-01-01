@@ -6,6 +6,12 @@ export default function LanguageToggle() {
 
   const toggle = () => {
     const next = current === 'es' ? 'en' : 'es'
+    try {
+      localStorage.setItem('langManual', '1')
+      localStorage.setItem('i18nextLng', next)
+    } catch {
+      // Ignore storage errors (e.g., private browsing restrictions)
+    }
     i18n.changeLanguage(next)
     document.documentElement.lang = next === 'en' ? 'en' : 'es'
   }
