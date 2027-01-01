@@ -65,12 +65,13 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               onClick={onClose}
               className="absolute top-4 right-4 p-1.5 rounded-lg transition-colors"
               style={{ color: 'var(--muted)' }}
               aria-label={t('shareModal.ariaClose')}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
@@ -81,7 +82,7 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                 className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
                 style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent2))' }}
               >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="18" cy="5" r="3" />
                   <circle cx="6" cy="12" r="3" />
                   <circle cx="18" cy="19" r="3" />
@@ -102,11 +103,11 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
               <motion.a
                 href={shareLinks.facebook}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-all duration-200"
+                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
                 style={{
                   border: '1px solid var(--border)',
                   background: 'rgba(24,119,242,0.08)',
@@ -120,7 +121,7 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                   e.currentTarget.style.background = 'rgba(24,119,242,0.08)'
                 }}
               >
-                <FaFacebook size={24} style={{ color: '#1877F2' }} />
+                <FaFacebook aria-hidden="true" size={24} style={{ color: '#1877F2' }} />
                 <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
                   Facebook
                 </span>
@@ -129,11 +130,11 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
               <motion.a
                 href={shareLinks.whatsapp}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-all duration-200"
+                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
                 style={{
                   border: '1px solid var(--border)',
                   background: 'rgba(37,211,102,0.08)',
@@ -147,7 +148,7 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                   e.currentTarget.style.background = 'rgba(37,211,102,0.08)'
                 }}
               >
-                <FaWhatsapp size={24} style={{ color: '#25D366' }} />
+                <FaWhatsapp aria-hidden="true" size={24} style={{ color: '#25D366' }} />
                 <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
                   WhatsApp
                 </span>
@@ -156,11 +157,11 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
               <motion.a
                 href={shareLinks.telegram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-all duration-200"
+                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
                 style={{
                   border: '1px solid var(--border)',
                   background: 'rgba(38,165,228,0.08)',
@@ -174,17 +175,18 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                   e.currentTarget.style.background = 'rgba(38,165,228,0.08)'
                 }}
               >
-                <FaTelegram size={24} style={{ color: '#26A5E4' }} />
+                <FaTelegram aria-hidden="true" size={24} style={{ color: '#26A5E4' }} />
                 <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
                   Telegram
                 </span>
               </motion.a>
 
               <motion.button
+                type="button"
                 onClick={handleCopy}
                 whileHover={{ scale: 1.04, y: -2 }}
                 whileTap={{ scale: 0.96 }}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-all duration-200"
+                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
                 style={{
                   border: copied ? '1px solid var(--accent2)' : '1px solid var(--border)',
                   background: copied ? 'rgba(0,229,195,0.1)' : 'rgba(79,127,255,0.08)',
@@ -203,11 +205,11 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                 }}
               >
                 {copied ? (
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 ) : (
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                   </svg>
@@ -219,6 +221,7 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
             </div>
 
             <motion.button
+              type="button"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={onClose}

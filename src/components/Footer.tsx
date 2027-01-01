@@ -114,9 +114,9 @@ export default function Footer({ onShareClick, onCookieSettingsClick, onNavigate
                     key={s.name}
                     href={s.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     aria-label={t('footer.socialAriaLabel', { name: s.name })}
-                    className="group relative flex flex-col items-center gap-1.5 p-3 sm:p-3.5 rounded-2xl transition-all duration-300 hover:-translate-y-1"
+                    className="group relative flex flex-col items-center gap-1.5 p-3 sm:p-3.5 rounded-2xl transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1"
                     style={{
                       border: '1px solid var(--border)',
                       background: 'transparent',
@@ -155,7 +155,7 @@ export default function Footer({ onShareClick, onCookieSettingsClick, onNavigate
                 type="button"
                 onClick={onShareClick}
                 aria-label={t('footer.shareAriaLabel')}
-                className="group relative flex flex-col items-center gap-1.5 p-3 sm:p-3.5 rounded-2xl transition-all duration-300 hover:-translate-y-1"
+                className="group relative flex flex-col items-center gap-1.5 p-3 sm:p-3.5 rounded-2xl transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1"
                 style={{
                   border: '1px solid var(--border)',
                   background: 'transparent',

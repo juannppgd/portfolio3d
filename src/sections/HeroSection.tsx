@@ -129,6 +129,7 @@ export default function HeroSection() {
             : 'linear-gradient(90deg, rgba(8,10,15,0.78) 0%, rgba(8,10,15,0.52) 50%, rgba(8,10,15,0.22) 100%), linear-gradient(180deg, rgba(8,10,15,0.16) 0%, rgba(8,10,15,0.78) 100%)',
         }}
       />
+      <div aria-hidden="true" className="hero-canvas-grid pointer-events-none absolute inset-0 z-[-1]" />
 
       <div
         aria-hidden="true"

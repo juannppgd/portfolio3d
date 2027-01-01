@@ -104,10 +104,10 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
           }}
         >
           <button
+            type="button"
             onClick={goHome}
             className="font-syne font-bold text-xs min-[320px]:text-sm tracking-widest uppercase shrink-0
-                       transition-opacity duration-200 hover:opacity-70
-                       focus-visible:outline-none focus-visible:opacity-70"
+                       transition-opacity duration-200 hover:opacity-70"
             style={{ color: 'var(--accent)' }}
           >
             juannppgd
@@ -125,7 +125,7 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
                       e.preventDefault()
                       scrollTo(l.id)
                     }}
-                    className="relative font-syne text-xs tracking-widest uppercase px-3 py-2 transition-colors duration-200 focus-visible:outline-none"
+                    className="relative font-syne text-xs tracking-widest uppercase px-3 py-2 transition-colors duration-200"
                     style={{ color: isActive ? 'var(--accent)' : 'var(--muted)' }}
                     onMouseEnter={(e) => {
                       if (!isActive) (e.currentTarget as HTMLAnchorElement).style.color = 'var(--accent)'
@@ -152,8 +152,9 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
 
           {!isHome && (
             <button
+              type="button"
               onClick={goHome}
-              className="flex items-center gap-1.5 font-syne text-[11px] sm:text-xs tracking-widest uppercase px-2.5 sm:px-3 py-2 transition-colors duration-200 focus-visible:outline-none shrink-0"
+              className="flex items-center gap-1.5 font-syne text-[11px] sm:text-xs tracking-widest uppercase px-2.5 sm:px-3 py-2 transition-colors duration-200 shrink-0"
               style={{ color: 'var(--muted)' }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLButtonElement).style.color = 'var(--accent)'
@@ -170,9 +171,10 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
 
           <div className="flex items-center gap-1.5 min-[320px]:gap-2 sm:gap-3 shrink-0">
             <button
+              type="button"
               ref={menuButtonRef}
               onClick={() => setMenuOpen((o) => !o)}
-              className="min-[990px]:hidden flex flex-col justify-center items-center gap-[5px] p-2 -mr-1 focus-visible:outline-none rounded"
+              className="min-[990px]:hidden flex flex-col justify-center items-center gap-[5px] p-2 -mr-1 rounded"
               aria-label={menuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -205,8 +207,9 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
             <ThemeToggle />
 
             <button
+              type="button"
               onClick={handleCTA}
-              className="font-syne text-xs font-bold tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-full transition-all duration-200 focus-visible:outline-none max-[420px]:hidden"
+              className="font-syne text-xs font-bold tracking-wider uppercase px-4 sm:px-5 py-2.5 rounded-full transition-[background-color,color,border-color,transform] duration-200 max-[420px]:hidden"
               style={{
                 border: '1px solid var(--accent)',
                 color: 'var(--accent)',
@@ -263,7 +266,7 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
                             e.preventDefault()
                             scrollTo(l.id)
                           }}
-                          className="relative flex items-center font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 w-full focus-visible:outline-none"
+                          className="relative flex items-center font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 w-full"
                           style={{ color: isActive ? 'var(--accent)' : 'var(--text)' }}
                           aria-current={isActive ? 'location' : undefined}
                         >
@@ -288,8 +291,9 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
                     transition={{ duration: 0.2 }}
                   >
                     <button
+                      type="button"
                       onClick={goHome}
-                      className="relative font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 text-left w-full focus-visible:outline-none"
+                      className="relative font-syne text-sm tracking-widest uppercase py-2.5 pl-4 transition-colors duration-200 text-left w-full"
                       style={{ color: 'var(--accent)' }}
                     >
                       {t('nav.backHome')}
@@ -299,6 +303,7 @@ export default function Navbar({ currentPage, onNavigateSection }: NavbarProps) 
 
                 <li role="menuitem" className="pt-3 mt-2 border-t min-[421px]:hidden" style={{ borderColor: 'var(--border)' }}>
                   <button
+                    type="button"
                     onClick={handleCTA}
                     className="w-full font-syne text-xs font-bold tracking-widest uppercase px-4 py-3 rounded-full"
                     style={{

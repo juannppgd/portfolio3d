@@ -67,6 +67,12 @@ export const personSchema = {
     addressRegion: 'Boyacá',
     addressCountry: 'CO',
   },
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', name: 'Tecnólogo en Desarrollo Publicitario (2025)' },
+    { '@type': 'EducationalOccupationalCredential', name: 'Técnico en Programación Web y Desarrollo de Apps Móviles (2024)' },
+    { '@type': 'EducationalOccupationalCredential', name: 'Bootcamp en Inteligencia Artificial' },
+    { '@type': 'EducationalOccupationalCredential', name: 'Bootcamp en Programación' },
+  ],
 }
 
 export const localBusinessSchema = {
@@ -99,6 +105,42 @@ export const localBusinessSchema = {
     { '@type': 'Place', name: 'Latinoamérica' },
   ],
   sameAs: personSchema.sameAs,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios Digitales y Productos',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Software, Web y Apps (25% OFF · TyC)' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Marketing Digital 360° (35% OFF · TyC)' },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: 'Automatización con Agentes de IA' },
+      },
+      {
+        '@type': 'Offer',
+        price: '19',
+        priceCurrency: 'USD',
+        itemOffered: { '@type': 'Service', name: 'Asesoría y Optimización de CV (ATS)' },
+      },
+      {
+        '@type': 'Offer',
+        price: '7',
+        priceCurrency: 'USD',
+        itemOffered: { '@type': 'Product', name: 'Plantilla Excel Control de Gastos (50/30/20)' },
+      },
+      {
+        '@type': 'Offer',
+        price: '7',
+        priceCurrency: 'USD',
+        itemOffered: { '@type': 'Product', name: 'Plantilla Excel Rastreo de Hábitos 2027' },
+      },
+    ],
+  },
 }
 
 export const websiteSchema = {
@@ -110,6 +152,7 @@ export const websiteSchema = {
   url: `${SITE_URL}/`,
   description: 'Portafolio oficial de Juan Pablo Gutiérrez Díaz: desarrollo web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia.',
   inLanguage: ['es-CO', 'en-US'],
+  dateModified: '2027-01-01',
   publisher: { '@id': PERSON_ID },
 }
 
@@ -118,6 +161,7 @@ export const profilePageSchema = {
   '@type': 'ProfilePage',
   url: `${SITE_URL}/`,
   name: 'Juan Pablo Gutiérrez Díaz — Portafolio Oficial',
+  dateModified: '2027-01-01',
   mainEntity: { '@id': PERSON_ID },
   isPartOf: { '@id': WEBSITE_ID },
 }

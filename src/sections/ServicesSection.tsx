@@ -69,14 +69,12 @@ export default function ServicesSection() {
         {mainServices.map((svc: any, i: number) => (
           <FadeIn key={svc.id} delay={i * 0.1} y={26}>
             <div
-              className="group relative p-5 sm:p-6 md:p-8 h-full flex flex-col transition-all duration-300 hover:-translate-y-1"
+              className="group interactive-card relative p-5 sm:p-6 md:p-8 h-full flex flex-col"
               style={{
                 border: '1px solid var(--border)',
                 borderRadius: 28,
                 background: 'var(--bg)',
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)' }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)' }}
             >
               <div className="flex flex-wrap items-center gap-3 mb-4">
                 <div
@@ -149,22 +147,17 @@ export default function ServicesSection() {
       <div className="max-w-5xl mx-auto mb-10 md:mb-12">
         <FadeIn y={20}>
           <div
-            className="group relative p-5 sm:p-6 md:p-8 overflow-hidden transition-all duration-300 hover:-translate-y-1"
+            className="group interactive-card relative p-5 sm:p-6 md:p-8 overflow-hidden"
             style={{
               border: '1px solid var(--border)',
               borderRadius: 28,
               background: 'var(--bg)',
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)' }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)' }}
           >
             <div
+              aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full"
-              style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.09) 0%, rgba(236,72,153,0.05) 50%, transparent 70%)' }}
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full"
-              style={{ background: 'radial-gradient(circle, rgba(79,127,255,0.08) 0%, rgba(0,229,195,0.05) 50%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%)' }}
             />
 
             <div className="relative">
@@ -264,14 +257,12 @@ export default function ServicesSection() {
             return (
               <FadeIn key={svc.title} delay={i * 0.08} y={20}>
                 <div
-                  className="group p-5 md:p-6 h-full flex flex-col transition-all duration-300 hover:-translate-y-1"
+                  className="group interactive-card p-5 md:p-6 h-full flex flex-col"
                   style={{
                     border: '1px solid var(--border)',
                     borderRadius: 20,
                     background: 'var(--bg)',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)' }}
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div

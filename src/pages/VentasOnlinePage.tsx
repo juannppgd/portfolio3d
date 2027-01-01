@@ -102,7 +102,7 @@ export default function VentasOnlinePage() {
                   <a
                     href={store.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-syne font-bold text-sm uppercase tracking-tight text-white transition-transform duration-200 hover:-translate-y-1"
                     style={{
                       background: store.color,
@@ -137,13 +137,11 @@ export default function VentasOnlinePage() {
             {data.whyUs.map((reason, i) => (
               <FadeIn key={i} delay={0.12 * i}>
                 <div
-                  className="p-5 md:p-6 rounded-2xl h-full transition-all duration-300 hover:translate-y-[-3px]"
+                  className="p-5 md:p-6 rounded-2xl h-full interactive-card"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent)' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border)' }}
                 >
                   <h3
                     className="font-syne font-bold mb-2 tracking-tight uppercase text-xs md:text-sm"
@@ -199,7 +197,7 @@ export default function VentasOnlinePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={cta.label}
-                    className="group relative flex flex-col items-center text-center gap-3 p-6 md:p-7 rounded-3xl transition-all duration-300 hover:-translate-y-1 h-full"
+                    className="group relative flex flex-col items-center text-center gap-3 p-6 md:p-7 rounded-3xl transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 h-full"
                     style={{
                       background: 'var(--surface)',
                       border: '1px solid var(--border)',

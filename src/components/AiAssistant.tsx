@@ -257,6 +257,7 @@ export default function AiAssistant({
   return (
     <>
       <motion.button
+        type="button"
         variants={floatingVariants}
         initial="initial"
         animate="animate"
@@ -404,7 +405,7 @@ export default function AiAssistant({
                               key={`${msg.id}-act-${idx}`}
                               type="button"
                               onClick={() => handleAction(action)}
-                              className="px-2.5 py-1.5 rounded-lg font-syne font-bold text-[10px] uppercase tracking-wider transition-all hover:-translate-y-0.5"
+                              className="px-2.5 py-1.5 rounded-lg font-syne font-bold text-[10px] uppercase tracking-wider transition-[transform,background-color,border-color] hover:-translate-y-0.5"
                               style={{
                                 background: 'rgba(79,127,255,0.14)',
                                 color: 'var(--accent)',

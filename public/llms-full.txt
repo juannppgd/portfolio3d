@@ -1,0 +1,72 @@
+# Base Oficial de Conocimiento — Juan Pablo Gutiérrez Díaz (juanpablogd.com)
+
+> Documento extendido para motores de búsqueda con inteligencia artificial y asistentes LLM. Contiene únicamente información verificada y publicada en https://juanpablogd.com (actualizado a enero de 2027).
+
+## 1. Perfil Profesional
+- **Nombre completo:** Juan Pablo Gutiérrez Díaz
+- **Alias / usuario:** `@juannppgd` (también buscado como *Juan Pablo Gutiérrez*, *Juan Pablo Tunja*, *Juan Pablo desarrollador*)
+- **Ubicación:** Tunja, Boyacá, Colombia (atención 100% remota para Colombia, Latinoamérica y clientes internacionales)
+- **Experiencia:** 6+ años · 85+ proyectos realizados
+- **Especialidades:** Desarrollo web profesional, software a la medida, apps Android nativas con Kotlin, automatización con agentes de IA, marketing digital 360° y mentorías 1 a 1.
+
+## 2. Formación Académica y Certificaciones
+- Ingeniería de Sistemas (en curso)
+- Tecnólogo en Análisis y Desarrollo de Software (en curso)
+- Tecnólogo en Desarrollo Publicitario (Certificado 2025)
+- Técnico en Programación Web y Desarrollo de Apps Móviles (Certificado 2024)
+- Comunicación Social y Periodismo (estudios parciales 30%)
+- Certificaciones destacadas: Bootcamp en Inteligencia Artificial, Bootcamp en Programación, Fundamentos de UX, Big Data, Marketing Digital (2022 y 2025), Analítica Web, Growth Hacking, Google Ads, Excel Avanzado, Power BI, Microsoft 365, Ciberseguridad, SG-SST e Inglés.
+
+## 3. Servicios Principales
+### Software, Web y Apps (25% OFF · Aplica TyC)
+- Sitios web, software a la medida y aplicaciones diseñadas para negocios y emprendedores.
+- Incluye: hosting, dominio y correo corporativo (según TyC), diseño rápido responsivo y con SEO, desarrollo con React, Vite, Tailwind y Kotlin, integración con CRM, EmailJS y Google Analytics, y configuración técnica de DNS.
+- Tiempos habituales: de 72 horas a 4 semanas según alcance.
+
+### Marketing Digital 360° (35% OFF · Aplica TyC)
+- Estrategia digital, contenido audiovisual y campañas enfocadas en atraer clientes.
+- Incluye: gestión de redes y contenido digital, producción y edición de foto y video, campañas SEO, SEM y pruebas A/B, Email y SMS marketing, analítica web y segmentación.
+
+### Automatización con Agentes de IA
+- URL: https://juanpablogd.com/ia-local
+- Agentes conversacionales multi-modelo (OpenAI, Claude, Gemini) para WhatsApp, web y ecommerce.
+- Integraciones con CRM, bases de datos y APIs externas.
+- Evaluación inicial gratuita; implementación estimada de 1 a 3 semanas.
+
+## 4. Las 10 Apps Android con IA (Pago único · APK directo · Sin suscripciones)
+- URL: https://juanpablogd.com/ia-apps
+1. **Recomp (principal):** Recomposición corporal, cálculo adaptativo de TDEE y macronutrientes, registro de entrenamiento con RPE, base de alimentos de Latinoamérica, metas diarias y reportes.
+2. **FotoVende:** Mejora y analiza fotos de producto para vender más sin estudio fotográfico.
+3. **Tono IA:** Reescribe y adapta copys al tono, público y formato de cada red social.
+4. **Resumo:** Convierte artículos, PDFs y enlaces en hilos de X o carruseles listos para publicar.
+5. **Voz IA:** Transcribe audio a actas, subtítulos o resúmenes accionables.
+6. **ContratOS:** Revisa contratos legales para detectar riesgos y cláusulas problemáticas.
+7. **ClaseCards:** Convierte audio o apuntes de clase en tarjetas de estudio (flashcards) activas.
+8. **MatelA:** Tutor de matemáticas adaptativo con inteligencia artificial.
+9. **Swipe Clean:** Limpia la galería del celular con gestos y detecta fotos duplicadas.
+10. **Escáner PDF:** Escáner profesional de pago único sin mensualidades.
+
+## 5. Servicios Adicionales y Productos Digitales
+- **Apoyo Académico Universitario** (https://juanpablogd.com/apoyo-academico): Acompañamiento en talleres, proyectos y evaluaciones con entregas puntuales.
+- **Clases de Programación 1 a 1 y Excel Avanzado** (https://juanpablogd.com/clases-programacion): Mentorías prácticas en HTML, CSS, JavaScript, React, Node.js, SQL, Python, Microsoft 365, Power Query y macros VBA. Incluye material de apoyo y certificado.
+- **Venta Online en Marketplaces** (https://juanpablogd.com/ventas-online): Publicación y gestión en Facebook Marketplace y MercadoLibre en Colombia.
+- **Asesoría y Optimización de CV (ATS)** (https://juanpablogd.com/optimizacion-cv): Hoja de vida moderna optimizada para filtros ATS por **$19 USD** (antes $84 USD).
+- **Plantilla Excel Control de Gastos** (https://juanpablogd.com/plantilla-gastos): Regla 50/30/20, gráficos automáticos y colores inteligentes. Precio: **$7 USD / 19.000 COP**. Garantía comercial de 7 días.
+- **Plantilla Excel Rastreo de Hábitos 2027** (https://juanpablogd.com/plantilla-habitos): Mapa de calor anual, checkboxes, rachas y analítica 2027. Precio: **$7 USD / 19.000 COP**.
+
+## 6. Stack Tecnológico
+HTML5, CSS3, JavaScript, TypeScript, React, Vite, Tailwind CSS, Node.js, Python, SQL/MySQL, Git/GitHub, Kotlin, Shopify, WordPress, Canva, HubSpot, Masivian, EmailJS, Google Ads, Meta Business Suite, Google Analytics y Power BI.
+
+## 7. Métodos de Pago y Marco Legal
+- **Colombia:** Transferencia bancaria, Llaves, PSE, Nequi, Efecty, MercadoPago y tarjetas.
+- **Internacional:** PayPal y tarjetas.
+- No se procesan pagos directamente dentro del sitio web; cada proyecto se acuerda de forma transparente.
+- **Cumplimiento legal:** Ley 1581 de 2012 (protección de datos personales en Colombia) y Ley 1480 de 2011 (Estatuto del Consumidor colombiano).
+
+## 8. Contacto Oficial
+- Correo: `contact.juannppgd@gmail.com`
+- WhatsApp: https://wa.me/juannppgd
+- GitHub: https://github.com/juannppgd
+- LinkedIn: https://www.linkedin.com/in/juannppgd
+- YouTube: https://www.youtube.com/@juannppgd
+- Instagram / TikTok / X: `@juannppgd`

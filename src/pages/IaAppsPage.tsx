@@ -275,6 +275,9 @@ export default function IaAppsPage() {
                       <img
                         src={failedImages.has('gal-prev') ? PLACEHOLDER_BG : shots[(current - 1 + total) % total]?.src}
                         alt=""
+                        width={280}
+                        height={582}
+                        decoding="async"
                         className="w-full h-full object-cover"
                         loading="lazy"
                         draggable={false}
@@ -288,6 +291,9 @@ export default function IaAppsPage() {
                       <img
                         src={failedImages.has('gal-next') ? PLACEHOLDER_BG : shots[(current + 1) % total]?.src}
                         alt=""
+                        width={280}
+                        height={582}
+                        decoding="async"
                         className="w-full h-full object-cover"
                         loading="lazy"
                         draggable={false}
@@ -317,6 +323,9 @@ export default function IaAppsPage() {
                           key={current}
                           src={failedImages.has('gal-main') ? PLACEHOLDER_BG : shots[current]?.src}
                           alt={shots[current]?.title}
+                          width={480}
+                          height={999}
+                          decoding="async"
                           className="w-full h-full object-cover"
                           loading="lazy"
                           draggable={false}
@@ -449,6 +458,9 @@ export default function IaAppsPage() {
                       <img
                         src={failedImages.has(`shot-${app.id}`) ? PLACEHOLDER_BG : app.shot}
                         alt={app.name}
+                        width={480}
+                        height={999}
+                        decoding="async"
                         className="w-full h-full object-cover"
                         loading="lazy"
                         draggable={false}

@@ -1,4 +1,4 @@
-import { SiPython, SiJavascript, SiReact, SiMysql, SiHtml5, SiCss, SiNodedotjs, SiGit, SiGithub, SiVite, SiTailwindcss } from 'react-icons/si'
+import { SiPython, SiJavascript, SiReact, SiMysql, SiHtml5, SiCss, SiNodedotjs, SiGit, SiVite } from 'react-icons/si'
 import { FaFileExcel, FaGears } from 'react-icons/fa6'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'

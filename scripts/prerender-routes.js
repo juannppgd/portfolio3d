@@ -35,6 +35,42 @@ function replaceLink(html, rel, hreflang, href) {
   return html
 }
 
+function buildRouteJsonLd(entry, fullUrl) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${fullUrl}#webpage`,
+        url: fullUrl,
+        name: entry.title,
+        description: entry.description,
+        inLanguage: 'es-CO',
+        dateModified: '2027-01-01',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#person` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Inicio',
+            item: `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: entry.title,
+            item: fullUrl,
+          },
+        ],
+      },
+    ],
+  }).replace(/</g, '\\u003c')
+}
+
 const template = fs.readFileSync(TEMPLATE_PATH, 'utf8')
 const routes = JSON.parse(fs.readFileSync(SEO_FILE, 'utf8'))
 
@@ -58,6 +94,12 @@ for (const entry of Object.values(routes)) {
   html = replaceLink(html, 'alternate', 'en', `${fullUrl}?lang=en`)
   html = replaceLink(html, 'alternate', 'x-default', fullUrl)
 
+  const jsonLdTag = `<script type="application/ld+json">${buildRouteJsonLd(entry, fullUrl)}</script>`
+  html = html.replace(/<\/head>/i, `    ${jsonLdTag}\n  </head>`)
+
+  const noscriptBlock = `<noscript><main><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.description)}</p><p><a href="${SITE_URL}/">Volver al portafolio de Juan Pablo Gutiérrez Díaz</a></p></main></noscript>`
+  html = html.replace(/<div id="root"><\/div>/i, `<div id="root"></div>${noscriptBlock}`)
+
   const slug = entry.path.replace(/^\/+/, '').replace(/\/+$/, '')
   const outDir = path.join(DIST_DIR, slug)
   fs.mkdirSync(outDir, { recursive: true })
@@ -65,4 +107,4 @@ for (const entry of Object.values(routes)) {
   count++
 }
 
-console.log(`Prerendered ${count} static route HTML files for HTTP 200 SEO indexing.`)
+console.log(`Prerendered ${count} static route HTML files with JSON-LD & noscript fallbacks for SEO/AI indexing.`)

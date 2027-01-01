@@ -63,23 +63,23 @@ export default function CookieBanner() {
       )}
 
       <div className="flex flex-wrap gap-2">
-        <button className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(true)}>
+        <button type="button" className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(true)}>
           {t('cookieBanner.acceptAll')}
         </button>
-        <button className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(false)}>
+        <button type="button" className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(false)}>
           {t('cookieBanner.rejectNonEssential')}
         </button>
         {settingsOpen ? (
           <>
-            <button className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(analyticsDraft)}>
+            <button type="button" className="consent-button flex-1 min-[420px]:flex-none" onClick={() => saveConsent(analyticsDraft)}>
               {t('cookieBanner.savePreferences')}
             </button>
-            <button className="consent-button consent-button-secondary flex-1 min-[420px]:flex-none" onClick={closeSettings}>
+            <button type="button" className="consent-button consent-button-secondary flex-1 min-[420px]:flex-none" onClick={closeSettings}>
               {t('cookieBanner.close')}
             </button>
           </>
         ) : (
-          <button className="consent-button consent-button-secondary flex-1 min-[420px]:flex-none" onClick={openSettings}>
+          <button type="button" className="consent-button consent-button-secondary flex-1 min-[420px]:flex-none" onClick={openSettings}>
             {t('cookieBanner.configure')}
           </button>
         )}
