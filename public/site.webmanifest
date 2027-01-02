@@ -1,11 +1,11 @@
 {
-  "name": "Juan Pablo Gutiérrez Díaz — Dev & Marketing Digital",
+  "name": "Juan Pablo Gutiérrez Díaz | Software, Apps, Agentes de IA & Marketing 360°",
   "short_name": "juannppgd",
-  "description": "Portafolio profesional de Juan Pablo Gutiérrez Díaz: desarrollo web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia.",
+  "description": "Portafolio profesional de Juan Pablo Gutiérrez Díaz: software a la medida, apps móviles, agentes de inteligencia artificial y marketing digital 360° para clientes globales.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080A0F",
-  "theme_color": "#4F7FFF",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "es-CO",
   "icons": [
     {

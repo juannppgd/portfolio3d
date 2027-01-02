@@ -298,7 +298,7 @@ export default function LegalPage() {
   const location = useLocation()
   const { i18n, t } = useTranslation()
   const isEn = i18n.language?.startsWith('en')
-  const slug = location.pathname.slice(1) as LegalKey
+  const slug = location.pathname.replace(/^\/+|\/+$/g, '') as LegalKey
   const policy = (isEn ? POLICIES_EN : POLICIES_ES)[slug]
   if (!policy) return null
 
@@ -308,7 +308,7 @@ export default function LegalPage() {
       <main id="main-content">
         <article className="legal-page mx-auto max-w-4xl px-4 sm:px-6 pb-20 pt-28 sm:pt-32 md:px-12">
           <div className="flex items-start justify-between gap-4 mb-3">
-            <p className="font-light text-[11px] sm:text-xs uppercase tracking-widest" style={{ color: 'var(--accent2)' }}>
+            <p className="font-light text-[11.5px] sm:text-xs tracking-wide" style={{ color: 'var(--accent2)' }}>
               {t('legalNav.updatedPrefix')} {policy.updated}
             </p>
             <Link
@@ -350,8 +350,7 @@ export default function LegalPage() {
             <Link
               to="/"
               state={location.state?.returnToContact ? { scrollTo: 'contacto' } : undefined}
-              className="inline-flex min-h-12 items-center gap-3 rounded-full px-6 py-3 font-medium tracking-[-0.01em] text-sm transition-transform hover:-translate-y-0.5"
-              style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
+              className="lunetra-btn-primary min-h-12 px-6 py-3 text-[13px]"
             >
               <span aria-hidden="true">←</span>
               {t('legalNav.backHome')}

@@ -10,7 +10,7 @@ interface Props {
   className?: string
 }
 
-export default function FadeIn({ children, delay = 0, duration = 0.7, y = 30, x = 0, className }: Props) {
+export default function FadeIn({ children, delay = 0, duration = 0.38, y = 16, x = 0, className }: Props) {
   return (
     <motion.div
       className={className}

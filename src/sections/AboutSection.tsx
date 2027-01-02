@@ -36,7 +36,7 @@ const ScrollChar = memo(function ScrollChar({
   start: number
   end: number
 }) {
-  const opacity = useTransform(progress, [start, end], [0.18, 1])
+  const opacity = useTransform(progress, [start, end], [0.38, 1])
   return (
     <motion.span style={{ opacity, color: 'var(--white)' }}>
       {char}
@@ -49,7 +49,7 @@ function AnimatedBio({ text }: { text: string }) {
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 0.92', 'end 0.45'],
+    offset: ['start 0.94', 'end 0.58'],
   })
 
   const chars = useMemo(() => text.split(''), [text])

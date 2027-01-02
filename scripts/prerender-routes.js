@@ -6,6 +6,7 @@ const DIST_DIR = path.join(ROOT, 'dist')
 const TEMPLATE_PATH = path.join(DIST_DIR, 'index.html')
 const SEO_FILE = path.join(ROOT, 'src', 'data', 'seoRoutes.json')
 const SITE_URL = (process.env.VITE_SITE_URL || 'https://juanpablogd.com').replace(/\/$/, '')
+const TODAY = new Date().toISOString().split('T')[0]
 
 function escapeHtml(value) {
   return String(value)
@@ -17,7 +18,7 @@ function escapeHtml(value) {
 
 function replaceMeta(html, attr, key, content) {
   const escaped = escapeHtml(content)
-  const regex = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`, 'i')
+  const regex = new RegExp(`(<meta\\s+(?:data-rh="true"\\s+)?${attr}="${key}"\\s+content=")[^"]*(")`, 'i')
   if (regex.test(html)) {
     return html.replace(regex, `$1${escaped}$2`)
   }
@@ -27,8 +28,8 @@ function replaceMeta(html, attr, key, content) {
 function replaceLink(html, rel, hreflang, href) {
   const escaped = escapeHtml(href)
   const regex = hreflang
-    ? new RegExp(`(<link\\s+rel="${rel}"\\s+hreflang="${hreflang}"\\s+href=")[^"]*(")`, 'i')
-    : new RegExp(`(<link\\s+rel="${rel}"\\s+href=")[^"]*(")`, 'i')
+    ? new RegExp(`(<link\\s+(?:data-rh="true"\\s+)?rel="${rel}"\\s+hreflang="${hreflang}"\\s+href=")[^"]*(")`, 'i')
+    : new RegExp(`(<link\\s+(?:data-rh="true"\\s+)?rel="${rel}"\\s+href=")[^"]*(")`, 'i')
   if (regex.test(html)) {
     return html.replace(regex, `$1${escaped}$2`)
   }
@@ -46,7 +47,7 @@ function buildRouteJsonLd(entry, fullUrl) {
         name: entry.title,
         description: entry.description,
         inLanguage: 'es-CO',
-        dateModified: '2027-01-01',
+        dateModified: TODAY,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#person` },
       },
@@ -81,7 +82,7 @@ for (const entry of Object.values(routes)) {
   const fullUrl = `${SITE_URL}${entry.path}`
   let html = template
 
-  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(entry.title)}</title>`)
+  html = html.replace(/<title[^>]*>[^<]*<\/title>/i, `<title data-rh="true">${escapeHtml(entry.title)}</title>`)
   html = replaceMeta(html, 'name', 'description', entry.description)
   html = replaceMeta(html, 'name', 'keywords', entry.keywords)
   html = replaceMeta(html, 'property', 'og:title', entry.title)
@@ -94,7 +95,7 @@ for (const entry of Object.values(routes)) {
   html = replaceLink(html, 'alternate', 'en', `${fullUrl}?lang=en`)
   html = replaceLink(html, 'alternate', 'x-default', fullUrl)
 
-  const jsonLdTag = `<script type="application/ld+json">${buildRouteJsonLd(entry, fullUrl)}</script>`
+  const jsonLdTag = `<script data-prerender-jsonld="true" type="application/ld+json">${buildRouteJsonLd(entry, fullUrl)}</script>`
   html = html.replace(/<\/head>/i, `    ${jsonLdTag}\n  </head>`)
 
   const noscriptBlock = `<noscript><main><h1>${escapeHtml(entry.title)}</h1><p>${escapeHtml(entry.description)}</p><p><a href="${SITE_URL}/">Volver al portafolio de Juan Pablo Gutiérrez Díaz</a></p></main></noscript>`

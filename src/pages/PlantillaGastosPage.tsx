@@ -109,26 +109,26 @@ export default function PlantillaGastosPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              className="font-light tracking-[-0.035em] text-center mb-10 tracking-tight break-words gradient-heading"
               style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.features}
             </h2>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {data.features.map((feature: { title: string; icon: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
+              <FadeIn key={i} delay={0.08 * i}>
                 <div
-                  className="group p-6 md:p-8 rounded-[16px] text-center"
+                  className="group p-6 rounded-[16px] text-center h-full flex flex-col items-center justify-center"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-[16px] mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}><DataIcon icon={feature.icon} size={24} /></div>
+                  <div className="flex items-center justify-center w-12 h-12 rounded-[14px] mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'var(--accent-soft)', color: 'var(--accent2)' }}><DataIcon icon={feature.icon} size={22} /></div>
                   <h3
-                    className="font-medium tracking-[-0.01em] tracking-tight uppercase text-sm md:text-base"
+                    className="font-medium tracking-[-0.015em] text-sm md:text-[15px]"
                     style={{ color: 'var(--white)' }}
                   >
                     {feature.title}
