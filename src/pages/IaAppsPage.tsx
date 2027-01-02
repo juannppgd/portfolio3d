@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { FaChevronDown, FaChevronLeft, FaChevronRight, FaWandMagicSparkles, FaAndroid } from 'react-icons/fa6'
 import { FaWhatsapp } from 'react-icons/fa'
 import FadeIn from '../components/FadeIn'
@@ -37,6 +38,7 @@ function GalleryArrow({ dir, onClick, ariaLabel, className }: {
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-label={ariaLabel}
       className={`absolute top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full cursor-pointer transition-all duration-200 hover:scale-110 ${className ?? ''}`}
@@ -56,6 +58,7 @@ function GalleryArrow({ dir, onClick, ariaLabel, className }: {
 
 export default function IaAppsPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const data = t('servicePages.recompApp', { returnObjects: true }) as any
@@ -118,7 +121,7 @@ export default function IaAppsPage() {
               className="inline-flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-full mb-5"
               style={{
                 background: 'rgba(168,85,247,0.12)',
-                color: '#A855F7',
+                color: 'var(--purple)',
                 border: '1px solid rgba(168,85,247,0.25)',
               }}
             >
@@ -349,6 +352,7 @@ export default function IaAppsPage() {
                     {shots.map((shot, i) => (
                       <button
                         key={i}
+                        type="button"
                         onClick={() => setCurrent(i)}
                         aria-label={shot.title}
                         className="h-2 rounded-full cursor-pointer transition-all duration-300"
@@ -663,6 +667,7 @@ export default function IaAppsPage() {
                   }}
                 >
                   <button
+                    type="button"
                     onClick={() => setExpandedFaq(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${i}`}
@@ -711,6 +716,60 @@ export default function IaAppsPage() {
           </div>
         </div>
       </section>
+
+      {/* Cross-link to AI Agents */}
+      {data.agentsBanner && (
+        <section className="px-6 md:px-12 py-10 md:py-12">
+          <div className="max-w-5xl mx-auto">
+            <FadeIn>
+              <div
+                className="interactive-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(16,185,129,0.09) 0%, rgba(6,182,212,0.06) 100%)',
+                  border: '1px solid rgba(16,185,129,0.34)',
+                }}
+              >
+                <div className="min-w-0">
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full mb-3"
+                    style={{
+                      background: 'rgba(16,185,129,0.14)',
+                      color: 'var(--emerald)',
+                      border: '1px solid rgba(16,185,129,0.28)',
+                    }}
+                  >
+                    <DataIcon icon="robot" size={12} />
+                    {data.agentsBanner.badge}
+                  </span>
+                  <h2
+                    className="font-syne font-bold uppercase tracking-tight mb-1.5"
+                    style={{ fontSize: 'clamp(17px,2vw,24px)', color: 'var(--white)' }}
+                  >
+                    {data.agentsBanner.title}
+                  </h2>
+                  <p className="font-mono text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--muted)' }}>
+                    {data.agentsBanner.desc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/ia-local')}
+                  className="shrink-0 inline-flex items-center gap-2 font-syne font-bold text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
+                  style={{
+                    background: 'linear-gradient(135deg,#10B981,#06B6D4)',
+                    color: '#0A0D14',
+                  }}
+                >
+                  {data.agentsBanner.cta}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </button>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      )}
 
       {/* Final CTA */}
       <section

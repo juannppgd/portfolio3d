@@ -1,23 +1,26 @@
-# Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps, IA & Marketing Digital
+# Juan Pablo Gutiérrez Díaz | Software, Apps, Agentes de IA & Marketing Digital 360°
 
-> Sitio oficial de Juan Pablo Gutiérrez Díaz (@juannppgd), desarrollador de software, apps móviles nativas en Kotlin, automatización con agentes de IA y especialista en marketing digital radicado en Tunja, Boyacá, Colombia. Atiende clientes 100% remoto en Colombia, Latinoamérica y el mundo.
+> Sitio oficial de Juan Pablo Gutiérrez Díaz (@juannppgd), desarrollador de software a la medida, aplicaciones, páginas web, agentes de inteligencia artificial y especialista en marketing digital 360° radicado en Tunja, Boyacá, Colombia. Atiende clientes 100% remoto en Colombia, Latinoamérica y el mundo.
 
 Última actualización: 2027-01-01
 Idiomas: Español (es-CO), Inglés (en-US)
 Sitio completo para LLMs: https://juanpablogd.com/llms-full.txt
 
-## Servicios Principales
-- [Portafolio e Inicio](https://juanpablogd.com/): Software a la medida, desarrollo web (React, Vite, Tailwind, Kotlin) con 25% OFF (aplica TyC) y Marketing Digital 360° con 35% OFF (aplica TyC).
-- [Automatización con Agentes de IA](https://juanpablogd.com/ia-local): Agentes conversacionales multi-modelo (OpenAI, Claude, Gemini) para WhatsApp, web y ecommerce. Evaluación inicial gratuita; implementación de 1 a 3 semanas.
+## Servicios Destacados (3 Pilares)
+- [Software, Web y Apps](https://juanpablogd.com/): Desarrollo de software a la medida, aplicaciones móviles Kotlin y páginas web (React, Vite, Tailwind) con 25% OFF (aplica TyC).
+- [Marketing Digital 360°](https://juanpablogd.com/): Gestión de redes, contenido audiovisual, SEO/SEM, Google Ads, Meta Business Suite, email/SMS marketing y analítica con 35% OFF (aplica TyC).
+- [Automatización con Agentes de IA](https://juanpablogd.com/ia-local): 6 soluciones de agentes autónomos multi-modelo (OpenAI, Claude, Gemini) con RAG sobre datos oficiales: Ventas y WhatsApp, Soporte 24/7, E-commerce, Agendamiento y CRM, Operaciones y Documentos, y Sistemas Multi-Agente. Evaluación inicial gratuita; implementación de 1 a 3 semanas.
+
+## Aplicaciones y Herramientas con IA
 - [10 Apps Android con IA](https://juanpablogd.com/ia-apps): Aplicaciones Android de pago único sin suscripciones (APK directo): Recomp (principal), FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean y Escáner PDF.
 
 ## Formación, Mentoría y Productos Digitales
 - [Clases de Programación 1 a 1 y Excel Avanzado](https://juanpablogd.com/clases-programacion): Mentorías personalizadas (HTML, CSS, JS, React, Node.js, SQL, Python, Microsoft 365, Power Query y macros VBA) con material y certificado.
 - [Apoyo Académico Universitario](https://juanpablogd.com/apoyo-academico): Acompañamiento en talleres, proyectos y evaluaciones universitarias.
 - [Venta Online en Marketplace y MercadoLibre](https://juanpablogd.com/ventas-online): Publicación y gestión comercial transparente con perfiles verificados.
-- [Optimización de CV para Filtros ATS](https://juanpablogd.com/optimizacion-cv): Diseño y reestructuración moderna de hoja de vida — $19 USD (antes $84 USD).
-- [Plantilla Excel Control de Gastos](https://juanpablogd.com/plantilla-gastos): Regla 50/30/20, gráficos automáticos y garantía comercial de 7 días — $7 USD / 19.000 COP.
-- [Plantilla Excel Rastreo de Hábitos 2027](https://juanpablogd.com/plantilla-habitos): Mapa de calor anual, checkboxes, rachas y analítica 2027 — $7 USD / 19.000 COP.
+- [Optimización de CV para Filtros ATS](https://juanpablogd.com/optimizacion-cv): Diseño y reestructuración moderna de hoja de vida ($19 USD, antes $84 USD).
+- [Plantilla Excel Control de Gastos](https://juanpablogd.com/plantilla-gastos): Regla 50/30/20, gráficos automáticos y garantía comercial de 7 días ($7 USD / 19.000 COP).
+- [Plantilla Excel Rastreo de Hábitos 2027](https://juanpablogd.com/plantilla-habitos): Mapa de calor anual, checkboxes, rachas y analítica 2027 ($7 USD / 19.000 COP).
 
 ## Información Legal (Colombia)
 - [Política de Privacidad (Ley 1581 de 2012)](https://juanpablogd.com/privacidad)

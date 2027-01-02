@@ -45,7 +45,7 @@ export default function CookieBanner() {
               aria-label={t('cookieBanner.necessaryAria')}
             />
             <span>
-              <strong>{t('cookieBanner.necessaryTitle')}</strong> — {t('cookieBanner.necessaryDesc')}
+              <strong>{t('cookieBanner.necessaryTitle')}</strong>: {t('cookieBanner.necessaryDesc')}
             </span>
           </label>
           <label className="flex items-start gap-2.5 font-mono text-xs sm:text-sm" style={{ color: 'var(--text)' }}>
@@ -56,7 +56,7 @@ export default function CookieBanner() {
               className="privacy-checkbox mt-0.5"
             />
             <span>
-              <strong>{t('cookieBanner.analyticsTitle')}</strong> — {t('cookieBanner.analyticsDesc')}
+              <strong>{t('cookieBanner.analyticsTitle')}</strong>: {t('cookieBanner.analyticsDesc')}
             </span>
           </label>
         </fieldset>

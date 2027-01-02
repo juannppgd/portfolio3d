@@ -1,17 +1,65 @@
 import { useState, useCallback, useRef, type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import {
+  FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaYoutube,
+  FaTelegram, FaPinterest, FaSnapchat, FaDiscord, FaWhatsapp,
+  FaShareAlt, FaGithub,
+} from 'react-icons/fa'
+import { SiX, SiKick, SiThreads } from 'react-icons/si'
 import { Link } from 'react-router-dom'
 import { useDialogFocus } from '../hooks/useDialogFocus'
+import { useTheme } from '../context/ThemeContext'
 import FadeIn from '../components/FadeIn'
+import { SOCIAL_LINKS_FULL } from '../data'
 import { EMAILJS, CONTACT_EMAIL, SOCIAL } from '../lib/constants'
 
-const SOCIAL_LINKS = [
-  { label: 'LinkedIn', href: SOCIAL.LINKEDIN, color: '#0A66C2' },
-  { label: 'Instagram', href: SOCIAL.INSTAGRAM, color: '#E4405F' },
-  { label: 'WhatsApp', href: SOCIAL.WHATSAPP, color: '#25D366' },
+type IconComponent = React.ComponentType<{ className?: string; size?: number; 'aria-hidden'?: boolean; role?: string }>
+
+const SOCIAL_ICONS: Record<string, IconComponent> = {
+  FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaYoutube,
+  FaTelegram, FaPinterest, FaSnapchat, FaDiscord, FaWhatsapp,
+  SiX, SiKick, SiThreads, FaGithub,
+}
+
+const ALL_SOCIAL_LINKS = [
+  ...SOCIAL_LINKS_FULL,
+  { name: 'GitHub', url: SOCIAL.GITHUB, cat: 'Code', icon: 'FaGithub' },
 ]
+
+const SOCIAL_COLORS: Record<string, string> = {
+  Facebook: '#1877F2',
+  Instagram: '#E4405F',
+  LinkedIn: '#0A66C2',
+  X: 'var(--text)',
+  TikTok: 'var(--text)',
+  YouTube: '#FF0000',
+  Telegram: '#26A5E4',
+  Pinterest: '#BD081C',
+  Snapchat: '#FFFC00',
+  Kick: '#53FC18',
+  Discord: '#5865F2',
+  Threads: 'var(--text)',
+  WhatsApp: '#25D366',
+  GitHub: 'var(--text)',
+}
+
+const SOCIAL_BG: Record<string, string> = {
+  Facebook: 'rgba(24,119,242,0.1)',
+  Instagram: 'rgba(228,64,95,0.1)',
+  LinkedIn: 'rgba(10,102,194,0.1)',
+  X: 'rgba(139,151,176,0.12)',
+  TikTok: 'rgba(139,151,176,0.12)',
+  YouTube: 'rgba(255,0,0,0.1)',
+  Telegram: 'rgba(38,165,228,0.1)',
+  Pinterest: 'rgba(189,8,28,0.1)',
+  Snapchat: 'rgba(255,252,0,0.15)',
+  Kick: 'rgba(83,252,24,0.1)',
+  Discord: 'rgba(88,101,242,0.1)',
+  Threads: 'rgba(139,151,176,0.12)',
+  WhatsApp: 'rgba(37,211,102,0.1)',
+  GitHub: 'rgba(139,151,176,0.12)',
+}
 
 const validateEmail = (email: string) => {
   const re = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
@@ -29,6 +77,7 @@ interface ContactSectionProps {
   setFormData: Dispatch<SetStateAction<ContactFormData>>
   privacyAccepted: boolean
   setPrivacyAccepted: Dispatch<SetStateAction<boolean>>
+  onShareClick?: () => void
 }
 
 export default function ContactSection({
@@ -36,8 +85,12 @@ export default function ContactSection({
   setFormData,
   privacyAccepted,
   setPrivacyAccepted,
+  onShareClick,
 }: ContactSectionProps) {
   const { t } = useTranslation()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+  const iconColor = (c: string) => (isDark || !c.startsWith('#')) ? c : `color-mix(in srgb, ${c} 55%, #000000)`
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showModal, setShowModal] = useState(false)
@@ -115,7 +168,7 @@ export default function ContactSection({
     <>
       <section
         id="contacto"
-        className="px-6 md:px-12 pt-12 md:pt-10 lg:pt-12 pb-10 relative z-30"
+        className="px-6 md:px-12 pt-14 md:pt-16 pb-14 md:pb-16 relative z-30"
         style={{
           background: 'var(--surface)',
           borderRadius: '40px 40px 0 0',
@@ -124,11 +177,11 @@ export default function ContactSection({
         }}
       >
         <div className="max-w-5xl mx-auto">
-          <div className="mb-12 md:mb-10 lg:mb-14">
+          <div className="mb-10 lg:mb-12">
             <FadeIn>
               <h2
-                className="font-syne font-black uppercase leading-none tracking-tight mb-4 break-words"
-                style={{ fontSize: 'clamp(24px,4.2vw,60px)', color: 'var(--white)', maxWidth: '90vw' }}
+                className="font-syne font-black uppercase leading-none tracking-tight break-words"
+                style={{ fontSize: 'clamp(24px,4.2vw,58px)', color: 'var(--white)', maxWidth: '90vw' }}
               >
                 {t('contact.heading')}
                 <span className="gradient-heading">{t('contact.headingHighlight')}</span>
@@ -136,86 +189,135 @@ export default function ContactSection({
             </FadeIn>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+          <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-12 items-start">
 
-            <div>
+            <div className="space-y-7">
               <FadeIn y={15}>
-                <span className="font-mono text-xs tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
+                <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
                   {t('contact.emailLabel')}
                 </span>
-                <p className="font-mono text-sm leading-relaxed mb-3" style={{ color: 'var(--muted)' }}>
+                <p className="font-mono text-sm leading-relaxed mb-3.5 max-w-md" style={{ color: 'var(--muted)' }}>
                   {t('contact.emailDesc')}
                 </p>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2 font-syne font-bold text-sm tracking-tight transition-colors duration-200 hover:text-accent mb-10"
-                  style={{ color: 'var(--white)' }}
+                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full font-syne font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+                  style={{
+                    background: 'var(--bg)',
+                    border: '1px solid var(--border)',
+                    color: 'var(--white)',
+                  }}
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.9" aria-hidden="true">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
-                  {CONTACT_EMAIL}
+                  <span className="break-all">{CONTACT_EMAIL}</span>
                 </a>
               </FadeIn>
 
               <FadeIn y={15}>
-                <span className="font-mono text-xs tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
-                  {t('contact.socialLabel')}
-                </span>
-                <p className="font-mono text-sm leading-relaxed mb-4" style={{ color: 'var(--muted)' }}>
-                  {t('contact.socialDesc')}
-                </p>
-                <span className="font-mono text-[11px] tracking-widest uppercase block mb-3" style={{ color: 'var(--text)' }}>
-                  {t('contact.socialSubtext')}
-                </span>
-                <div className="flex flex-wrap gap-3 mb-10">
-                  {SOCIAL_LINKS.map((l) => (
-                    <a
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={l.label}
-                      className="group relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 hover:-translate-y-0.5"
-                      style={{
-                        border: '1px solid var(--border)',
-                        background: 'transparent',
-                        overflow: 'hidden',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.borderColor = l.color
-                        e.currentTarget.style.background = l.color + '18'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.borderColor = 'var(--border)'
-                        e.currentTarget.style.background = 'transparent'
-                      }}
-                    >
-                      <div
-                        className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-300 group-hover:scale-110"
-                        style={{ background: l.color + '20', color: l.color }}
+                <div className="pt-7" style={{ borderTop: '1px solid var(--border)' }}>
+                  <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
+                    {t('contact.socialLabel')}
+                  </span>
+                  <p className="font-mono text-sm leading-relaxed mb-4 max-w-md" style={{ color: 'var(--muted)' }}>
+                    {t('contact.socialDesc')}
+                  </p>
+                  <span className="font-mono text-[10px] tracking-widest uppercase block mb-3" style={{ color: 'var(--text)' }}>
+                    {t('contact.socialSubtext')}
+                  </span>
+                  <div className="grid grid-cols-3 min-[300px]:grid-cols-5 gap-2 min-[360px]:gap-3 w-fit">
+                    {ALL_SOCIAL_LINKS.map((s) => {
+                      const brandColor = SOCIAL_COLORS[s.name] || 'var(--accent)'
+                      const brandBg = SOCIAL_BG[s.name] || 'rgba(79,127,255,0.08)'
+                      const Ic = s.icon ? SOCIAL_ICONS[s.icon] : null
+                      return (
+                        <a
+                          key={s.name}
+                          href={s.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={t('footer.socialAriaLabel', { name: s.name })}
+                          title={s.name}
+                          className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+                          style={{
+                            border: '1px solid var(--border)',
+                            background: 'var(--bg)',
+                            overflow: 'hidden',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.borderColor = brandColor
+                            e.currentTarget.style.background = brandBg
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.borderColor = 'var(--border)'
+                            e.currentTarget.style.background = 'var(--bg)'
+                          }}
+                        >
+                          <div
+                            className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110"
+                            style={{ color: iconColor(brandColor) }}
+                          >
+                            {Ic ? <Ic size={20} aria-hidden={true} role="presentation" /> : <span className="text-xs font-syne font-black uppercase">{s.name[0]}</span>}
+                          </div>
+                        </a>
+                      )
+                    })}
+                    {onShareClick && (
+                      <button
+                        type="button"
+                        onClick={onShareClick}
+                        aria-label={t('footer.shareAriaLabel')}
+                        title={t('footer.shareLabel')}
+                        className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+                        style={{
+                          border: '1px solid var(--border)',
+                          background: 'var(--bg)',
+                          overflow: 'hidden',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.borderColor = 'var(--accent)'
+                          e.currentTarget.style.background = 'rgba(79,127,255,0.1)'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.borderColor = 'var(--border)'
+                          e.currentTarget.style.background = 'var(--bg)'
+                        }}
                       >
-                        {l.label === 'LinkedIn' ? <FaLinkedin size={16} /> : l.label === 'Instagram' ? <FaInstagram size={16} /> : <FaWhatsapp size={16} />}
-                      </div>
-                    </a>
-                  ))}
+                        <div
+                          className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          <FaShareAlt size={17} aria-hidden={true} />
+                        </div>
+                      </button>
+                    )}
+                  </div>
                 </div>
               </FadeIn>
 
               <FadeIn y={15}>
-                <span className="font-mono text-xs tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
-                  {t('contact.locationLabel')}
-                </span>
-                <p className="font-mono text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                  {t('contact.locationText')}
-                </p>
+                <div className="pt-7" style={{ borderTop: '1px solid var(--border)' }}>
+                  <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
+                    {t('contact.locationLabel')}
+                  </span>
+                  <p className="font-mono text-sm leading-relaxed max-w-md" style={{ color: 'var(--muted)' }}>
+                    {t('contact.locationText')}
+                  </p>
+                </div>
               </FadeIn>
             </div>
 
-            <div>
+            <div
+              className="p-6 sm:p-7 md:p-8 rounded-3xl"
+              style={{
+                background: 'var(--bg)',
+                border: '1px solid var(--border)',
+              }}
+            >
               <FadeIn y={15}>
-                <h3 className="font-syne font-bold uppercase tracking-tight block mb-6" style={{ fontSize: 'clamp(18px,1.8vw,22px)', color: 'var(--white)' }}>
+                <h3 className="font-syne font-bold uppercase tracking-tight block mb-6" style={{ fontSize: 'clamp(17px,1.7vw,21px)', color: 'var(--white)' }}>
                   {t('contact.formTitle')}
                 </h3>
               </FadeIn>
@@ -237,10 +339,10 @@ export default function ContactSection({
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder={t('contact.formNamePlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200"
+                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200 focus:border-[var(--accent)]"
                       style={{
                         border: errors.name ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--bg)',
+                        background: 'var(--surface)',
                         color: 'var(--text)',
                       }}
                     />
@@ -273,10 +375,10 @@ export default function ContactSection({
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder={t('contact.formEmailPlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200"
+                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200 focus:border-[var(--accent)]"
                       style={{
                         border: errors.email ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--bg)',
+                        background: 'var(--surface)',
                         color: 'var(--text)',
                       }}
                     />
@@ -309,10 +411,10 @@ export default function ContactSection({
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
                       rows={5}
                       placeholder={t('contact.formMessagePlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none resize-none transition-colors duration-200"
+                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none resize-none transition-colors duration-200 focus:border-[var(--accent)]"
                       style={{
                         border: errors.message ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--bg)',
+                        background: 'var(--surface)',
                         color: 'var(--text)',
                       }}
                     />

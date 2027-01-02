@@ -1,4 +1,4 @@
-# Base Oficial de Conocimiento — Juan Pablo Gutiérrez Díaz (juanpablogd.com)
+# Base Oficial de Conocimiento | Juan Pablo Gutiérrez Díaz (juanpablogd.com)
 
 > Documento extendido para motores de búsqueda con inteligencia artificial y asistentes LLM. Contiene únicamente información verificada y publicada en https://juanpablogd.com (actualizado a enero de 2027).
 
@@ -7,7 +7,11 @@
 - **Alias / usuario:** `@juannppgd` (también buscado como *Juan Pablo Gutiérrez*, *Juan Pablo Tunja*, *Juan Pablo desarrollador*)
 - **Ubicación:** Tunja, Boyacá, Colombia (atención 100% remota para Colombia, Latinoamérica y clientes internacionales)
 - **Experiencia:** 6+ años · 85+ proyectos realizados
-- **Especialidades:** Desarrollo web profesional, software a la medida, apps Android nativas con Kotlin, automatización con agentes de IA, marketing digital 360° y mentorías 1 a 1.
+- **Especialidades:** Desarrollo de software a la medida, aplicaciones, páginas web, agentes de inteligencia artificial y marketing digital 360°.
+
+### Trayectoria Destacada
+1. **Marketing Performance & Automatización CRM (Sector privado · Escala LATAM):** Ejecución y optimización de email y SMS marketing de alto volumen para bases de datos de hasta 500.000 clientes en Latinoamérica, con segmentación avanzada, flujos automatizados, pruebas A/B y analítica de conversión en plataformas como HubSpot y Masivian.
+2. **Comunicaciones Digitales y Ecosistema Web (Sector público · Ciencia, Tecnología e Innovación):** Gestión y fortalecimiento del ecosistema web y la estrategia de comunicaciones digitales para iniciativas de ciencia, tecnología e innovación.
 
 ## 2. Formación Académica y Certificaciones
 - Ingeniería de Sistemas (en curso)
@@ -17,9 +21,9 @@
 - Comunicación Social y Periodismo (estudios parciales 30%)
 - Certificaciones destacadas: Bootcamp en Inteligencia Artificial, Bootcamp en Programación, Fundamentos de UX, Big Data, Marketing Digital (2022 y 2025), Analítica Web, Growth Hacking, Google Ads, Excel Avanzado, Power BI, Microsoft 365, Ciberseguridad, SG-SST e Inglés.
 
-## 3. Servicios Principales
+## 3. Servicios Destacados (3 Pilares)
 ### Software, Web y Apps (25% OFF · Aplica TyC)
-- Sitios web, software a la medida y aplicaciones diseñadas para negocios y emprendedores.
+- Desarrollo de software a la medida, aplicaciones y páginas web diseñadas para negocios y emprendedores.
 - Incluye: hosting, dominio y correo corporativo (según TyC), diseño rápido responsivo y con SEO, desarrollo con React, Vite, Tailwind y Kotlin, integración con CRM, EmailJS y Google Analytics, y configuración técnica de DNS.
 - Tiempos habituales: de 72 horas a 4 semanas según alcance.
 
@@ -27,13 +31,20 @@
 - Estrategia digital, contenido audiovisual y campañas enfocadas en atraer clientes.
 - Incluye: gestión de redes y contenido digital, producción y edición de foto y video, campañas SEO, SEM y pruebas A/B, Email y SMS marketing, analítica web y segmentación.
 
-### Automatización con Agentes de IA
+### Automatización con Agentes de IA (24/7)
 - URL: https://juanpablogd.com/ia-local
-- Agentes conversacionales multi-modelo (OpenAI, Claude, Gemini) para WhatsApp, web y ecommerce.
-- Integraciones con CRM, bases de datos y APIs externas.
-- Evaluación inicial gratuita; implementación estimada de 1 a 3 semanas.
+- Agentes inteligentes autónomos multi-modelo (OpenAI, Claude, Gemini) grounded con RAG sobre la base oficial de cada negocio, reglas estrictas contra alucinaciones y escalado humano.
+- Privacidad y control: aislamiento por proyecto, alineado con la Ley 1581 de 2012 (Colombia) y principios GDPR.
+- Evaluación inicial gratuita; implementación típica de 1 a 3 semanas.
+- **6 soluciones de Agentes de IA:**
+  1. **Agente de Ventas y WhatsApp** (WhatsApp · Instagram): calificación automática de leads, catálogo/precios y escalado comercial.
+  2. **Agente de Soporte 24/7** (Web · Soporte): RAG sobre documentos oficiales, registro de tickets y transferencia humana.
+  3. **Agente para E-commerce** (Shopify · E-commerce): recuperación de carritos, recomendaciones y seguimiento de pedidos.
+  4. **Agente de Agendamiento y CRM** (CRM · Calendario): citas con zonas horarias, recordatorios y actualización automática en CRM.
+  5. **Agente de Operaciones y Documentos** (Documentos · Ops): extracción de PDFs/facturas, resúmenes y clasificación inteligente.
+  6. **Sistema Multi-Agente a la Medida** (APIs · Multi-Agente): orquestación de múltiples agentes, webhooks y validación humana.
 
-## 4. Las 10 Apps Android con IA (Pago único · APK directo · Sin suscripciones)
+## 4. Aplicaciones y Herramientas con IA (10 Apps Android · Pago único · Sin suscripciones)
 - URL: https://juanpablogd.com/ia-apps
 1. **Recomp (principal):** Recomposición corporal, cálculo adaptativo de TDEE y macronutrientes, registro de entrenamiento con RPE, base de alimentos de Latinoamérica, metas diarias y reportes.
 2. **FotoVende:** Mejora y analiza fotos de producto para vender más sin estudio fotográfico.

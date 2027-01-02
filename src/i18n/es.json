@@ -27,24 +27,33 @@
     "lastName": "Gutiérrez",
     "secondLastName": "Díaz",
     "devWeb": "Desarrollo de software a la medida",
-    "devApps": "apps y web",
-    "automation": "automatización",
+    "devApps": "aplicaciones, páginas web",
+    "automation": "agentes de inteligencia artificial",
     "connector": " y ",
-    "marketingDigital": "marketing digital",
+    "marketingDigital": "marketing digital 360°",
     "tagline": "Para profesionales, emprendedores y empresas que quieren crecer en Internet.",
     "scroll": "Scroll",
-    "alt": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps Kotlin y Marketing Digital en Tunja, Colombia",
+    "alt": "Juan Pablo Gutiérrez Díaz | Desarrollador Web, Apps, Agentes de IA y Marketing Digital 360° en Colombia",
     "locationMeta": "Colombia"
   },
   "about": {
     "heading": "Sobre<br />mí.",
     "tag": "// Quién soy",
-    "text": "Más de 6 años creando soluciones digitales desde Colombia: desarrollo web, apps nativas con Kotlin, automatización con IA y marketing digital para negocios que buscan resultados reales.",
+    "text": "Más de 6 años creando soluciones digitales desde Colombia: desarrollo de software a la medida, aplicaciones, páginas web, agentes de inteligencia artificial y marketing digital 360° para negocios que buscan resultados reales.",
     "statYears": "Años de exp.",
     "statProjects": "Proyectos",
     "statCommitment": "Compromiso",
     "educationTitle": "// Formación Académica",
     "certsTitle": "// Certificaciones & Cursos",
+    "experienceTitle": "// Trayectoria",
+    "tabs": {
+      "ariaLabel": "Secciones de trayectoria y formación",
+      "experience": "Trayectoria",
+      "education": "Formación",
+      "certifications": "Certificaciones"
+    },
+    "showMoreCerts": "Ver todas las certificaciones",
+    "showLessCerts": "Mostrar menos",
     "showLess": "▲ Mostrar menos",
     "showMore": "▼ Ver más",
     "enCurso": "En curso"
@@ -61,9 +70,18 @@
     "localAiDesc": "Modelos de lenguaje que corren nativamente en tu GPU o RAM. Sin suscripciones. Tus datos nunca salen de tu máquina.",
     "localAiCta": "Conocer más",
     "automationTitle": "Automatización con Agentes de IA",
-    "automationSubtitle": "Soluciones a medida",
-    "automationDesc": "Agentes de IA para WhatsApp, web y ecommerce con alcance y presupuesto a medida.",
-    "automationCta": "Conocer más",
+    "automationSubtitle": "Agentes de IA · 24/7",
+    "automationDesc": "Agentes autónomos para WhatsApp, web, ecommerce y CRM que atienden clientes, califican leads y automatizan procesos clave.",
+    "automationCta": "Explorar Agentes de IA",
+    "automationSecondaryCta": "Evaluación gratuita",
+    "automationIncludes": "Incluye:",
+    "moreLabel": "Más soluciones y herramientas",
+    "tabs": {
+      "ariaLabel": "Otras categorías de servicios",
+      "apps": "Apps con IA",
+      "additional": "Servicios adicionales",
+      "templates": "Plantillas Excel"
+    },
     "tableModel": "Modelo",
     "tableRam": "RAM",
     "tableUse": "Uso",
@@ -80,7 +98,7 @@
         "id": "web",
         "title": "Software, Web y Apps",
         "discount": "25% OFF",
-        "description": "Sitios web, software a la medida y apps diseñadas para impulsar negocios y emprendedores.",
+        "description": "Sitios web, software a la medida y apps nativas diseñadas para acelerar ventas, optimizar procesos e impulsar tu negocio.",
         "targets": [
           "Profesionales que buscan presencia online",
           "Emprendedores que quieren crecer",
@@ -92,7 +110,8 @@
           "Diseño rápido, responsivo y con SEO",
           "React, Tailwind y desarrollo Kotlin",
           "CRM, EmailJS y analítica con Google",
-          "Configuración técnica total de DNS"
+          "Configuración técnica total de DNS",
+          "Soporte técnico y arquitectura escalable"
         ],
         "cta": "Solicita tu página web"
       },
@@ -100,7 +119,7 @@
         "id": "marketing",
         "title": "Marketing Digital 360°",
         "discount": "35% OFF",
-        "description": "Estrategia digital, contenido audiovisual y campañas diseñadas para atraer más clientes.",
+        "description": "Estrategia digital, contenido audiovisual y campañas medibles diseñadas para atraer clientes, generar leads y vender más.",
         "targets": [
           "Profesionales que buscan más clientes",
           "Emprendedores que quieren más leads",
@@ -112,14 +131,15 @@
           "Producción y edición de foto y video",
           "Campañas SEO, SEM y pruebas A/B",
           "Estrategias de Email y SMS marketing",
-          "Analítica web y segmentación activa"
+          "Analítica web y segmentación activa",
+          "Reportes claros y optimización mensual"
         ],
         "cta": "Solicita tu asesoría"
       }
     ],
     "recompApp": {
       "badge": "Mis Apps con IA",
-      "title": "Aplicaciones útiles con Inteligencia Artificial",
+      "title": "Aplicaciones y herramientas con Inteligencia Artificial",
       "subtitle": "Creadas por Juan Pablo Gutiérrez Díaz para ti",
       "description": "Apps inteligentes que resuelven tareas reales: fotos que venden, copys adaptados, resúmenes y más.",
       "cta": "Descubre las apps",
@@ -188,7 +208,7 @@
       {
         "title": "Trabajos y Evaluaciones",
         "desc": "Acompañamiento personalizado en talleres, proyectos universitarios y evaluaciones con entregas puntuales, buena presentación y calidad real.",
-        "cta": "Solicitar apoyo académico"
+        "cta": "Solicitar apoyo"
       },
       {
         "title": "Clases de Programación 1 a 1",
@@ -253,31 +273,104 @@
     "heading": "Mis ",
     "headingHighlight": "conocimientos.",
     "subtitle": "Habilidades, herramientas y tecnologías que domino para crear soluciones digitales completas.",
+    "aiTag": "// Agentes de IA & Automatización",
     "skillsTag": "// Habilidades",
     "toolsTag": "// Software y Herramientas",
-    "stackTag": "// Mi Stack De Desarrollo"
+    "stackTag": "// Mi Stack De Desarrollo",
+    "tabs": {
+      "ariaLabel": "Categorías de conocimientos",
+      "stackAi": "Desarrollo & IA",
+      "tools": "Herramientas & CRM",
+      "skills": "Habilidades"
+    }
+  },
+  "aiStack": {
+    "items": [
+      {
+        "name": "OpenAI, Claude & Gemini",
+        "cat": "Multi-LLM",
+        "icon": "FaBrain",
+        "color": "#10B981"
+      },
+      {
+        "name": "Arquitectura RAG",
+        "cat": "Datos Oficiales",
+        "icon": "FaDatabase",
+        "color": "#06B6D4"
+      },
+      {
+        "name": "Agentes WhatsApp & Web",
+        "cat": "Conversacional",
+        "icon": "FaRobot",
+        "color": "#25D366"
+      },
+      {
+        "name": "Cloudflare Workers & APIs",
+        "cat": "Serverless",
+        "icon": "FaCloud",
+        "color": "#F59E0B"
+      },
+      {
+        "name": "Automatización CRM",
+        "cat": "Flujos & Leads",
+        "icon": "FaBolt",
+        "color": "#4F7FFF"
+      },
+      {
+        "name": "Apps Android con IA",
+        "cat": "Kotlin + IA",
+        "icon": "FaMobileAlt",
+        "color": "#A855F7"
+      }
+    ]
+  },
+  "experience": {
+    "items": [
+      {
+        "sector": "Sector privado · Escala LATAM",
+        "role": "Marketing Performance & Automatización CRM",
+        "icon": "FaChartLine",
+        "summary": "Ejecución y optimización de estrategias de email y SMS marketing a gran escala para bases de datos de hasta 500.000 clientes en Latinoamérica. Gestión de segmentación avanzada, flujos automatizados, pruebas A/B y analítica de conversión en HubSpot y Masivian.",
+        "highlights": [
+          "500K+ LATAM",
+          "HubSpot & Masivian",
+          "Email & SMS"
+        ]
+      },
+      {
+        "sector": "Sector público · Ciencia, Tecnología e Innovación",
+        "role": "Comunicaciones Digitales y Ecosistema Web",
+        "icon": "FaGlobe",
+        "summary": "Gestión y fortalecimiento del ecosistema web y la estrategia de comunicaciones digitales para iniciativas públicas de ciencia, tecnología e innovación. Integración de desarrollo web moderno, contenidos estratégicos y posicionamiento digital de gran alcance.",
+        "highlights": [
+          "Ecosistema Web",
+          "Estrategia Digital",
+          "Ciencia & Tech"
+        ]
+      }
+    ]
   },
   "education": {
     "items": [
-      {
-        "title": "Ingeniería de Sistemas",
-        "statusKey": "enCurso",
-        "icon": "FaServer"
-      },
-      {
-        "title": "Tecnólogo en Análisis y Desarrollo de Software",
-        "statusKey": "enCurso",
-        "icon": "FaCode"
-      },
       {
         "title": "Tecnólogo en Desarrollo Publicitario",
         "statusKey": "cert2025",
         "icon": "FaBullhorn"
       },
       {
-        "title": "Técnico en Programación Web y Desarrollo de Apps Móviles",
+        "title": "Técnico en Programación Web y Apps Móviles",
         "statusKey": "cert2024",
         "icon": "FaMobileAlt"
+      },
+      {
+        "title": "Ingeniería de Sistemas",
+        "statusKey": "enCurso",
+        "icon": "FaServer"
+      },
+      {
+        "title": "Análisis y Desarrollo de Software",
+        "statusKey": "enCurso",
+        "icon": "FaCode"
       },
       {
         "title": "Comunicación Social y Periodismo",
@@ -625,7 +718,7 @@
     "socialDesc": "Elige tu red social favorita y escríbeme para una consulta gratuita, o simplemente llena el formulario. ¡Estoy aquí para ayudarte a crecer!",
     "socialSubtext": "CONOCE MIS REDES SOCIALES",
     "locationLabel": "UBICACIÓN",
-    "locationText": "Desde Tunja, Boyacá, Colombia — trabajando con clientes en todo el país y a nivel global.",
+    "locationText": "Desde Tunja, Boyacá, Colombia, trabajando con clientes en todo el país y a nivel global.",
     "formTitle": "AGENDA TU ASESORÍA",
     "formName": "NOMBRE",
     "formNamePlaceholder": "Ingresa tu nombre",
@@ -694,70 +787,70 @@
     "cta": "Volver al inicio"
   },
   "seo": {
-    "plantillaGastosTitle": "Plantilla Excel Control de Gastos — Regla 50/30/20",
+    "plantillaGastosTitle": "Plantilla Excel Control de Gastos | Regla 50/30/20",
     "plantillaGastosDesc": "Plantilla Excel profesional para control de gastos personales con la regla 50/30/20. Gráficos automáticos y colores inteligentes.",
-    "plantillaHabitosTitle": "Plantilla Excel Rastreo de Hábitos — Productividad 2027",
+    "plantillaHabitosTitle": "Plantilla Excel Rastreo de Hábitos | Productividad 2027",
     "plantillaHabitosDesc": "Plantilla Excel para rastrear hábitos diarios con gráficos dinámicos, rachas y análisis inteligente.",
     "meta": {
       "home": {
-        "title": "Juan Pablo Gutiérrez Díaz — Desarrollador Web, Apps & Marketing Digital en Tunja, Colombia",
-        "description": "Juan Pablo Gutiérrez Díaz: desarrollador web, apps móviles con Kotlin, automatización con IA y marketing digital en Tunja, Boyacá, Colombia. Soluciones digitales para emprendedores y empresas.",
-        "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo desarrollador, desarrollador web Tunja Boyacá, desarrollo web Colombia, apps Kotlin, automatización IA, marketing digital Tunja"
+        "title": "Juan Pablo Gutiérrez Díaz | Software, Apps, Agentes de IA & Marketing 360° en Colombia",
+        "description": "Juan Pablo Gutiérrez Díaz: desarrollo de software a la medida, aplicaciones, páginas web, agentes de inteligencia artificial y marketing digital 360° desde Tunja, Colombia.",
+        "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo desarrollador, software a la medida Colombia, agentes de IA, automatización con agentes de IA, páginas web, apps Kotlin, marketing digital 360"
       },
       "apoyo-academico": {
-        "title": "Apoyo Académico Universitario — Trabajos y Proyectos",
+        "title": "Apoyo Académico Universitario | Trabajos y Proyectos",
         "description": "Orientación y apoyo en trabajos y proyectos académicos. El alcance, los plazos y las condiciones se acuerdan antes de iniciar.",
         "keywords": "apoyo académico Colombia, trabajos universitarios, proyectos académicos, ayuda tesis, evaluaciones universitarias, apoyo tareas Colombia"
       },
       "clases-programacion": {
-        "title": "Clases de Programación 1 a 1 — Mentorías Personalizadas",
+        "title": "Clases de Programación 1 a 1 | Mentorías Personalizadas",
         "description": "Clases personalizadas de programación con mentorías 1 a 1. Aprende JavaScript, Python, React, SQL. Taller de Excel Avanzado y Microsoft 365. Material y certificado incluidos.",
         "keywords": "clases programación online, mentorías programación, aprender a programar, cursos programación Colombia, Excel avanzado, React, Python"
       },
       "ventas-online": {
-        "title": "Venta Online — Marketplace y MercadoLibre",
+        "title": "Venta Online | Marketplace y MercadoLibre",
         "description": "Consultoría y gestión de ventas en Facebook Marketplace y MercadoLibre. Publicación, optimización y estrategias para vender más. Compra y venta segura en Colombia.",
         "keywords": "vender en MercadoLibre Colombia, Facebook Marketplace, ventas online, marketplace Colombia, venta de garaje online, comercio electrónico"
       },
       "optimizacion-cv": {
-        "title": "Optimización de CV — Hoja de Vida para Filtros ATS",
+        "title": "Optimización de CV | Hoja de Vida para Filtros ATS",
         "description": "Diseño y optimización de hojas de vida profesionales adaptadas a filtros ATS por $19 USD. Mejora tu presentación en procesos de selección laboral.",
         "keywords": "optimización CV, hoja de vida profesional, currículum ATS, diseño CV Colombia, hoja de vida ejecutiva, búsqueda de empleo"
       },
       "plantilla-gastos": {
-        "title": "Plantilla Excel Control de Gastos — Regla 50/30/20",
+        "title": "Plantilla Excel Control de Gastos | Regla 50/30/20",
         "description": "Plantilla Excel profesional para control de gastos personales con la regla 50/30/20. Gráficos automáticos, colores inteligentes. Sólo $7 USD / 19.000 COP. Acceso inmediato.",
         "keywords": "plantilla control gastos, Excel finanzas personales, regla 50/30/20, plantilla ahorro, presupuesto personal Excel, finanzas Colombia"
       },
       "plantilla-habitos": {
-        "title": "Plantilla Excel Rastreo de Hábitos — Productividad 2027",
+        "title": "Plantilla Excel Rastreo de Hábitos | Productividad 2027",
         "description": "Plantilla Excel para rastrear hábitos diarios en 2027 con gráficos dinámicos, heatmap anual y seguimiento de rachas. $7 USD / 19.000 COP.",
         "keywords": "plantilla hábitos Excel, rastreador hábitos 2027, productividad personal, gestión hábitos diarios, Excel productividad, plantilla 2027"
       },
       "ia-local": {
-        "title": "Automatización con Agentes de IA — WhatsApp, Web y Ecommerce",
-        "description": "Diseño e implementación de agentes inteligentes para WhatsApp, web y ecommerce. Automatización de atención al cliente, generación de leads y procesos internos. Presupuesto personalizado.",
-        "keywords": "automatización agentes IA, chatbot WhatsApp, automatización ecommerce, agentes inteligentes Colombia, automatización customer service, IA para negocios"
+        "title": "Automatización con Agentes de IA 2027 | WhatsApp, Web, Ecommerce y CRM",
+        "description": "Diseño e implementación de agentes de inteligencia artificial autónomos para WhatsApp, web, ecommerce, CRM y operaciones internas en Colombia y Latinoamérica. Evaluación inicial gratuita.",
+        "keywords": "agentes de inteligencia artificial, automatización con agentes de IA, agentes de IA Colombia, chatbot WhatsApp IA, agentes autónomos, automatización ecommerce, IA para negocios 2027, Juan Pablo desarrollador"
       },
       "ia-apps": {
-        "title": "Apps con Inteligencia Artificial — Recomp y más",
+        "title": "Apps con Inteligencia Artificial | Recomp y más",
         "description": "Descubre las 10 apps con IA creadas por Juan Pablo Gutiérrez Díaz: Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean y Escáner PDF. Interesado? Escríbeme por WhatsApp.",
         "keywords": "apps con IA, apps inteligentes, Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean, Escáner PDF, apps Android Colombia"
       },
       "privacidad": {
-        "title": "Política de Privacidad — Juan Pablo Gutiérrez Díaz",
+        "title": "Política de Privacidad | Juan Pablo Gutiérrez Díaz",
         "description": "Política de privacidad y tratamiento de datos personales de juanpablogd.com conforme a la Ley 1581 de 2012 (Colombia) y principios GDPR."
       },
       "politica-de-cookies": {
-        "title": "Política de Cookies — Juan Pablo Gutiérrez Díaz",
+        "title": "Política de Cookies | Juan Pablo Gutiérrez Díaz",
         "description": "Información sobre el almacenamiento local y las cookies analíticas opcionales utilizadas en juanpablogd.com."
       },
       "terminos-y-condiciones": {
-        "title": "Términos y Condiciones — Juan Pablo Gutiérrez Díaz",
+        "title": "Términos y Condiciones | Juan Pablo Gutiérrez Díaz",
         "description": "Términos y condiciones de uso del sitio web y contratación de servicios digitales de Juan Pablo Gutiérrez Díaz."
       },
       "reembolsos": {
-        "title": "Política de Cancelaciones y Reembolsos — Juan Pablo Gutiérrez Díaz",
+        "title": "Política de Cancelaciones y Reembolsos | Juan Pablo Gutiérrez Díaz",
         "description": "Condiciones de cancelación, derecho de retracto, garantías comerciales y reembolsos conforme al Estatuto del Consumidor colombiano."
       }
     }
@@ -1696,110 +1789,209 @@
         "desc": "Elige la app que necesitas y escríbeme por WhatsApp. Te explico todo y resuelvo tus dudas en minutos.",
         "button": "Hablemos por WhatsApp"
       },
+      "agentsBanner": {
+        "badge": "Soluciones para negocios",
+        "title": "¿Necesitas agentes de IA a la medida para tu empresa?",
+        "desc": "Automatiza ventas en WhatsApp, soporte 24/7, seguimiento en CRM y flujos internos con agentes conectados a tus datos.",
+        "cta": "Explorar Agentes de IA"
+      },
       "footerCreated": "Creada y desarrollada por",
-      "footerSuffix": " — Desarrollo web, Apps Kotlin, Automatización & Marketing digital. Todos los derechos reservados."
+      "footerSuffix": " · Desarrollo web, Apps Kotlin, Automatización & Marketing digital. Todos los derechos reservados."
     },
     "iaLocal": {
+      "waMain": "Hola Juan Pablo, vine por el servicio de automatización con agentes de IA",
+      "waQuote": "Hola Juan Pablo, vine por el servicio de automatización con agentes de IA (presupuesto)",
       "hero": {
+        "badge": "Agentes de IA · 2027",
         "title": "Automatización con Agentes de IA",
-        "subtitle": "Diseño e implementación de agentes inteligentes para WhatsApp, web y ecommerce, con alcance definido según las necesidades de cada negocio."
+        "subtitle": "Agentes inteligentes autónomos conectados a tu negocio para vender por WhatsApp, atender soporte 24/7, recuperar carritos, agendar citas y automatizar procesos internos con control y trazabilidad."
       },
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Atención continua"
+        },
+        {
+          "value": "1–3 sem",
+          "label": "Implementación típica"
+        },
+        {
+          "value": "Multi-LLM",
+          "label": "OpenAI · Claude · Gemini"
+        },
+        {
+          "value": "Gratis",
+          "label": "Evaluación inicial"
+        }
+      ],
       "strengths": [
         {
           "icon": "comments",
-          "title": "Multi-Canal",
-          "desc": "WhatsApp, web, ecommerce, redes sociales y más"
+          "title": "Multi-Canal Real",
+          "desc": "WhatsApp, web, Instagram, ecommerce y correo operando bajo una misma lógica y base de conocimiento."
         },
         {
           "icon": "brain",
-          "title": "Multi-Modelo",
-          "desc": "OpenAI, Claude, Gemini u otros modelos según tu caso de uso"
+          "title": "Multi-Modelo (LLM)",
+          "desc": "Elegimos OpenAI, Claude o Gemini según costo, velocidad y precisión de cada tarea, sin depender de un solo proveedor."
+        },
+        {
+          "icon": "book",
+          "title": "Base Oficial (RAG)",
+          "desc": "El agente responde apoyado en tus catálogos, precios y políticas reales, con reglas claras y escalado a humano."
         },
         {
           "icon": "plug",
-          "title": "Integraciones",
-          "desc": "CRM, bases de datos, APIs externas y herramientas propias"
-        },
-        {
-          "icon": "chartLine",
-          "title": "Escalable",
-          "desc": "Desde 10 hasta millones de mensajes al mes"
+          "title": "Integraciones CRM y API",
+          "desc": "Conexión directa con HubSpot, Google Calendar, Sheets, tiendas online, bases de datos y APIs propias."
         },
         {
           "icon": "shield",
-          "title": "Seguro",
-          "desc": "Cumplimiento GDPR, cifrado y aislamiento de datos"
+          "title": "Privacidad y Control",
+          "desc": "Datos aislados por proyecto, cifrado y buenas prácticas alineadas con la Ley 1581 de 2012 y principios GDPR."
         },
         {
           "icon": "headset",
-          "title": "Soporte",
-          "desc": "Acompañamiento durante todo el proceso de implementación"
+          "title": "Soporte y Mejora Continua",
+          "desc": "Acompañamiento directo en la puesta en marcha, monitoreo de conversaciones y ajuste fino de respuestas."
         }
       ],
       "b2b": {
         "title": "¿Cómo se acuerda el precio?",
         "features": [
-          "Evaluación gratuita de tus necesidades y alcance del proyecto",
-          "Presupuesto personalizado según la magnitud de la automatización",
-          "Opciones flexibles para empresas, emprendedores y grandes organizaciones",
-          "Sin costos ocultos — transparencia total"
+          "Evaluación gratuita de tus canales, volumen y objetivos de negocio",
+          "Presupuesto transparente según alcance, integraciones y complejidad",
+          "Implementación modular: empiezas con un agente y escalas cuando quieras",
+          "Sin costos ocultos ni permanencias forzadas"
         ],
-        "note": "Cada proyecto es único. El precio se acuerda directamente contigo según los canales, volumen y complejidad de la automatización."
+        "note": "Cada operación es distinta. Definimos alcance, tiempos y presupuesto por escrito antes de iniciar."
       },
       "useCases": [
         {
-          "title": "Atención al Cliente",
-          "desc": "Agentes que pueden responder preguntas frecuentes, agendar citas y atender consultas según su configuración y disponibilidad."
+          "icon": "comments",
+          "channel": "WhatsApp · Instagram",
+          "title": "Agente de Ventas y WhatsApp",
+          "desc": "Atiende consultas al instante, califica prospectos y guía al cliente hasta la cotización o el cierre.",
+          "bullets": [
+            "Calificación automática de leads",
+            "Catálogo, precios y respuestas frecuentes",
+            "Escalado limpio a tu equipo comercial"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa el Agente de Ventas y WhatsApp"
         },
         {
-          "title": "Ecommerce",
-          "desc": "Recuperación de carritos abandonados, seguimiento de pedidos y soporte post-venta"
+          "icon": "headset",
+          "channel": "Web · Soporte",
+          "title": "Agente de Soporte 24/7",
+          "desc": "Resuelve dudas técnicas, estados de solicitud y políticas de tu negocio en cualquier horario con respuestas consistentes.",
+          "bullets": [
+            "Conectado a tus documentos oficiales (RAG)",
+            "Registro automático de tickets y resumen",
+            "Transferencia a humano en casos complejos"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa el Agente de Soporte 24/7"
         },
         {
-          "title": "Generación de Leads",
-          "desc": "Captura y calificación automática de prospectos desde WhatsApp o tu página web"
+          "icon": "cart",
+          "channel": "Shopify · E-commerce",
+          "title": "Agente para E-commerce",
+          "desc": "Acompaña al comprador desde la recomendación de producto hasta el seguimiento de envío y la postventa.",
+          "bullets": [
+            "Recuperación de carritos abandonados",
+            "Recomendaciones según necesidad del cliente",
+            "Seguimiento de pedidos y devoluciones"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa el Agente para E-commerce"
         },
         {
-          "title": "Procesos Internos",
-          "desc": "Automatización de reportes, clasificación de documentos y flujos repetitivos"
+          "icon": "calendar",
+          "channel": "CRM · Calendario",
+          "title": "Agente de Agendamiento y CRM",
+          "desc": "Coordina citas según tu disponibilidad real, envía recordatorios y actualiza cada contacto en tu CRM.",
+          "bullets": [
+            "Sincronización con calendario y zonas horarias",
+            "Recordatorios para reducir inasistencias",
+            "Actualización automática de leads en CRM"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa el Agente de Agendamiento y CRM"
+        },
+        {
+          "icon": "file",
+          "channel": "Documentos · Ops",
+          "title": "Agente de Operaciones y Documentos",
+          "desc": "Automatiza tareas internas repetitivas como lectura de archivos, clasificación de correos y generación de reportes.",
+          "bullets": [
+            "Extracción de datos de PDFs y facturas",
+            "Resúmenes ejecutivos y alertas automáticas",
+            "Clasificación inteligente de solicitudes"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa el Agente de Operaciones y Documentos"
+        },
+        {
+          "icon": "robot",
+          "channel": "APIs · Multi-Agente",
+          "title": "Sistema Multi-Agente a la Medida",
+          "desc": "Orquesta varios agentes especializados que colaboran entre sí y ejecutan acciones en tus herramientas internas.",
+          "bullets": [
+            "Flujos complejos con validación humana",
+            "Conexión con APIs, webhooks y bases de datos",
+            "Arquitectura preparada para alto volumen"
+          ],
+          "waMessage": "Hola Juan Pablo, me interesa un Sistema Multi-Agente a la Medida"
         }
       ],
       "faqs": [
         {
-          "q": "¿Cuánto cuesta una automatización?",
-          "a": "El precio depende del alcance del proyecto: canales, volumen de mensajes, integraciones y complejidad. Ofrecemos una evaluación gratuita para darte un presupuesto preciso."
+          "q": "¿Cuánto cuesta una automatización con agentes de IA?",
+          "a": "El precio depende del alcance del proyecto: canales, volumen de mensajes, integraciones y complejidad. Ofrecemos una evaluación gratuita para darte un presupuesto preciso antes de empezar."
         },
         {
           "q": "¿Necesito conocimientos técnicos?",
-          "a": "No. Nosotros nos encargamos del diseño, implementación y configuración. Tú solo disfrutas los resultados."
+          "a": "No. Me encargo del diseño, integración, pruebas y puesta en marcha. Además te entrego una guía clara para que supervises o ajustes tu operación sin complicaciones."
         },
         {
           "q": "¿En cuánto tiempo está lista mi automatización?",
-          "a": "Depende de la complejidad, pero proyectos típicos están listos en 1-3 semanas."
+          "a": "Depende de la complejidad, pero la mayoría de agentes en WhatsApp, web o ecommerce quedan listos entre 1 y 3 semanas."
         },
         {
           "q": "¿Puedo empezar con algo pequeño y escalar después?",
-          "a": "Sí. Recomendamos empezar con un caso de uso específico y escalar conforme obtengas resultados."
+          "a": "Sí. Lo más recomendable es lanzar primero un agente enfocado en tu cuello de botella principal y luego añadir nuevos canales o flujos según resultados."
+        },
+        {
+          "q": "¿Cómo evitan que el agente invente respuestas?",
+          "a": "Se configura con RAG sobre tu base oficial (precios, catálogo, políticas), instrucciones estrictas de alcance y reglas de escalado automático a un humano cuando no existe información verificada."
+        },
+        {
+          "q": "¿Qué pasa con la privacidad de los datos de mis clientes?",
+          "a": "Los datos se manejan aislados por proyecto y no se usan para entrenar modelos públicos. El diseño sigue buenas prácticas de cifrado, minimización de datos, Ley 1581 de 2012 y principios GDPR."
         }
       ],
+      "appsBanner": {
+        "badge": "Herramientas listas para usar",
+        "title": "¿Buscas apps con IA de pago único para Android?",
+        "desc": "Conoce las 10 aplicaciones creadas con inteligencia artificial (Recomp, FotoVende, Tono IA, Resumo, Voz IA y más), sin suscripciones.",
+        "cta": "Ver las 10 Apps con IA"
+      },
       "sectionTitles": {
         "heroButton": "Solicitar Evaluación Gratuita",
         "strengths": "¿Por qué automatizar con IA?",
-        "useCases": "Casos de uso",
+        "useCases": "Agentes de IA que implemento",
+        "useCasesSubtitle": "Cada agente se diseña alrededor de tus canales, tus datos oficiales y el objetivo concreto de tu negocio.",
+        "useCaseCta": "Cotizar este agente",
         "b2bSolutions": "Presupuesto personalizado",
         "b2bButton": "Solicitar Presupuesto",
         "howItWorks": "Cómo funciona",
         "howStep1": "Evaluación",
-        "howStep1Desc": "Analizamos tus necesidades, canales y volumen actual",
+        "howStep1Desc": "Analizamos tus canales, volumen de consultas y cuellos de botella reales",
         "howStep2": "Diseño",
-        "howStep2Desc": "Diseñamos los flujos y seleccionamos los mejores modelos de IA",
+        "howStep2Desc": "Definimos flujos, reglas de negocio y el mejor modelo de IA (OpenAI, Claude o Gemini)",
         "howStep3": "Implementación",
-        "howStep3Desc": "Desarrollamos, integramos y configuramos la automatización",
+        "howStep3Desc": "Construimos, conectamos tus APIs/CRM y probamos cada escenario con datos reales",
         "howStep4": "Soporte",
-        "howStep4Desc": "Acompañamiento continuo, ajustes y optimización",
+        "howStep4Desc": "Acompañamiento continuo, monitoreo de calidad y optimización de respuestas",
         "faq": "Preguntas frecuentes",
         "ctaTitle": "¿Listo para automatizar?",
-        "ctaDesc": "Agenda una evaluación gratuita y descubre cómo la IA puede transformar tu negocio.",
+        "ctaDesc": "Agenda una evaluación gratuita y descubre cómo los agentes de IA pueden transformar tu negocio este 2027.",
         "ctaButton": "Solicitar Evaluación Gratuita"
       }
     }
@@ -1836,7 +2028,7 @@
     "privacyNote": "IA informativa · No ingreses datos sensibles",
     "initial": "¡Hola! Soy el asistente de IA de **Juan Pablo Gutiérrez**. Pregúntame lo que necesites sobre servicios, precios, apps con IA, clases o contacto.",
     "starterQuestions": [
-      "¿Qué servicios y descuentos hay?",
+      "Agentes de IA para mi negocio",
       "¿Cuánto cuesta una web o CV?",
       "Muéstrame las apps con IA"
     ],

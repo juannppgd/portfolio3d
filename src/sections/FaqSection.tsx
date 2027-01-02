@@ -35,6 +35,7 @@ function AccordionItem({
         borderTop: isFirst ? '1px solid var(--border)' : undefined,
         borderBottom: '1px solid var(--border)',
       }}
+      className="last:border-b-0"
     >
       <button
         type="button"
@@ -112,8 +113,8 @@ export default function FaqSection() {
         scrollMarginTop: '64px',
       }}
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-10 lg:gap-x-14 items-start">
+      <div className="max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-10 lg:gap-x-10 items-start">
           {/* Left Column: FAQ Header + Accordion */}
           <div className="min-w-0">
             <FadeIn className="pb-4 lg:pb-5">
@@ -129,7 +130,14 @@ export default function FaqSection() {
             </FadeIn>
 
             <FadeIn y={20}>
-              <div id="faq-accordion-list">
+              <div
+                id="faq-accordion-list"
+                className="rounded-[24px] px-5 sm:px-6 py-2"
+                style={{
+                  background: 'var(--bg)',
+                  border: '1px solid var(--border)',
+                }}
+              >
                 {faqItems.map((item, i) => (
                   <AccordionItem
                     key={i}
@@ -138,7 +146,7 @@ export default function FaqSection() {
                     isOpen={openIndex === i}
                     toggle={() => setOpenIndex(openIndex === i ? null : i)}
                     index={i}
-                    isFirst={i === 0}
+                    isFirst={false}
                   />
                 ))}
               </div>
@@ -171,11 +179,11 @@ export default function FaqSection() {
                 id="faq-review-slide"
                 aria-live="polite"
                 aria-atomic="true"
-                className="relative overflow-hidden rounded-3xl border p-5 sm:p-6"
+                className="relative overflow-hidden rounded-[24px] border p-5 sm:p-6"
                 style={{
-                  background: 'linear-gradient(145deg, var(--surface), var(--bg))',
+                  background: 'var(--bg)',
                   borderColor: 'var(--border)',
-                  boxShadow: '0 20px 60px rgba(8,10,15,0.14)',
+                  boxShadow: '0 20px 60px rgba(8,10,15,0.12)',
                 }}
               >
                 <div
@@ -226,20 +234,20 @@ export default function FaqSection() {
                 </AnimatePresence>
               </article>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-y-2">
+              <div className="mt-3 flex items-center justify-between gap-1.5 flex-nowrap">
                 <button
                   type="button"
                   onClick={() => changeReview(-1)}
                   aria-label={t('faq.previousReview')}
                   aria-controls="faq-review-slide"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
                   style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
                 >
                   <FiChevronLeft aria-hidden="true" size={18} />
                 </button>
 
                 <div
-                  className="order-3 flex basis-full flex-wrap items-center justify-center sm:order-2 sm:basis-auto sm:flex-nowrap"
+                  className="flex flex-1 items-center justify-center flex-nowrap min-w-0"
                   role="group"
                   aria-label={t('faq.reviewPagination')}
                 >
@@ -250,12 +258,12 @@ export default function FaqSection() {
                       onClick={() => setActiveReviewIndex(index)}
                       aria-label={t('faq.goToReview', { number: index + 1 })}
                       aria-current={index === activeReviewIndex ? 'true' : undefined}
-                      className="inline-flex h-10 w-7 shrink-0 items-center justify-center sm:w-8"
+                      className="inline-flex h-9 w-5 sm:w-7 shrink-0 items-center justify-center"
                     >
                       <span
                         className="h-1.5 rounded-full transition-all"
                         style={{
-                          width: index === activeReviewIndex ? 20 : 7,
+                          width: index === activeReviewIndex ? 16 : 6,
                           background: index === activeReviewIndex ? 'var(--accent)' : 'var(--border)',
                         }}
                       />
@@ -268,7 +276,7 @@ export default function FaqSection() {
                   onClick={() => changeReview(1)}
                   aria-label={t('faq.nextReview')}
                   aria-controls="faq-review-slide"
-                  className="order-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent sm:order-3"
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
                   style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
                 >
                   <FiChevronRight aria-hidden="true" size={18} />

@@ -7,7 +7,8 @@ import profileWebp440 from '../assets/juanpgd-440w.webp'
 import profileFallback from '../assets/juanpgd-440w.jpg'
 
 const RADIUS = '22px'
-const HERO_VIDEO_SRC = '/videos/hero-rings.mp4'
+const HERO_VIDEO_DARK = '/videos/hero-rings.mp4'
+const HERO_VIDEO_LIGHT = '/videos/hero-rings-light.mp4'
 
 type NetworkInfo = { saveData?: boolean }
 type IdleWindow = Window & {
@@ -19,8 +20,13 @@ export default function HeroSection() {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const isLight = theme === 'light'
+  const heroVideoSrc = isLight ? HERO_VIDEO_LIGHT : HERO_VIDEO_DARK
   const videoRef = useRef<HTMLVideoElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
+  const attachedRef = useRef(false)
+  const isInViewportRef = useRef(false)
+  const heroVideoSrcRef = useRef(heroVideoSrc)
+  heroVideoSrcRef.current = heroVideoSrc
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -42,8 +48,6 @@ export default function HeroSection() {
     if (!video || !section) return
 
     const saveData = Boolean((navigator as Navigator & { connection?: NetworkInfo }).connection?.saveData)
-    let isInViewport = false
-    let videoAttached = Boolean(video.getAttribute('src'))
     let idleHandle: number | null = null
     let timeoutHandle: number | null = null
 
@@ -53,8 +57,8 @@ export default function HeroSection() {
         if (video.readyState > 0) video.currentTime = 0
         return
       }
-      if (!videoAttached) return
-      if (isInViewport && document.visibilityState === 'visible' && video.paused) {
+      if (!attachedRef.current) return
+      if (isInViewportRef.current && document.visibilityState === 'visible' && video.paused) {
         void video.play().catch((error: unknown) => {
           if (error instanceof DOMException && error.name === 'AbortError') return
         })
@@ -64,14 +68,16 @@ export default function HeroSection() {
     }
 
     const attachVideo = () => {
-      if (reducedMotion || saveData || videoAttached) return
-      videoAttached = true
-      video.src = HERO_VIDEO_SRC
+      if (reducedMotion || saveData || attachedRef.current) return
+      attachedRef.current = true
+      const nextSrc = heroVideoSrcRef.current
+      video.dataset.src = nextSrc
+      video.src = nextSrc
       video.load()
       syncPlayback()
     }
 
-    if (!reducedMotion && !saveData && !videoAttached) {
+    if (!reducedMotion && !saveData && !attachedRef.current) {
       const w = window as IdleWindow
       if (typeof w.requestIdleCallback === 'function') {
         idleHandle = w.requestIdleCallback(attachVideo, { timeout: 1500 })
@@ -82,7 +88,7 @@ export default function HeroSection() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        isInViewport = entry.isIntersecting
+        isInViewportRef.current = entry.isIntersecting
         syncPlayback()
       },
       { threshold: 0.01 },
@@ -102,6 +108,35 @@ export default function HeroSection() {
       }
     }
   }, [reducedMotion])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !attachedRef.current) return
+    const saveData = Boolean((navigator as Navigator & { connection?: NetworkInfo }).connection?.saveData)
+    if (reducedMotion || saveData) return
+    if (video.dataset.src === heroVideoSrc) return
+
+    const prevTime = video.readyState > 0 ? video.currentTime : 0
+    video.dataset.src = heroVideoSrc
+    video.src = heroVideoSrc
+
+    const onLoadedMetadata = () => {
+      if (prevTime > 0 && Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = Math.min(prevTime, Math.max(0, video.duration - 0.05))
+      }
+      if (isInViewportRef.current && document.visibilityState === 'visible') {
+        void video.play().catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === 'AbortError') return
+        })
+      }
+    }
+
+    video.addEventListener('loadedmetadata', onLoadedMetadata, { once: true })
+    video.load()
+    return () => {
+      video.removeEventListener('loadedmetadata', onLoadedMetadata)
+    }
+  }, [heroVideoSrc, reducedMotion])
 
   return (
     <section
@@ -125,7 +160,7 @@ export default function HeroSection() {
         className="pointer-events-none absolute inset-0 z-[-1]"
         style={{
           background: isLight
-            ? 'linear-gradient(90deg, rgba(244,246,250,0.72) 0%, rgba(244,246,250,0.48) 50%, rgba(244,246,250,0.22) 100%), linear-gradient(180deg, rgba(244,246,250,0.12) 0%, rgba(244,246,250,0.58) 100%)'
+            ? 'linear-gradient(90deg, rgba(244,246,250,0.62) 0%, rgba(244,246,250,0.24) 48%, rgba(244,246,250,0.0) 100%), linear-gradient(180deg, rgba(244,246,250,0.0) 0%, rgba(244,246,250,0.58) 100%)'
             : 'linear-gradient(90deg, rgba(8,10,15,0.78) 0%, rgba(8,10,15,0.52) 50%, rgba(8,10,15,0.22) 100%), linear-gradient(180deg, rgba(8,10,15,0.16) 0%, rgba(8,10,15,0.78) 100%)',
         }}
       />
@@ -224,8 +259,6 @@ export default function HeroSection() {
               style={{ width: 'clamp(20px, 2.8vw, 38px)', background: 'var(--accent2)' }}
             />
             <span>{t('hero.available')}</span>
-            <span aria-hidden="true" style={{ color: 'var(--muted)' }}>·</span>
-            <span style={{ color: 'var(--text)' }}>{t('hero.locationMeta')}</span>
           </div>
 
           <div className="overflow-hidden mb-5 sm:mb-7" style={{ paddingBottom: '0.06em' }}>

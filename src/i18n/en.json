@@ -26,27 +26,36 @@
     "middleName": "Pablo",
     "lastName": "Gutiérrez",
     "secondLastName": "Díaz",
-    "devWeb": "Custom software",
-    "devApps": "mobile & web app development",
-    "automation": "automation",
+    "devWeb": "Custom software development",
+    "devApps": "mobile apps, websites",
+    "automation": "AI agents",
     "connector": ", and ",
-    "marketingDigital": "digital marketing",
+    "marketingDigital": "360° digital marketing",
     "tagline": "For professionals, entrepreneurs, and businesses ready to grow online.",
     "scroll": "Scroll to learn more",
-    "alt": "Juan Pablo Gutiérrez Díaz — Web Developer, Kotlin Apps and Digital Marketing in Tunja, Colombia",
+    "alt": "Juan Pablo Gutiérrez Díaz | Web Developer, Apps, AI Agents & 360° Digital Marketing in Colombia",
     "locationMeta": "Colombia"
   },
   "about": {
     "heading": "About<br />Me.",
     "headingHighlight": "Me",
     "tag": "// Who I Am",
-    "text": "6+ years building digital solutions from Colombia: web development, native Kotlin apps, AI automation, and digital marketing for businesses focused on real results.",
+    "text": "6+ years building digital solutions from Colombia: custom software, mobile apps, websites, AI agents, and 360° digital marketing for businesses focused on real results.",
     "statYears": "Years Exp.",
     "statProjects": "Projects",
     "statCommitment": "Commitment",
     "educationTitle": "Education",
     "certificationsTitle": "Certifications",
     "certsTitle": "// Certifications & Courses",
+    "experienceTitle": "// Experience",
+    "tabs": {
+      "ariaLabel": "Experience and background tabs",
+      "experience": "Experience",
+      "education": "Education",
+      "certifications": "Certifications"
+    },
+    "showMoreCerts": "View all certifications",
+    "showLessCerts": "Show less",
     "languagesTitle": "Languages",
     "statsProjects": "Projects",
     "statsClients": "Clients",
@@ -192,9 +201,18 @@
     "benefitsClose": "Close",
     "localAiCta": "Learn more",
     "automationTitle": "AI Agent Automation",
-    "automationSubtitle": "Custom solutions",
-    "automationDesc": "Custom AI agents for WhatsApp, web, and ecommerce tailored to your scope.",
-    "automationCta": "Learn more",
+    "automationSubtitle": "AI Agents · 24/7",
+    "automationDesc": "Autonomous agents for WhatsApp, web, ecommerce, and CRM that handle support, qualify leads, and automate core workflows.",
+    "automationCta": "Explore AI Agents",
+    "automationSecondaryCta": "Free assessment",
+    "automationIncludes": "Includes:",
+    "moreLabel": "More solutions & tools",
+    "tabs": {
+      "ariaLabel": "More service categories",
+      "apps": "AI Apps",
+      "additional": "Additional services",
+      "templates": "Excel Templates"
+    },
     "daguitoFeature": "Feature",
     "daguitoPlan": "Plan",
     "daguitoDesc2": "Description",
@@ -235,10 +253,57 @@
     "subtitleSkills": "Skills",
     "subtitleTools": "Software Tools",
     "subtitleDev": "Development Stack",
+    "aiTag": "// AI Agents & Automation",
     "skillsTag": "// Skills",
     "toolsTag": "// Software & Tools",
     "stackTag": "// My Development Stack",
-    "other": "Other"
+    "other": "Other",
+    "tabs": {
+      "ariaLabel": "Knowledge categories",
+      "stackAi": "Dev & AI",
+      "tools": "Tools & CRM",
+      "skills": "Skills"
+    }
+  },
+  "aiStack": {
+    "items": [
+      {
+        "name": "OpenAI, Claude & Gemini",
+        "cat": "Multi-LLM",
+        "icon": "FaBrain",
+        "color": "#10B981"
+      },
+      {
+        "name": "RAG Architecture",
+        "cat": "Official Data",
+        "icon": "FaDatabase",
+        "color": "#06B6D4"
+      },
+      {
+        "name": "WhatsApp & Web Agents",
+        "cat": "Conversational",
+        "icon": "FaRobot",
+        "color": "#25D366"
+      },
+      {
+        "name": "Cloudflare Workers & APIs",
+        "cat": "Serverless",
+        "icon": "FaCloud",
+        "color": "#F59E0B"
+      },
+      {
+        "name": "CRM Automation",
+        "cat": "Flows & Leads",
+        "icon": "FaBolt",
+        "color": "#4F7FFF"
+      },
+      {
+        "name": "Android AI Apps",
+        "cat": "Kotlin + AI",
+        "icon": "FaMobileAlt",
+        "color": "#A855F7"
+      }
+    ]
   },
   "skills": {
     "items": [
@@ -392,36 +457,65 @@
       }
     ]
   },
+  "experience": {
+    "items": [
+      {
+        "sector": "Private Sector · LATAM Scale",
+        "role": "Performance Marketing & CRM Automation",
+        "icon": "FaChartLine",
+        "summary": "Execution and optimization of high-volume email and SMS marketing operations across databases of up to 500,000 clients in Latin America. Managed audience segmentation, automated workflows, A/B testing, and conversion analytics using HubSpot and Masivian.",
+        "highlights": [
+          "500K+ LATAM",
+          "HubSpot & Masivian",
+          "Email & SMS"
+        ]
+      },
+      {
+        "sector": "Public Sector · Science, Tech & Innovation",
+        "role": "Digital Communications & Web Ecosystem",
+        "icon": "FaGlobe",
+        "summary": "Development and management of the web ecosystem and digital communications strategy for regional science, technology, and innovation initiatives. Combined modern web development, strategic content, and high-reach digital positioning for public audiences.",
+        "highlights": [
+          "Web Ecosystem",
+          "Digital Comms",
+          "Science & Tech"
+        ]
+      }
+    ]
+  },
   "education": {
     "items": [
+      {
+        "title": "Advertising Development Technologist",
+        "statusKey": "cert2025",
+        "icon": "FaBullhorn"
+      },
+      {
+        "title": "Web Programming & Mobile Apps Technician",
+        "statusKey": "cert2024",
+        "icon": "FaMobileAlt"
+      },
       {
         "title": "Systems Engineering",
         "statusKey": "in-progress",
         "icon": "FaServer"
       },
       {
-        "title": "Software Analysis and Development",
-        "statusKey": "completed",
+        "title": "Software Analysis & Development",
+        "statusKey": "in-progress",
         "icon": "FaCode"
       },
       {
-        "title": "Advertising Development",
-        "statusKey": "completed",
-        "icon": "FaBullhorn"
-      },
-      {
-        "title": "Web Programming and Mobile App Development",
-        "statusKey": "completed",
-        "icon": "FaMobileAlt"
-      },
-      {
-        "title": "Social Communication and Journalism",
+        "title": "Social Communication & Journalism",
         "statusKey": "partial",
         "icon": "FaNewspaper"
       }
     ],
     "statuses": {
+      "cert2025": "Certified 2025",
+      "cert2024": "Certified 2024",
       "completed": "Completed",
+      "enCurso": "In progress",
       "in-progress": "In progress",
       "partial": "Partial studies"
     }
@@ -531,7 +625,7 @@
     "socialDesc": "Choose your favorite social network and write to me for a free consultation, or simply fill out the form. I'm here to help you grow!",
     "socialSubtext": "CHECK OUT MY SOCIALS",
     "locationLabel": "LOCATION",
-    "locationText": "Based in Tunja, Boyacá, Colombia — working with clients nationwide and worldwide.",
+    "locationText": "Based in Tunja, Boyacá, Colombia, working with clients nationwide and worldwide.",
     "formTitle": "BOOK YOUR CONSULTANCY",
     "formName": "NAME",
     "formNamePlaceholder": "Enter your name",
@@ -605,7 +699,7 @@
         "id": "web",
         "title": "Software, Web & Apps",
         "discount": "25% OFF",
-        "description": "Custom websites, software, and mobile apps built to help brands and businesses grow fast.",
+        "description": "Custom websites, tailored software, and native mobile apps engineered to boost sales, streamline tasks, and grow brands.",
         "targets": [
           "Professionals seeking a stronger online presence",
           "Entrepreneurs ready to grow their business",
@@ -617,7 +711,8 @@
           "Fast, responsive, SEO-ready design",
           "React, Tailwind & Kotlin development",
           "CRM, EmailJS & Google Analytics",
-          "Complete technical DNS configuration"
+          "Complete technical DNS configuration",
+          "Technical support & scalable architecture"
         ],
         "cta": "Request your website"
       },
@@ -625,7 +720,7 @@
         "id": "marketing",
         "title": "360° Digital Marketing",
         "discount": "35% OFF",
-        "description": "Digital strategy, audiovisual content, and targeted campaigns built to win more clients.",
+        "description": "Digital strategy, audiovisual content, and measurable ad campaigns crafted to attract clients, capture leads, and scale.",
         "targets": [
           "Professionals looking to reach more clients",
           "Entrepreneurs ready to generate more leads",
@@ -637,14 +732,15 @@
           "Photo and video editing & production",
           "Targeted SEO, SEM & A/B campaigns",
           "Email & SMS marketing automation",
-          "Web analytics & audience targeting"
+          "Web analytics & audience targeting",
+          "Clear reporting & monthly optimization"
         ],
         "cta": "Request your consultation"
       }
     ],
     "recompApp": {
       "badge": "My AI Apps",
-      "title": "Useful Apps with Artificial Intelligence",
+      "title": "Apps & Tools with Artificial Intelligence",
       "subtitle": "Created by Juan Pablo Gutiérrez Díaz for you",
       "description": "Smart apps built for real tasks: product photos, social copy, summaries, and more.",
       "cta": "Discover the apps",
@@ -711,7 +807,7 @@
       {
         "title": "Academic Projects & Support",
         "desc": "Personalized support for university assignments, technical projects, and evaluations with on-time delivery, clean structure, and high quality.",
-        "cta": "Request academic support"
+        "cta": "Request support"
       },
       {
         "title": "1-on-1 Programming Classes",
@@ -773,70 +869,70 @@
     }
   },
   "seo": {
-    "plantillaGastosTitle": "Expense Control Excel Template — 50/30/20 Rule",
+    "plantillaGastosTitle": "Expense Control Excel Template | 50/30/20 Rule",
     "plantillaGastosDesc": "Professional Excel template for personal expense control with the 50/30/20 rule. Automatic charts and smart colors.",
-    "plantillaHabitosTitle": "Habit Tracker Excel Template — Productivity 2027",
+    "plantillaHabitosTitle": "Habit Tracker Excel Template | Productivity 2027",
     "plantillaHabitosDesc": "Excel template to track daily habits with dynamic charts, streaks and smart analysis.",
     "meta": {
       "home": {
-        "title": "Juan Pablo Gutiérrez Díaz — Web Developer, Apps & Digital Marketing in Tunja, Colombia",
-        "description": "Juan Pablo Gutiérrez Díaz: web developer, native Kotlin apps, AI automation, and digital marketing from Tunja, Boyacá, Colombia for entrepreneurs and global businesses.",
-        "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo developer, web developer Colombia, Kotlin apps, AI automation, digital marketing Tunja"
+        "title": "Juan Pablo Gutiérrez Díaz | Software, Apps, AI Agents & 360° Marketing in Colombia",
+        "description": "Juan Pablo Gutiérrez Díaz: custom software development, mobile apps, websites, AI agents, and 360° digital marketing from Tunja, Colombia.",
+        "keywords": "Juan Pablo Gutiérrez, Juan Pablo Gutiérrez Díaz, Juan Pablo Tunja, Juan Pablo developer, custom software Colombia, AI agents, AI agent automation, websites, Kotlin apps, 360 digital marketing"
       },
       "apoyo-academico": {
-        "title": "Academic Support — University Work and Projects",
+        "title": "Academic Support | University Work and Projects",
         "description": "Guidance and support for academic projects. Scope, timelines and conditions are agreed before work begins.",
         "keywords": "academic support Colombia, university work, academic projects, thesis help, university evaluations, homework support Colombia"
       },
       "clases-programacion": {
-        "title": "1-on-1 Programming Classes — Personalized Mentoring",
+        "title": "1-on-1 Programming Classes | Personalized Mentoring",
         "description": "Personalized programming classes with 1-on-1 mentoring. Learn JavaScript, Python, React, SQL. Advanced Excel and Microsoft 365 workshop. Materials and certificate included.",
         "keywords": "online programming classes, programming mentoring, learn to code, programming courses Colombia, advanced Excel, React, Python"
       },
       "ventas-online": {
-        "title": "Online Sales — Marketplace and MercadoLibre",
+        "title": "Online Sales | Marketplace and MercadoLibre",
         "description": "Sales consulting and management on Facebook Marketplace and MercadoLibre. Publication, optimization and strategies to sell more. Secure buying and selling in Colombia.",
         "keywords": "sell on MercadoLibre Colombia, Facebook Marketplace, online sales, marketplace Colombia, online garage sale, e-commerce"
       },
       "optimizacion-cv": {
-        "title": "CV Optimization — Resume for ATS Filters",
+        "title": "CV Optimization | Resume for ATS Filters",
         "description": "Professional resume design and optimization tailored for ATS filters for $19 USD. Stand out clearly in hiring processes.",
         "keywords": "CV optimization, professional resume, ATS curriculum, CV design Colombia, executive resume, job search"
       },
       "plantilla-gastos": {
-        "title": "Expense Control Excel Template — 50/30/20 Rule",
+        "title": "Expense Control Excel Template | 50/30/20 Rule",
         "description": "Professional Excel template for personal expense control with the 50/30/20 rule. Automatic charts, smart colors. Only $7 USD / 19,000 COP. Immediate access.",
         "keywords": "expense control template, personal finance Excel, 50/30/20 rule, savings template, personal budget Excel, Colombia finance"
       },
       "plantilla-habitos": {
-        "title": "Habit Tracker Excel Template — Productivity 2027",
+        "title": "Habit Tracker Excel Template | Productivity 2027",
         "description": "Excel template to track daily habits in 2027 with dynamic charts, annual heatmap, and streak tracking. $7 USD / 19,000 COP.",
         "keywords": "habits Excel template, habit tracker 2027, personal productivity, daily habit management, Excel productivity, 2027 template"
       },
       "ia-local": {
-        "title": "AI Agent Automation — WhatsApp, Web & Ecommerce",
-        "description": "Design and implementation of intelligent agents for WhatsApp, web and ecommerce. Customer service automation, lead generation and internal processes. Custom budget.",
-        "keywords": "AI agent automation, WhatsApp chatbot, ecommerce automation, intelligent agents Colombia, AI customer service, AI for business"
+        "title": "AI Agent Automation 2027 | WhatsApp, Web, Ecommerce & CRM",
+        "description": "Design and deployment of autonomous AI agents for WhatsApp, web, ecommerce, CRM, and internal operations across Colombia and Latin America. Free initial assessment.",
+        "keywords": "AI agents, AI agent automation, autonomous AI agents, WhatsApp AI agent, ecommerce automation, CRM AI automation, AI for business 2027, Juan Pablo developer"
       },
       "ia-apps": {
-        "title": "AI Apps — Recomp and more",
+        "title": "AI Apps | Recomp and more",
         "description": "Discover the 10 AI apps created by Juan Pablo Gutiérrez Díaz: Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean and PDF Scanner. Interested? Write me on WhatsApp.",
         "keywords": "AI apps, smart apps, Recomp, FotoVende, Tono IA, Resumo, Voz IA, ContratOS, ClaseCards, MatelA, Swipe Clean, PDF Scanner, Android apps Colombia"
       },
       "privacidad": {
-        "title": "Privacy Policy — Juan Pablo Gutiérrez Díaz",
+        "title": "Privacy Policy | Juan Pablo Gutiérrez Díaz",
         "description": "Privacy and personal data protection policy for juanpablogd.com under Colombian Law 1581 of 2012 and GDPR principles."
       },
       "politica-de-cookies": {
-        "title": "Cookie Policy — Juan Pablo Gutiérrez Díaz",
+        "title": "Cookie Policy | Juan Pablo Gutiérrez Díaz",
         "description": "Details about local storage and optional analytics cookies used on juanpablogd.com."
       },
       "terminos-y-condiciones": {
-        "title": "Terms and Conditions — Juan Pablo Gutiérrez Díaz",
+        "title": "Terms and Conditions | Juan Pablo Gutiérrez Díaz",
         "description": "Terms and conditions for using juanpablogd.com and contracting digital services from Juan Pablo Gutiérrez Díaz."
       },
       "reembolsos": {
-        "title": "Cancellations & Refunds Policy — Juan Pablo Gutiérrez Díaz",
+        "title": "Cancellations & Refunds Policy | Juan Pablo Gutiérrez Díaz",
         "description": "Cancellation rules, right of withdrawal, commercial warranties, and refund procedures."
       }
     }
@@ -966,7 +1062,7 @@
         "subtitle": "Learn to code from scratch or improve your skills with modern languages and real projects."
       },
       "featured": {
-        "title": "Microsoft 365 — Advanced Excel",
+        "title": "Microsoft 365 | Advanced Excel",
         "subtitle": "From beginner to advanced, we have the perfect course for you.",
         "highlights": [
           "Repetitive task automation",
@@ -1775,110 +1871,209 @@
         "desc": "Choose the app you need and message me on WhatsApp. I'll explain everything and answer your questions in minutes.",
         "button": "Let's talk on WhatsApp"
       },
+      "agentsBanner": {
+        "badge": "Solutions for businesses",
+        "title": "Need custom AI agents for your company?",
+        "desc": "Automate WhatsApp sales, 24/7 support, CRM follow-ups, and internal workflows with agents grounded in your real data.",
+        "cta": "Explore AI Agents"
+      },
       "footerCreated": "Created and developed by",
-      "footerSuffix": " — Web development, Kotlin apps, Automation & Digital marketing. All rights reserved."
+      "footerSuffix": " · Web development, Kotlin apps, Automation & Digital marketing. All rights reserved."
     },
     "iaLocal": {
+      "waMain": "Hi Juan Pablo, I'm interested in your AI agent automation service",
+      "waQuote": "Hi Juan Pablo, I'd like a quote for AI agent automation",
       "hero": {
+        "badge": "AI Agents · 2027",
         "title": "AI Agent Automation",
-        "subtitle": "Design and implementation of intelligent agents for WhatsApp, web, ecommerce and more. 100% custom solutions tailored to your business needs."
+        "subtitle": "Autonomous AI agents connected to your business to sell on WhatsApp, handle 24/7 support, recover carts, book appointments, and automate internal workflows with full control."
       },
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "Always-on support"
+        },
+        {
+          "value": "1–3 wks",
+          "label": "Typical launch"
+        },
+        {
+          "value": "Multi-LLM",
+          "label": "OpenAI · Claude · Gemini"
+        },
+        {
+          "value": "Free",
+          "label": "Initial assessment"
+        }
+      ],
       "strengths": [
         {
           "icon": "comments",
-          "title": "Multi-Channel",
-          "desc": "WhatsApp, web, ecommerce, social media and more"
+          "title": "True Multi-Channel",
+          "desc": "WhatsApp, web, Instagram, ecommerce, and email running under one unified logic and knowledge base."
         },
         {
           "icon": "brain",
-          "title": "Multi-Model",
-          "desc": "OpenAI, Claude, Gemini or other models based on your use case"
+          "title": "Multi-Model (LLM)",
+          "desc": "We choose OpenAI, Claude, or Gemini based on cost, speed, and accuracy, with zero vendor lock-in."
+        },
+        {
+          "icon": "book",
+          "title": "Official Grounding (RAG)",
+          "desc": "Your agent answers from your real catalog, pricing, and policies, with strict rules and human handoff."
         },
         {
           "icon": "plug",
-          "title": "Integrations",
-          "desc": "CRM, databases, external APIs and your own tools"
-        },
-        {
-          "icon": "chartLine",
-          "title": "Scalable",
-          "desc": "From 10 to millions of messages per month"
+          "title": "CRM & API Integrations",
+          "desc": "Direct links to HubSpot, Google Calendar, Sheets, online stores, databases, and custom APIs."
         },
         {
           "icon": "shield",
-          "title": "Secure",
-          "desc": "GDPR compliance, encryption and data isolation"
+          "title": "Privacy & Control",
+          "desc": "Per-project data isolation, encryption, and practices aligned with Colombian Law 1581 and GDPR principles."
         },
         {
           "icon": "headset",
-          "title": "Support",
-          "desc": "Guidance throughout the entire implementation process"
+          "title": "Support & Continuous Tuning",
+          "desc": "Direct guidance during launch, conversation monitoring, and ongoing prompt and flow refinement."
         }
       ],
       "b2b": {
         "title": "How is pricing determined?",
         "features": [
-          "Free assessment of your needs and project scope",
-          "Custom budget based on automation magnitude",
-          "Flexible options for businesses, entrepreneurs and large companies",
-          "No hidden costs — full transparency"
+          "Free assessment of your channels, volume, and business goals",
+          "Transparent budget based on scope, integrations, and complexity",
+          "Modular rollout: start with one agent and scale whenever you're ready",
+          "No hidden costs or long-term lock-ins"
         ],
-        "note": "Each project is unique. Pricing is agreed directly with you based on channels, volume and automation complexity."
+        "note": "Every operation is unique. Scope, timeline, and budget are agreed in writing before work begins."
       },
       "useCases": [
         {
-          "title": "Customer Service",
-          "desc": "Agents can answer FAQs, schedule appointments and handle inquiries based on configuration and service availability."
+          "icon": "comments",
+          "channel": "WhatsApp · Instagram",
+          "title": "Sales & WhatsApp Agent",
+          "desc": "Answers inquiries instantly, qualifies prospects, and guides customers toward a quote or sale.",
+          "bullets": [
+            "Automated lead qualification",
+            "Catalog, pricing & FAQ handling",
+            "Clean handoff to your sales team"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in the Sales & WhatsApp Agent"
         },
         {
-          "title": "Ecommerce",
-          "desc": "Abandoned cart recovery, order tracking and post-sale support"
+          "icon": "headset",
+          "channel": "Web · Support",
+          "title": "24/7 Support Agent",
+          "desc": "Resolves technical questions, ticket statuses, and store policies around the clock with consistent replies.",
+          "bullets": [
+            "Grounded in your official docs (RAG)",
+            "Automatic ticket logging & summaries",
+            "Human escalation for complex cases"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in the 24/7 Support Agent"
         },
         {
-          "title": "Lead Generation",
-          "desc": "Automatic capture and qualification of prospects from WhatsApp or your website"
+          "icon": "cart",
+          "channel": "Shopify · E-commerce",
+          "title": "E-commerce Agent",
+          "desc": "Guides shoppers from product recommendations to shipping updates and post-sale assistance.",
+          "bullets": [
+            "Abandoned cart recovery flows",
+            "Personalized product suggestions",
+            "Order tracking & return handling"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in the E-commerce Agent"
         },
         {
-          "title": "Internal Processes",
-          "desc": "Automation of reports, document classification and repetitive workflows"
+          "icon": "calendar",
+          "channel": "CRM · Calendar",
+          "title": "Booking & CRM Agent",
+          "desc": "Schedules appointments against real availability, sends reminders, and keeps every CRM contact up to date.",
+          "bullets": [
+            "Calendar & timezone synchronization",
+            "Automated no-show reminders",
+            "Real-time CRM lead updates"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in the Booking & CRM Agent"
+        },
+        {
+          "icon": "file",
+          "channel": "Docs · Ops",
+          "title": "Operations & Docs Agent",
+          "desc": "Automates repetitive internal tasks such as reading files, triaging emails, and drafting reports.",
+          "bullets": [
+            "Data extraction from PDFs & invoices",
+            "Executive summaries & smart alerts",
+            "Automated request classification"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in the Operations & Docs Agent"
+        },
+        {
+          "icon": "robot",
+          "channel": "APIs · Multi-Agent",
+          "title": "Custom Multi-Agent System",
+          "desc": "Orchestrates several specialized agents that collaborate and trigger actions across your internal tools.",
+          "bullets": [
+            "Complex workflows with human approval",
+            "APIs, webhooks & database connections",
+            "Architecture built for high volume"
+          ],
+          "waMessage": "Hi Juan Pablo, I'm interested in a Custom Multi-Agent System"
         }
       ],
       "faqs": [
         {
-          "q": "How much does an automation cost?",
-          "a": "The price depends on project scope: channels, message volume, integrations and complexity. We offer a free assessment to give you an accurate quote."
+          "q": "How much does an AI agent automation cost?",
+          "a": "Pricing depends on scope: channels, message volume, integrations, and complexity. We start with a free assessment so you get a clear, written quote."
         },
         {
           "q": "Do I need technical knowledge?",
-          "a": "No. We handle the design, implementation and configuration. You just enjoy the results."
+          "a": "No. I handle the design, integrations, testing, and launch. You also receive a clear guide so you can monitor your operation effortlessly."
         },
         {
-          "q": "How long does it take to set up?",
-          "a": "It depends on complexity, but typical projects are ready in 1-3 weeks."
+          "q": "How long does it take to launch?",
+          "a": "Depending on complexity, most WhatsApp, web, or ecommerce agents launch within 1 to 3 weeks."
         },
         {
           "q": "Can I start small and scale later?",
-          "a": "Yes. We recommend starting with a specific use case and scaling as you get results."
+          "a": "Yes. The smartest path is launching one focused agent for your main bottleneck, then expanding to more channels or workflows as results come in."
+        },
+        {
+          "q": "How do you prevent the agent from hallucinating?",
+          "a": "Every agent uses RAG grounded in your official docs (pricing, catalog, policies), strict scope rules, and automatic human handoff whenever verified info isn't available."
+        },
+        {
+          "q": "How is my customers' data privacy protected?",
+          "a": "Project data stays isolated and isn't used to train public models. Architectures follow encryption, data minimization, Colombian Law 1581, and GDPR principles."
         }
       ],
+      "appsBanner": {
+        "badge": "Ready-to-use tools",
+        "title": "Looking for one-time payment AI apps for Android?",
+        "desc": "Explore the 10 AI apps built for everyday tasks (Recomp, FotoVende, Tono IA, Resumo, Voz IA, and more) with zero subscriptions.",
+        "cta": "Explore the 10 AI Apps"
+      },
       "sectionTitles": {
         "heroButton": "Request Free Assessment",
         "strengths": "Why automate with AI?",
-        "useCases": "Use Cases",
+        "useCases": "AI agents I build",
+        "useCasesSubtitle": "Each agent is tailored to your channels, your verified business data, and a concrete operational goal.",
+        "useCaseCta": "Quote this agent",
         "b2bSolutions": "Custom Budget",
         "b2bButton": "Request Quote",
         "howItWorks": "How It Works",
         "howStep1": "Assessment",
-        "howStep1Desc": "We analyze your needs, channels and current volume",
+        "howStep1Desc": "We review your channels, message volume, and real operational bottlenecks",
         "howStep2": "Design",
-        "howStep2Desc": "We design workflows and select the best AI models",
+        "howStep2Desc": "We map workflows, business rules, and the best AI model (OpenAI, Claude, or Gemini)",
         "howStep3": "Implementation",
-        "howStep3Desc": "We develop, integrate and configure the automation",
+        "howStep3Desc": "We build, connect your APIs/CRM, and test every scenario with real data",
         "howStep4": "Support",
-        "howStep4Desc": "Ongoing guidance, adjustments and optimization",
+        "howStep4Desc": "Ongoing guidance, quality monitoring, and continuous response optimization",
         "faq": "Frequently Asked Questions",
         "ctaTitle": "Ready to automate?",
-        "ctaDesc": "Schedule a free assessment and discover how AI can transform your business.",
+        "ctaDesc": "Schedule a free assessment and see how AI agents can transform your business in 2027.",
         "ctaButton": "Request Free Assessment"
       }
     }
@@ -1915,7 +2110,7 @@
     "privacyNote": "Informational AI · Avoid sharing sensitive data",
     "initial": "Hi! I'm **Juan Pablo Gutiérrez**'s AI assistant. Ask me anything about services, pricing, AI apps, classes, or contact options.",
     "starterQuestions": [
-      "Services & discounts",
+      "AI agents for my business",
       "Website or CV pricing",
       "Show me the AI apps"
     ],

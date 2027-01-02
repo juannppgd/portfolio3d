@@ -1,30 +1,64 @@
 import { useState } from 'react'
-import { FaCheck, FaChevronDown } from 'react-icons/fa6'
+import { useNavigate } from 'react-router-dom'
+import { FaCheck, FaChevronDown, FaWandMagicSparkles } from 'react-icons/fa6'
+import { FaWhatsapp } from 'react-icons/fa'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
 import { useTranslation } from 'react-i18next'
 import { wa } from '../lib/whatsapp'
 
+interface UseCaseItem {
+  icon: string
+  channel: string
+  title: string
+  desc: string
+  bullets: string[]
+  waMessage: string
+}
+
 export default function IaLocalPage() {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const data = t('servicePages.iaLocal', { returnObjects: true }) as any
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null)
+
+  const processSteps = [
+    { step: '01', title: data.sectionTitles.howStep1, desc: data.sectionTitles.howStep1Desc },
+    { step: '02', title: data.sectionTitles.howStep2, desc: data.sectionTitles.howStep2Desc },
+    { step: '03', title: data.sectionTitles.howStep3, desc: data.sectionTitles.howStep3Desc },
+    { step: '04', title: data.sectionTitles.howStep4, desc: data.sectionTitles.howStep4Desc },
+  ]
 
   return (
     <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-28 md:pt-32 pb-14 md:pb-18 overflow-hidden">
         <div
+          aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse,rgba(16,185,129,0.08) 0%,transparent 70%)' }}
+          style={{ background: 'radial-gradient(ellipse,rgba(16,185,129,0.09) 0%,transparent 70%)' }}
         />
 
         <div className="w-full max-w-5xl mx-auto text-center relative z-10">
           <FadeIn>
+            <span
+              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-full mb-5"
+              style={{
+                background: 'rgba(16,185,129,0.14)',
+                color: 'var(--emerald)',
+                border: '1px solid rgba(16,185,129,0.28)',
+              }}
+            >
+              <DataIcon icon="robot" size={14} />
+              {data.hero.badge}
+            </span>
+          </FadeIn>
+
+          <FadeIn delay={0.05}>
             <h1
-              className="font-syne font-black uppercase leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
-              style={{ fontSize: 'clamp(28px,4.5vw,60px)' }}
+              className="font-syne font-black uppercase leading-tight tracking-tight text-balance gradient-heading mb-4 md:mb-6"
+              style={{ fontSize: 'clamp(22px,4.5vw,58px)' }}
             >
               {data.hero.title}
             </h1>
@@ -39,15 +73,44 @@ export default function IaLocalPage() {
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.2}>
-            <ContactButton label={data.sectionTitles.heroButton} href={wa('Hola, vine por el servicio de automatización con agentes de IA')} />
+          <FadeIn delay={0.18}>
+            <ContactButton
+              label={data.sectionTitles.heroButton}
+              href={wa(data.waMain || 'Hola, vine por el servicio de automatización con agentes de IA')}
+            />
           </FadeIn>
+
+          {Array.isArray(data.stats) && (
+            <FadeIn delay={0.26}>
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 mt-10 md:mt-12">
+                {data.stats.map((s: { value: string; label: string }, i: number) => (
+                  <div key={s.label} className="flex items-center gap-6">
+                    {i > 0 && <span aria-hidden="true" className="hidden sm:block h-10 w-px" style={{ background: 'var(--border)' }} />}
+                    <div className="text-center">
+                      <div
+                        className="font-syne font-black gradient-heading"
+                        style={{ fontSize: 'clamp(22px,2.8vw,34px)' }}
+                      >
+                        {s.value}
+                      </div>
+                      <div
+                        className="font-mono text-[10px] md:text-xs tracking-widest uppercase mt-1"
+                        style={{ color: 'var(--muted)' }}
+                      >
+                        {s.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+          )}
         </div>
       </section>
 
-      {/* Strengths Section */}
+      {/* 6 Specialized AI Agents */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-16 md:py-22"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -56,8 +119,109 @@ export default function IaLocalPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-syne font-black uppercase text-center mb-4 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(26px,4vw,52px)' }}
+            >
+              {data.sectionTitles.useCases}
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.08}>
+            <p
+              className="text-center font-mono text-xs sm:text-sm mb-12 max-w-2xl mx-auto"
+              style={{ color: 'var(--muted)' }}
+            >
+              {data.sectionTitles.useCasesSubtitle}
+            </p>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {data.useCases.map((useCase: UseCaseItem, i: number) => (
+              <FadeIn key={useCase.title} delay={0.06 * i}>
+                <div
+                  className="group interactive-card p-6 md:p-7 rounded-2xl h-full flex flex-col"
+                  style={{
+                    background: 'var(--bg)',
+                    border: '1px solid var(--border)',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-3 mb-4">
+                    <div
+                      className="flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 transition-transform duration-300 group-hover:scale-110"
+                      style={{
+                        background: 'rgba(16,185,129,0.12)',
+                        color: 'var(--emerald)',
+                      }}
+                    >
+                      <DataIcon icon={useCase.icon} size={20} />
+                    </div>
+                    <span
+                      className="font-mono text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full"
+                      style={{
+                        background: 'rgba(6,182,212,0.1)',
+                        color: 'var(--accent2)',
+                        border: '1px solid rgba(6,182,212,0.24)',
+                      }}
+                    >
+                      {useCase.channel}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="font-syne font-bold mb-2.5 tracking-tight uppercase text-sm md:text-base"
+                    style={{ color: 'var(--white)' }}
+                  >
+                    {useCase.title}
+                  </h3>
+                  <p
+                    className="font-mono text-xs sm:text-sm leading-relaxed mb-4"
+                    style={{ color: 'var(--muted)' }}
+                  >
+                    {useCase.desc}
+                  </p>
+
+                  {Array.isArray(useCase.bullets) && (
+                    <ul className="space-y-2 mb-6 flex-1">
+                      {useCase.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2 font-mono text-xs"
+                          style={{ color: 'var(--text)' }}
+                        >
+                          <FaCheck size={10} aria-hidden="true" style={{ color: 'var(--emerald)', marginTop: 4, flexShrink: 0 }} />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <a
+                    href={wa(useCase.waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center justify-center gap-2 font-syne font-bold text-[11px] tracking-widest uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+                    style={{
+                      background: 'rgba(16,185,129,0.12)',
+                      color: 'var(--emerald)',
+                      border: '1px solid rgba(16,185,129,0.34)',
+                    }}
+                  >
+                    <FaWhatsapp size={14} aria-hidden="true" />
+                    {data.sectionTitles.useCaseCta}
+                  </a>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Strengths Section */}
+      <section className="px-6 md:px-12 py-16 md:py-22">
+        <div className="max-w-6xl mx-auto">
+          <FadeIn>
+            <h2
+              className="font-syne font-black uppercase text-center mb-12 md:mb-14 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(26px,4vw,52px)' }}
             >
               {data.sectionTitles.strengths}
             </h2>
@@ -65,15 +229,20 @@ export default function IaLocalPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {data.strengths.map((strength: { icon: string; title: string; desc: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
+              <FadeIn key={strength.title} delay={0.07 * i}>
                 <div
-                  className="group p-6 md:p-8 rounded-2xl h-full"
+                  className="group interactive-card p-6 md:p-7 rounded-2xl h-full"
                   style={{
-                    background: 'var(--bg)',
+                    background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'rgba(16,185,129,0.12)', color: '#10B981' }}><DataIcon icon={strength.icon} size={24} /></div>
+                  <div
+                    className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl mx-auto mb-4 transition-transform duration-300 group-hover:scale-110"
+                    style={{ background: 'rgba(16,185,129,0.12)', color: 'var(--emerald)' }}
+                  >
+                    <DataIcon icon={strength.icon} size={22} />
+                  </div>
                   <h3
                     className="font-syne font-bold mb-2 tracking-tight uppercase text-sm md:text-base text-center"
                     style={{ color: 'var(--accent)' }}
@@ -93,50 +262,9 @@ export default function IaLocalPage() {
         </div>
       </section>
 
-      {/* Use Cases */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
-        <div className="max-w-6xl mx-auto">
-          <FadeIn>
-            <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
-            >
-              {data.sectionTitles.useCases}
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {data.useCases.map((useCase: { title: string; desc: string }, i: number) => (
-              <FadeIn key={i} delay={0.1 * i}>
-                <div
-                  className="p-6 md:p-8 rounded-2xl"
-                  style={{
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <h3
-                    className="font-syne font-bold mb-3 tracking-tight uppercase text-sm md:text-base"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {useCase.title}
-                  </h3>
-                  <p
-                    className="font-mono text-sm leading-relaxed"
-                    style={{ color: 'var(--muted)' }}
-                  >
-                    {useCase.desc}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* B2B / Pricing Section */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-16 md:py-22"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -146,7 +274,7 @@ export default function IaLocalPage() {
           <FadeIn>
             <h2
               className="font-syne font-black uppercase text-center mb-4 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              style={{ fontSize: 'clamp(26px,4vw,52px)' }}
             >
               {data.b2b.title}
             </h2>
@@ -154,56 +282,57 @@ export default function IaLocalPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="text-center font-mono text-sm mb-12 max-w-2xl mx-auto"
+              className="text-center font-mono text-sm mb-10 max-w-2xl mx-auto"
               style={{ color: 'var(--muted)' }}
             >
               {data.b2b.note}
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.2}>
+          <FadeIn delay={0.18}>
             <div
-              className="p-8 md:p-12 rounded-3xl"
+              className="p-7 md:p-11 rounded-3xl"
               style={{
-                background: 'linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(6,182,212,0.1) 100%)',
-                border: '2px solid #10B981',
+                background: 'linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(6,182,212,0.08) 100%)',
+                border: '1.5px solid rgba(16,185,129,0.55)',
               }}
             >
-              <div className="grid md:grid-cols-2 gap-8">
+              <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
                   <h3
-                    className="font-syne font-bold mb-6 tracking-tight uppercase"
-                    style={{ fontSize: 'clamp(16px,1.5vw,20px)', color: '#10B981' }}
+                    className="font-syne font-bold mb-5 tracking-tight uppercase"
+                    style={{ fontSize: 'clamp(16px,1.5vw,20px)', color: 'var(--emerald)' }}
                   >
                     {data.sectionTitles.b2bSolutions}
                   </h3>
                   <ul className="space-y-3">
-                    {data.b2b.features.map((feature: string, i: number) => (
+                    {data.b2b.features.map((feature: string) => (
                       <li
-                        key={i}
+                        key={feature}
                         className="flex items-start gap-3 font-mono text-sm"
                         style={{ color: 'var(--text)' }}
                       >
-                        <FaCheck size={12} style={{ color: '#10B981', marginTop: 3 }} />
-                        {feature}
+                        <FaCheck size={12} aria-hidden="true" style={{ color: 'var(--emerald)', marginTop: 4, flexShrink: 0 }} />
+                        <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="flex flex-col justify-center">
+                <div className="flex flex-col md:items-end justify-center">
                   <a
-                    href={wa('Hola, vine por el servicio de automatización con agentes de IA (presupuesto)')}
+                    href={wa(data.waQuote || 'Hola, vine por el servicio de automatización con agentes de IA (presupuesto)')}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 px-8 py-4 md:px-10 md:py-5 rounded-full font-syne font-bold text-sm tracking-widest uppercase text-white transition-transform duration-200 hover:-translate-y-1 self-start"
+                    className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-syne font-bold text-xs sm:text-sm tracking-widest uppercase transition-transform duration-200 hover:-translate-y-1 self-start md:self-auto"
                     style={{
                       background: 'linear-gradient(135deg,#10B981,#06B6D4)',
-                      boxShadow: '0 0 40px rgba(16,185,129,0.25)',
+                      color: '#0A0D14',
+                      boxShadow: '0 0 36px rgba(16,185,129,0.25)',
                     }}
                   >
                     {data.sectionTitles.b2bButton}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                       <path d="M7 17L17 7M17 7H7M17 7v10" />
                     </svg>
                   </a>
@@ -215,50 +344,29 @@ export default function IaLocalPage() {
       </section>
 
       {/* How It Works */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-16 md:py-22">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-syne font-black uppercase text-center mb-12 md:mb-14 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(26px,4vw,52px)' }}
             >
               {data.sectionTitles.howItWorks}
             </h2>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {[
-              {
-                step: '1',
-                title: data.sectionTitles.howStep1,
-                desc: data.sectionTitles.howStep1Desc,
-              },
-              {
-                step: '2',
-                title: data.sectionTitles.howStep2,
-                desc: data.sectionTitles.howStep2Desc,
-              },
-              {
-                step: '3',
-                title: data.sectionTitles.howStep3,
-                desc: data.sectionTitles.howStep3Desc,
-              },
-              {
-                step: '4',
-                title: data.sectionTitles.howStep4,
-                desc: data.sectionTitles.howStep4Desc,
-              },
-            ].map((proc, i) => (
-              <FadeIn key={i} delay={0.1 * i}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {processSteps.map((proc, i) => (
+              <FadeIn key={proc.step} delay={0.08 * i}>
                 <div
-                  className="p-6 md:p-8 rounded-2xl"
+                  className="interactive-card p-6 md:p-7 rounded-2xl h-full flex flex-col"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center font-syne font-bold text-lg mb-4 mx-auto"
+                    className="w-12 h-12 rounded-full flex items-center justify-center font-syne font-black text-base mb-4 mx-auto"
                     style={{
                       background: 'linear-gradient(135deg,#10B981,#06B6D4)',
                       color: '#0A0D14',
@@ -287,7 +395,7 @@ export default function IaLocalPage() {
 
       {/* FAQ */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-16 md:py-22"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -296,8 +404,8 @@ export default function IaLocalPage() {
         <div className="max-w-4xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words"
-              style={{ fontSize: 'clamp(28px,4vw,56px)', color: 'var(--white)' }}
+              className="font-syne font-black uppercase text-center mb-12 md:mb-14 tracking-tight break-words"
+              style={{ fontSize: 'clamp(26px,4vw,52px)', color: 'var(--white)' }}
             >
               {data.sectionTitles.faq}
             </h2>
@@ -305,7 +413,7 @@ export default function IaLocalPage() {
 
           <div className="space-y-4">
             {data.faqs.map((faq: { q: string; a: string }, i: number) => (
-              <FadeIn key={i} delay={0.05 * i}>
+              <FadeIn key={faq.q} delay={0.04 * i}>
                 <div
                   className="p-6 rounded-2xl transition-all duration-300"
                   style={{
@@ -355,9 +463,63 @@ export default function IaLocalPage() {
         </div>
       </section>
 
+      {/* Cross-link to AI Apps */}
+      {data.appsBanner && (
+        <section className="px-6 md:px-12 py-12 md:py-14">
+          <div className="max-w-5xl mx-auto">
+            <FadeIn>
+              <div
+                className="interactive-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                style={{
+                  background: 'linear-gradient(135deg, rgba(168,85,247,0.08) 0%, rgba(236,72,153,0.06) 100%)',
+                  border: '1px solid rgba(168,85,247,0.32)',
+                }}
+              >
+                <div className="min-w-0">
+                  <span
+                    className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full mb-3"
+                    style={{
+                      background: 'rgba(168,85,247,0.14)',
+                      color: 'var(--purple)',
+                      border: '1px solid rgba(168,85,247,0.28)',
+                    }}
+                  >
+                    <FaWandMagicSparkles size={11} aria-hidden="true" />
+                    {data.appsBanner.badge}
+                  </span>
+                  <h2
+                    className="font-syne font-bold uppercase tracking-tight mb-1.5"
+                    style={{ fontSize: 'clamp(17px,2vw,24px)', color: 'var(--white)' }}
+                  >
+                    {data.appsBanner.title}
+                  </h2>
+                  <p className="font-mono text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--muted)' }}>
+                    {data.appsBanner.desc}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/ia-apps')}
+                  className="shrink-0 inline-flex items-center gap-2 font-syne font-bold text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
+                  style={{
+                    background: 'linear-gradient(135deg,#A855F7,#EC4899)',
+                    color: '#0A0D14',
+                  }}
+                >
+                  {data.appsBanner.cta}
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </button>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
       {/* Final CTA */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24 text-center"
+        className="px-6 md:px-12 py-16 md:py-22 text-center"
         style={{
           background: 'linear-gradient(135deg, rgba(16,185,129,0.05) 0%, rgba(6,182,212,0.05) 100%)',
           borderTop: '1px solid var(--border)',
@@ -382,7 +544,10 @@ export default function IaLocalPage() {
         </FadeIn>
 
         <FadeIn delay={0.2}>
-          <ContactButton label={data.sectionTitles.ctaButton} href={wa('Hola, vine por el servicio de automatización con agentes de IA')} />
+          <ContactButton
+            label={data.sectionTitles.ctaButton}
+            href={wa(data.waMain || 'Hola, vine por el servicio de automatización con agentes de IA')}
+          />
         </FadeIn>
       </section>
     </main>

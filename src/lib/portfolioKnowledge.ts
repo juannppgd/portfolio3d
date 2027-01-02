@@ -238,24 +238,24 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
   },
   {
     id: 'about',
-    keywords: ['quien', 'juan', 'pablo', 'gutierrez', 'diaz', 'perfil', 'experiencia', 'estudios', 'ingenieria', 'certificados', 'who', 'experience', 'education', 'degree', 'juannppgd', 'biografia'],
-    phrases: ['quien es', 'sobre ti', 'hablame de juan', 'who is', 'tell me about juan', 'formacion academica'],
+    keywords: ['quien', 'juan', 'pablo', 'gutierrez', 'diaz', 'perfil', 'experiencia', 'trabajo', 'trabajos', 'trayectoria', 'carrera', 'performance', 'masivian', '500000', 'estudios', 'ingenieria', 'certificados', 'who', 'experience', 'career', 'background', 'education', 'degree', 'juannppgd', 'biografia'],
+    phrases: ['quien es', 'sobre ti', 'hablame de juan', 'who is', 'tell me about juan', 'formacion academica', 'en que ha trabajado', 'experiencia laboral', 'work history'],
     weight: 1.0,
     es: {
-      text: '**Juan Pablo Gutiérrez Díaz** (`@juannppgd`) es desarrollador web, de apps nativas Kotlin e IA y especialista en marketing digital en **Tunja, Boyacá, Colombia**.\n\n• **6+ años** de experiencia y **85+ proyectos**.\n• **Formación:** Ingeniería de Sistemas y Análisis y Desarrollo de Software (en curso), Desarrollo Publicitario (2025), Programación Web y Apps Móviles (2024).',
+      text: '**Juan Pablo Gutiérrez Díaz** (`@juannppgd`) es desarrollador de software, apps Kotlin, agentes de IA y especialista en marketing digital 360° en **Tunja, Boyacá, Colombia**.\n\n• **6+ años** de experiencia y **85+ proyectos**.\n• **Trayectoria destacada:**\n  1. **Marketing Performance & Automatización CRM** (sector privado, escala LATAM): envíos masivos de email y SMS para bases de hasta **500.000 clientes** con HubSpot y Masivian.\n  2. **Comunicaciones Digitales y Ecosistema Web** (sector público, ciencia, tecnología e innovación): estrategia digital y fortalecimiento del ecosistema web.\n• **Formación:** Ingeniería de Sistemas y Análisis y Desarrollo de Software (en curso), Desarrollo Publicitario (2025), Programación Web y Apps Móviles (2024).',
       actions: [
         { label: 'Ver GitHub', type: 'github' },
         { label: 'Ir al contacto', type: 'contact' },
       ],
-      suggestions: ['¿Qué servicios ofrece?', '¿Qué tecnologías usa?'],
+      suggestions: ['¿Qué servicios ofrece?', '¿Qué agentes de IA implementa?'],
     },
     en: {
-      text: '**Juan Pablo Gutiérrez Díaz** (`@juannppgd`) is a web, native Kotlin, and AI developer plus digital marketing specialist based in **Tunja, Boyacá, Colombia**.\n\n• **6+ years** of experience and **85+ projects**.\n• **Education:** Systems Engineering & Software Analysis (in progress), Advertising Development (2025), Web & Mobile Apps (2024).',
+      text: '**Juan Pablo Gutiérrez Díaz** (`@juannppgd`) is a software, Kotlin apps, and AI agents developer plus 360° digital marketing specialist in **Tunja, Boyacá, Colombia**.\n\n• **6+ years** of experience and **85+ projects**.\n• **Highlighted Experience:**\n  1. **Performance Marketing & CRM Automation** (private sector, LATAM scale): high-volume email & SMS operations across databases of up to **500,000 customers** using HubSpot and Masivian.\n  2. **Digital Communications & Web Ecosystem** (public sector, science, tech & innovation): web architecture and digital communications strategy.\n• **Education:** Systems Engineering & Software Analysis (in progress), Advertising Development (2025), Web & Mobile Apps (2024).',
       actions: [
         { label: 'View GitHub', type: 'github' },
         { label: 'Go to contact', type: 'contact' },
       ],
-      suggestions: ['What services are offered?', 'What tech stack does he use?'],
+      suggestions: ['What services are offered?', 'Which AI agents do you build?'],
     },
   },
   {
@@ -286,20 +286,20 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     phrases: ['que servicios', 'que ofrece', 'what services', 'what do you offer'],
     weight: 1.2,
     es: {
-      text: 'Servicios de **Juan Pablo Gutiérrez**:\n\n• **Software, Web y Apps:** **25% OFF** *(aplica TyC)*.\n• **Marketing Digital 360°:** **35% OFF** *(aplica TyC)*.\n• **10 Apps Android con IA** (pago único).\n• **Agentes de IA** (WhatsApp, web y ecommerce).\n• **Adicionales:** Apoyo académico, Clases 1 a 1 / Excel Avanzado, Venta online, CV ATS (**$19 USD**) y Plantillas Excel (**$7 USD c/u**).',
+      text: 'Servicios destacados de **Juan Pablo Gutiérrez**:\n\n• **Software, Web y Apps:** **25% OFF** *(aplica TyC)*.\n• **Marketing Digital 360°:** **35% OFF** *(aplica TyC)*.\n• **Automatización con Agentes de IA (24/7):** Ventas WhatsApp, soporte, e-commerce, CRM/citas, documentos y sistemas multi-agente.\n• **10 Apps y herramientas con IA** (Android, pago único).\n• **Adicionales:** Apoyo académico, Clases 1 a 1 / Excel Avanzado, Venta online, CV ATS (**$19 USD**) y Plantillas Excel (**$7 USD c/u**).',
       actions: [
+        { label: 'Explorar Agentes de IA', type: 'navigate', page: 'ia-local' },
         { label: 'Ver apps con IA', type: 'navigate', page: 'ia-apps' },
-        { label: 'Ir al contacto', type: 'contact' },
       ],
-      suggestions: ['¿Cuánto cuesta una web o CV?', '¿Qué tecnologías usa?'],
+      suggestions: ['¿Qué agentes de IA implementan?', '¿Cuánto cuesta una web o CV?'],
     },
     en: {
-      text: "Services by **Juan Pablo Gutiérrez**:\n\n• **Software, Web & Apps:** **25% OFF** *(T&C apply)*.\n• **360° Digital Marketing:** **35% OFF** *(T&C apply)*.\n• **10 Android AI Apps** (one-time payment).\n• **AI Agent Automation** (WhatsApp, web & ecommerce).\n• **Extras:** Academic support, 1-on-1 Classes / Advanced Excel, Online sales, ATS CV (**$19 USD**) & Excel Templates (**$7 USD each**).",
+      text: "Flagship services by **Juan Pablo Gutiérrez**:\n\n• **Software, Web & Apps:** **25% OFF** *(T&C apply)*.\n• **360° Digital Marketing:** **35% OFF** *(T&C apply)*.\n• **AI Agent Automation (24/7):** WhatsApp sales, support, e-commerce, CRM/booking, docs & multi-agent systems.\n• **10 Android AI Apps & Tools** (one-time payment).\n• **Extras:** Academic support, 1-on-1 Classes / Advanced Excel, Online sales, ATS CV (**$19 USD**) & Excel Templates (**$7 USD each**).",
       actions: [
+        { label: 'Explore AI Agents', type: 'navigate', page: 'ia-local' },
         { label: 'Explore AI apps', type: 'navigate', page: 'ia-apps' },
-        { label: 'Go to contact', type: 'contact' },
       ],
-      suggestions: ['Website or CV pricing', 'What tech stack does he use?'],
+      suggestions: ['Which AI agents do you build?', 'Website or CV pricing'],
     },
   },
   {
@@ -396,20 +396,20 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     phrases: ['agentes de ia', 'automatizacion con ia', 'chatbot whatsapp', 'ia local', 'ai automation', 'ai agents'],
     weight: 1.45,
     es: {
-      text: '**Automatización con Agentes de IA**\nAgentes para WhatsApp, web y ecommerce con **OpenAI, Claude o Gemini**: atención al cliente, leads, carritos e integraciones CRM.\n\nEvaluación inicial gratuita · Implementación típica de **1 a 3 semanas**.',
+      text: '**Automatización con Agentes de IA (24/7)**\n6 soluciones multi-modelo (**OpenAI, Claude, Gemini**) con RAG sobre tus datos oficiales y escalado humano:\n\n• **Ventas y WhatsApp** · **Soporte 24/7** · **E-commerce**\n• **Agendamiento y CRM** · **Operaciones y Documentos** · **Multi-Agente**\n\nEvaluación inicial gratuita · Implementación típica: **1 a 3 semanas**.',
       actions: [
-        { label: 'Ver Automatización IA', type: 'navigate', page: 'ia-local' },
-        { label: 'Evaluación gratis', type: 'whatsapp', message: 'Hola Juan Pablo, quiero una evaluación de automatización con IA' },
+        { label: 'Explorar Agentes de IA', type: 'navigate', page: 'ia-local' },
+        { label: 'Evaluación gratis', type: 'whatsapp', message: 'Hola Juan Pablo, quiero una evaluación de automatización con agentes de IA' },
       ],
-      suggestions: ['¿Qué apps con IA hay?', '¿Cómo contacto a Juan Pablo?'],
+      suggestions: ['¿Cómo evitan que invente datos?', '¿Qué apps con IA hay?'],
     },
     en: {
-      text: '**AI Agent Automation**\nCustom agents for WhatsApp, web & ecommerce using **OpenAI, Claude, or Gemini**: support, leads, carts, and CRM integrations.\n\nFree assessment · Typical launch in **1–3 weeks**.',
+      text: '**AI Agent Automation (24/7)**\n6 multi-model solutions (**OpenAI, Claude, Gemini**) grounded with RAG on your official docs and human handoff:\n\n• **Sales & WhatsApp** · **24/7 Support** · **E-commerce**\n• **Booking & CRM** · **Operations & Docs** · **Multi-Agent**\n\nFree initial assessment · Typical launch: **1–3 weeks**.',
       actions: [
-        { label: 'View AI Automation', type: 'navigate', page: 'ia-local' },
-        { label: 'Free assessment', type: 'whatsapp', message: 'Hi Juan Pablo, I want a free AI automation assessment' },
+        { label: 'Explore AI Agents', type: 'navigate', page: 'ia-local' },
+        { label: 'Free assessment', type: 'whatsapp', message: 'Hi Juan Pablo, I want a free AI agent automation assessment' },
       ],
-      suggestions: ['See AI apps', 'Contact Juan Pablo'],
+      suggestions: ['How do you prevent hallucinations?', 'See AI apps'],
     },
   },
   {
@@ -462,7 +462,7 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     phrases: ['hoja de vida', 'optimizacion de cv', 'filtros ats', 'cv optimization'],
     weight: 1.5,
     es: {
-      text: '**Optimización de CV ATS — $19 USD** *(antes $84 USD)*\nDiseño profesional, palabras clave estratégicas y formato pensado para filtros ATS y reclutadores.',
+      text: '**Optimización de CV ATS: $19 USD** *(antes $84 USD)*\nDiseño profesional, palabras clave estratégicas y formato pensado para filtros ATS y reclutadores.',
       actions: [
         { label: 'Ver Optimización CV', type: 'navigate', page: 'optimizacion-cv' },
         { label: 'Pedir mi CV ($19 USD)', type: 'whatsapp', message: 'Hola Juan Pablo, quiero optimizar mi CV ($19 USD)' },
@@ -470,7 +470,7 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       suggestions: ['¿Qué métodos de pago acepta?', '¿Cómo contacto a Juan Pablo?'],
     },
     en: {
-      text: '**ATS CV Optimization — $19 USD** *(was $84 USD)*\nClean resume layout, strategic keywords, and ATS-friendly formatting.',
+      text: '**ATS CV Optimization: $19 USD** *(was $84 USD)*\nClean resume layout, strategic keywords, and ATS-friendly formatting.',
       actions: [
         { label: 'View CV Service', type: 'navigate', page: 'optimizacion-cv' },
         { label: 'Order CV ($19 USD)', type: 'whatsapp', message: 'Hi Juan Pablo, I want to optimize my CV ($19 USD)' },
@@ -484,7 +484,7 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     phrases: ['control de gastos', 'rastreo de habitos', 'plantilla excel', 'habit tracker', 'expense control'],
     weight: 1.5,
     es: {
-      text: '**Plantillas Excel — $7 USD / 19.000 COP c/u**\n\n• **Control de Gastos:** Regla 50/30/20, gráficos y **garantía de 7 días**.\n• **Rastreo de Hábitos 2027:** Checkboxes, heatmap anual y rachas.',
+      text: '**Plantillas Excel: $7 USD / 19.000 COP c/u**\n\n• **Control de Gastos:** Regla 50/30/20, gráficos y **garantía de 7 días**.\n• **Rastreo de Hábitos 2027:** Checkboxes, heatmap anual y rachas.',
       actions: [
         { label: 'Plantilla Gastos', type: 'navigate', page: 'plantilla-gastos' },
         { label: 'Plantilla Hábitos', type: 'navigate', page: 'plantilla-habitos' },
@@ -492,7 +492,7 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
       suggestions: ['¿Qué métodos de pago acepta?', 'Clases de Excel Avanzado'],
     },
     en: {
-      text: '**Excel Templates — $7 USD / 19,000 COP each**\n\n• **Expense Control:** 50/30/20 rule, charts & **7-day guarantee**.\n• **Habit Tracker 2027:** Checkboxes, annual heatmap & streaks.',
+      text: '**Excel Templates: $7 USD / 19,000 COP each**\n\n• **Expense Control:** 50/30/20 rule, charts & **7-day guarantee**.\n• **Habit Tracker 2027:** Checkboxes, annual heatmap & streaks.',
       actions: [
         { label: 'Expense Template', type: 'navigate', page: 'plantilla-gastos' },
         { label: 'Habit Template', type: 'navigate', page: 'plantilla-habitos' },
@@ -941,7 +941,7 @@ export function answerPortfolioQuestion(query: string, lang: 'es' | 'en', histor
     const info = directApp[lang]
     return lang === 'en'
       ? {
-          text: `**${directApp.name}** — ${info.tagline}\n\n${info.desc}\n*Ideal for:* ${info.audience}\n*Delivery:* Direct Android APK, one-time payment, personal WhatsApp support.`,
+          text: `**${directApp.name}**: ${info.tagline}\n\n${info.desc}\n*Ideal for:* ${info.audience}\n*Delivery:* Direct Android APK, one-time payment, personal WhatsApp support.`,
           actions: [
             { label: `I'm interested in ${directApp.name}`, type: 'whatsapp', message: `Hi Juan Pablo, I'm interested in the ${directApp.name} app` },
             { label: 'Open AI Apps catalog', type: 'navigate', page: 'ia-apps' },
@@ -950,7 +950,7 @@ export function answerPortfolioQuestion(query: string, lang: 'es' | 'en', histor
           source: 'local',
         }
       : {
-          text: `**${directApp.name}** — ${info.tagline}\n\n${info.desc}\n*Ideal para:* ${info.audience}\n*Entrega:* APK directo para Android, pago único y soporte por WhatsApp.`,
+          text: `**${directApp.name}**: ${info.tagline}\n\n${info.desc}\n*Ideal para:* ${info.audience}\n*Entrega:* APK directo para Android, pago único y soporte por WhatsApp.`,
           actions: [
             { label: `Pedir ${directApp.name}`, type: 'whatsapp', message: `Hola Juan Pablo, estoy interesado en la app ${directApp.name}` },
             { label: 'Ver catálogo Apps', type: 'navigate', page: 'ia-apps' },

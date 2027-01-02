@@ -92,6 +92,13 @@ function PageSEO({ page }: { page: Page }) {
     schemas.push(productSchema(t('seo.plantillaHabitosTitle'), t('seo.plantillaHabitosDesc'), '7', 'USD', meta.path))
   }
 
+  if (page === 'ia-local') {
+    const aiFaqs = t('servicePages.iaLocal.faqs', { returnObjects: true }) as { q: string; a: string }[]
+    if (Array.isArray(aiFaqs) && aiFaqs.length > 0) {
+      schemas.push(faqPageSchema(aiFaqs))
+    }
+  }
+
   if (page === 'ia-apps') {
     const apps = t('servicePages.recompApp.apps.items', { returnObjects: true }) as { name: string; id: string }[]
     schemas.push(
@@ -123,9 +130,10 @@ interface HomePageProps {
   setContactFormData: Dispatch<SetStateAction<ContactFormData>>
   privacyAccepted: boolean
   setPrivacyAccepted: Dispatch<SetStateAction<boolean>>
+  onShareClick: () => void
 }
 
-function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPrivacyAccepted }: HomePageProps) {
+function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPrivacyAccepted, onShareClick }: HomePageProps) {
   const location = useLocation()
 
   useEffect(() => {
@@ -150,6 +158,7 @@ function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPri
           setFormData={setContactFormData}
           privacyAccepted={privacyAccepted}
           setPrivacyAccepted={setPrivacyAccepted}
+          onShareClick={onShareClick}
         />
       </Suspense>
     </main>
@@ -239,6 +248,7 @@ function AppShell() {
               setContactFormData={setContactFormData}
               privacyAccepted={privacyAccepted}
               setPrivacyAccepted={setPrivacyAccepted}
+              onShareClick={() => setShowShareModal(true)}
             />
           }
         />
@@ -259,7 +269,6 @@ function AppShell() {
       </Routes>
       <Suspense fallback={null}>
         <Footer
-          onShareClick={() => setShowShareModal(true)}
           onCookieSettingsClick={openSettings}
           onNavigateSection={scrollToSection}
         />
