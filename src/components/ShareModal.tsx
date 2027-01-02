@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FaFacebook, FaWhatsapp, FaTelegram } from 'react-icons/fa'
 import { SITE_URL } from '../lib/constants'
 import { useDialogFocus } from '../hooks/useDialogFocus'
+import { CornerCrosshairs } from './LunetraUI'
 
 interface ShareModalProps {
   isOpen: boolean
@@ -42,36 +43,41 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('footer.shareAriaLabel')}
-            className="fixed inset-0 z-50 flex items-center justify-center px-4"
-            style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
-            onClick={onClose}
-          >
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('footer.shareAriaLabel')}
+          className="fixed inset-0 z-50 flex items-center justify-center px-4"
+          style={{ background: 'rgba(0,0,0,0.68)', backdropFilter: 'blur(8px)' }}
+          onClick={onClose}
+        >
           <motion.div
             ref={modalRef}
             tabIndex={-1}
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-sm p-6 md:p-8 rounded-3xl outline-none"
-            style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+            className="relative w-full max-w-sm p-6 md:p-8 rounded-[20px] outline-none"
+            style={{
+              background: 'var(--surface)',
+              border: '1px solid var(--border-strong)',
+            }}
             onClick={(e) => e.stopPropagation()}
           >
+            <CornerCrosshairs />
+
             <button
               type="button"
               onClick={onClose}
-              className="absolute top-4 right-4 p-1.5 rounded-lg transition-colors"
+              className="absolute top-4 right-4 p-2 rounded-full transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--white)]"
               style={{ color: 'var(--muted)' }}
               aria-label={t('shareModal.ariaClose')}
             >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
@@ -79,10 +85,14 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
 
             <div className="text-center mb-6">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent2))' }}
+                className="w-11 h-11 rounded-[12px] flex items-center justify-center mx-auto mb-4"
+                style={{
+                  background: 'var(--accent-soft)',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--accent2)',
+                }}
               >
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="18" cy="5" r="3" />
                   <circle cx="6" cy="12" r="3" />
                   <circle cx="18" cy="19" r="3" />
@@ -90,149 +100,99 @@ export default function ShareModal({ isOpen, onClose }: ShareModalProps) {
                   <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
                 </svg>
               </div>
-              <h3 className="font-syne font-black text-xl mb-1" style={{ color: 'var(--text)' }}>
+              <h3 className="font-light text-2xl tracking-[-0.03em] mb-1" style={{ color: 'var(--white)' }}>
                 {t('shareModal.heading')}
-                <span className="gradient-heading">{t('shareModal.headingHighlight')}</span>
+                <span className="gradient-heading font-normal">{t('shareModal.headingHighlight')}</span>
               </h3>
-              <p className="font-mono text-xs" style={{ color: 'var(--muted)' }}>
+              <p className="text-xs font-light" style={{ color: 'var(--muted)' }}>
                 {t('shareModal.subtitle')}
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <motion.a
+              <a
                 href={shareLinks.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
+                className="flex flex-col items-center gap-2 p-4 rounded-[16px] border transition-colors duration-200 hover:border-[var(--accent2)] hover:bg-[var(--accent-soft)]"
                 style={{
-                  border: '1px solid var(--border)',
-                  background: 'rgba(24,119,242,0.08)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#1877F2'
-                  e.currentTarget.style.background = 'rgba(24,119,242,0.16)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)'
-                  e.currentTarget.style.background = 'rgba(24,119,242,0.08)'
+                  borderColor: 'var(--border)',
+                  background: 'var(--bg)',
                 }}
               >
-                <FaFacebook aria-hidden="true" size={24} style={{ color: '#1877F2' }} />
-                <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
+                <FaFacebook aria-hidden="true" size={22} style={{ color: 'var(--accent2)' }} />
+                <span className="text-xs font-medium" style={{ color: 'var(--text)' }}>
                   Facebook
                 </span>
-              </motion.a>
+              </a>
 
-              <motion.a
+              <a
                 href={shareLinks.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
+                className="flex flex-col items-center gap-2 p-4 rounded-[16px] border transition-colors duration-200 hover:border-[var(--accent2)] hover:bg-[var(--accent-soft)]"
                 style={{
-                  border: '1px solid var(--border)',
-                  background: 'rgba(37,211,102,0.08)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#25D366'
-                  e.currentTarget.style.background = 'rgba(37,211,102,0.16)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)'
-                  e.currentTarget.style.background = 'rgba(37,211,102,0.08)'
+                  borderColor: 'var(--border)',
+                  background: 'var(--bg)',
                 }}
               >
-                <FaWhatsapp aria-hidden="true" size={24} style={{ color: '#25D366' }} />
-                <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
+                <FaWhatsapp aria-hidden="true" size={22} style={{ color: 'var(--accent2)' }} />
+                <span className="text-xs font-medium" style={{ color: 'var(--text)' }}>
                   WhatsApp
                 </span>
-              </motion.a>
+              </a>
 
-              <motion.a
+              <a
                 href={shareLinks.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
                 onClick={onClose}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
+                className="flex flex-col items-center gap-2 p-4 rounded-[16px] border transition-colors duration-200 hover:border-[var(--accent2)] hover:bg-[var(--accent-soft)]"
                 style={{
-                  border: '1px solid var(--border)',
-                  background: 'rgba(38,165,228,0.08)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#26A5E4'
-                  e.currentTarget.style.background = 'rgba(38,165,228,0.16)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)'
-                  e.currentTarget.style.background = 'rgba(38,165,228,0.08)'
+                  borderColor: 'var(--border)',
+                  background: 'var(--bg)',
                 }}
               >
-                <FaTelegram aria-hidden="true" size={24} style={{ color: '#26A5E4' }} />
-                <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
+                <FaTelegram aria-hidden="true" size={22} style={{ color: 'var(--accent2)' }} />
+                <span className="text-xs font-medium" style={{ color: 'var(--text)' }}>
                   Telegram
                 </span>
-              </motion.a>
+              </a>
 
-              <motion.button
+              <button
                 type="button"
                 onClick={handleCopy}
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                className="flex flex-col items-center gap-2.5 p-4 rounded-2xl transition-[border-color,background-color,transform] duration-200"
+                className="flex flex-col items-center gap-2 p-4 rounded-[16px] border transition-colors duration-200 hover:border-[var(--accent2)] hover:bg-[var(--accent-soft)]"
                 style={{
-                  border: copied ? '1px solid var(--accent2)' : '1px solid var(--border)',
-                  background: copied ? 'rgba(0,229,195,0.1)' : 'rgba(79,127,255,0.08)',
-                }}
-                onMouseEnter={(e) => {
-                  if (!copied) {
-                    e.currentTarget.style.borderColor = 'var(--accent)'
-                    e.currentTarget.style.background = 'rgba(79,127,255,0.16)'
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!copied) {
-                    e.currentTarget.style.borderColor = 'var(--border)'
-                    e.currentTarget.style.background = 'rgba(79,127,255,0.08)'
-                  }
+                  borderColor: copied ? 'var(--accent2)' : 'var(--border)',
+                  background: copied ? 'var(--accent2-soft)' : 'var(--bg)',
                 }}
               >
                 {copied ? (
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 ) : (
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                   </svg>
                 )}
-                <span className="font-syne font-bold text-[11px] uppercase tracking-tight text-center" style={{ color: 'var(--text)' }}>
+                <span className="text-xs font-medium" style={{ color: 'var(--text)' }}>
                   {copied ? t('shareModal.copied') : t('shareModal.copyLink')}
                 </span>
-              </motion.button>
+              </button>
             </div>
 
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
               onClick={onClose}
-              className="w-full mt-4 px-6 py-3 rounded-full font-syne font-bold text-xs tracking-widest uppercase"
-              style={{
-                background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-                color: 'var(--on-accent)',
-              }}
+              className="lunetra-btn-primary w-full mt-4 px-6 py-3 text-[13px]"
             >
               {t('shareModal.close')}
-            </motion.button>
+            </button>
           </motion.div>
         </motion.div>
       )}

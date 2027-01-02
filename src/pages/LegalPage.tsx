@@ -190,7 +190,7 @@ const POLICIES_EN: Record<LegalKey, PolicyData> = {
       {
         heading: 'Your rights',
         paragraphs: [
-          'Under Colombian Law 1581 of 2012 (and GDPR where applicable), you may request access, correction, update, deletion, limitation, objection, portability, or proof of authorization regarding your personal data. You can withdraw analytics consent anytime via "Manage cookies" in the footer.',
+          'Under Colombian Law 1581 of 2012 (and GDPR where applicable), you may request access, correction, update, deletion, limitation, objection, portability, or proof of authorization regarding your personal data. You can withdraw analytics consent anytime via"Manage cookies" in the footer.',
         ],
       },
       {
@@ -209,15 +209,15 @@ const POLICIES_EN: Record<LegalKey, PolicyData> = {
       {
         heading: 'What this site uses',
         paragraphs: [
-          'This site does not use first-party advertising cookies. Browser localStorage is used strictly for: "theme" (dark/light preference), "i18nextLng" (selected language), and "site-cookie-consent" (analytics consent decision, expiring after 180 days).',
-          'If you opt into analytics, Google Analytics may set measurement cookies such as "_ga" and "_ga_<id>", governed by Google\'s standard expiration settings.',
+          'This site does not use first-party advertising cookies. Browser localStorage is used strictly for:"theme" (dark/light preference),"i18nextLng" (selected language), and"site-cookie-consent" (analytics consent decision, expiring after 180 days).',
+          'If you opt into analytics, Google Analytics may set measurement cookies such as"_ga" and"_ga_<id>", governed by Google\'s standard expiration settings.',
           'No sessionStorage is used. EmailJS loads only when you submit the contact form. Fonts are loaded from Google Fonts, which may receive standard connection metadata such as your IP address.',
         ],
       },
       {
         heading: 'How to update or revoke your choice',
         paragraphs: [
-          'Click "Manage cookies" in the footer of any page to accept or withdraw analytics consent. Revoking stops future Google Analytics loads and clears accessible analytics cookies. Deleting "site-cookie-consent" will prompt the banner again.',
+          'Click"Manage cookies" in the footer of any page to accept or withdraw analytics consent. Revoking stops future Google Analytics loads and clears accessible analytics cookies. Deleting"site-cookie-consent" will prompt the banner again.',
           'Links to social networks, GitHub, and WhatsApp only take you to those external platforms when you click them. No third-party social widgets or iframes are embedded.',
         ],
       },
@@ -308,7 +308,7 @@ export default function LegalPage() {
       <main id="main-content">
         <article className="legal-page mx-auto max-w-4xl px-4 sm:px-6 pb-20 pt-28 sm:pt-32 md:px-12">
           <div className="flex items-start justify-between gap-4 mb-3">
-            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-widest" style={{ color: 'var(--accent2)' }}>
+            <p className="font-light text-[11px] sm:text-xs uppercase tracking-widest" style={{ color: 'var(--accent2)' }}>
               {t('legalNav.updatedPrefix')} {policy.updated}
             </p>
             <Link
@@ -322,16 +322,16 @@ export default function LegalPage() {
               <span aria-hidden="true">×</span>
             </Link>
           </div>
-          <h1 className="font-syne font-black text-2xl sm:text-3xl md:text-5xl mb-10 break-words" style={{ color: 'var(--white)' }}>
+          <h1 className="font-light tracking-[-0.03em] text-2xl sm:text-3xl md:text-5xl mb-10 break-words" style={{ color: 'var(--white)' }}>
             {policy.title}
           </h1>
           {policy.sections.map((section) => (
             <section key={section.heading} className="mb-8">
-              <h2 className="font-syne font-bold text-lg sm:text-xl mb-3" style={{ color: 'var(--white)' }}>
+              <h2 className="font-medium tracking-[-0.01em] text-lg sm:text-xl mb-3" style={{ color: 'var(--white)' }}>
                 {section.heading}
               </h2>
               {section.paragraphs.map((paragraph, index) => (
-                <p key={index} className="font-mono text-sm leading-relaxed mb-3 break-words" style={{ color: 'var(--text)' }}>
+                <p key={index} className="font-light text-sm leading-relaxed mb-3 break-words" style={{ color: 'var(--text)' }}>
                   {paragraph.split('{email}').map((part, partIndex, parts) => (
                     <span key={partIndex}>
                       {part}
@@ -350,7 +350,7 @@ export default function LegalPage() {
             <Link
               to="/"
               state={location.state?.returnToContact ? { scrollTo: 'contacto' } : undefined}
-              className="inline-flex min-h-12 items-center gap-3 rounded-full px-6 py-3 font-syne font-bold text-sm transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center gap-3 rounded-full px-6 py-3 font-medium tracking-[-0.01em] text-sm transition-transform hover:-translate-y-0.5"
               style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
               <span aria-hidden="true">←</span>

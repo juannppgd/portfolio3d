@@ -617,8 +617,8 @@
   },
   "contact": {
     "buttonLabel": "Contact me",
-    "heading": "CONTACT ME\n",
-    "headingHighlight": "FREE CONSULTANCY!",
+    "heading": "Contact Me. ",
+    "headingHighlight": "Free Consultancy!",
     "emailLabel": "EMAIL",
     "emailDesc": "Prefer to contact me directly via email? Click here and I'll get back to you shortly:",
     "socialLabel": "SOCIAL MEDIA",
@@ -675,7 +675,7 @@
     ],
     "credit": "Designed and developed by ",
     "creditName": "Juan Pablo Gutiérrez Díaz",
-    "creditDesc": " in Tunja, Boyacá, Colombia. Specialist in web development, native Kotlin apps, AI automation, and results-driven digital marketing.",
+    "creditDesc": ". Digital solutions in software, apps, AI agents, and 360° marketing built for global clients.",
     "paymentLabel": "Accepted payment methods",
     "legalAriaLabel": "Legal links",
     "privacy": "Privacy",
@@ -843,27 +843,27 @@
       "features": [
         {
           "icon": "robot",
-          "text": "Conversational agents for WhatsApp, web and ecommerce"
+          "text": "Conversational AI for WhatsApp, web and ecommerce"
         },
         {
           "icon": "bolt",
-          "text": "Automated customer service workflows"
+          "text": "Automated customer service and live support flows"
         },
         {
           "icon": "plug",
-          "text": "CRM, database and external API integration"
+          "text": "Direct CRM, database and external API integration"
         },
         {
           "icon": "brain",
-          "text": "Multi-agent and multi-model (OpenAI, Claude, Gemini, etc.)"
+          "text": "Multi-agent setups with OpenAI, Claude and Gemini"
         },
         {
           "icon": "lightbulb",
-          "text": "Assisted copilot flow design"
+          "text": "Smart workflow design with an assisted AI copilot"
         },
         {
           "icon": "chartLine",
-          "text": "Scalable from 10 to millions of messages per month"
+          "text": "Scales from 10 to millions of messages each month"
         }
       ]
     }

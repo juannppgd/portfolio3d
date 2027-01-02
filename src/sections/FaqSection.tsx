@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 import FadeIn from '../components/FadeIn'
+import SpotlightCard from '../components/SpotlightCard'
+import { CornerCrosshairs, StatusDot } from '../components/LunetraUI'
 
 interface ReviewItem {
   author: string
@@ -18,39 +20,33 @@ function AccordionItem({
   isOpen,
   toggle,
   index,
-  isFirst,
 }: {
   q: string
   a: string
   isOpen: boolean
   toggle: () => void
   index: number
-  isFirst: boolean
 }) {
   const answerId = `faq-home-answer-${index}`
   const questionId = `faq-home-q-${index}`
   return (
-    <div
-      style={{
-        borderTop: isFirst ? '1px solid var(--border)' : undefined,
-        borderBottom: '1px solid var(--border)',
-      }}
-      className="last:border-b-0"
-    >
+    <div style={{ borderBottom: '1px solid var(--border)' }}>
       <button
         type="button"
         onClick={toggle}
         aria-expanded={isOpen}
         aria-controls={answerId}
         id={questionId}
-        className="w-full flex items-center justify-between gap-4 py-3.5 sm:py-4 text-left transition-colors duration-200 hover:text-accent"
-        style={{ color: 'var(--text)' }}
+        className="group w-full flex items-start justify-between gap-4 py-4 sm:py-5 text-left transition-colors duration-200 hover:text-[var(--accent2)]"
+        style={{ color: 'var(--white)' }}
       >
-        <span className="font-syne font-bold text-xs sm:text-sm uppercase tracking-tight">{q}</span>
+        <span className="font-medium text-[14px] sm:text-[15px] tracking-[-0.015em] leading-snug min-w-0">
+          {q}
+        </span>
         <span
           aria-hidden="true"
-          className="font-mono text-lg flex-shrink-0 transition-transform duration-300"
-          style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)', color: 'var(--accent)' }}
+          className="font-light text-xl leading-none flex-shrink-0 mt-0.5 transition-transform duration-300"
+          style={{ transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)', color: 'var(--accent2)' }}
         >
           +
         </span>
@@ -67,7 +63,7 @@ function AccordionItem({
         }}
       >
         <div className="overflow-hidden">
-          <p className="font-mono font-light leading-relaxed pb-4 text-xs sm:text-sm" style={{ color: 'var(--muted)' }}>
+          <p className="font-light leading-relaxed pb-5 text-[13px] sm:text-[13.5px]" style={{ color: 'var(--muted)' }}>
             {a}
           </p>
         </div>
@@ -104,40 +100,31 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="px-4 min-[320px]:px-6 md:px-12 pt-10 md:pt-12 pb-16 md:pb-20 relative z-30"
+      className="relative px-4 min-[320px]:px-6 md:px-12 py-12 md:py-16 z-30 overflow-x-clip"
       style={{
         background: 'var(--surface)',
-        borderRadius: '40px 40px 0 0',
-        marginTop: -40,
         borderTop: '1px solid var(--border)',
         scrollMarginTop: '64px',
       }}
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-y-10 lg:gap-x-10 items-start">
-          {/* Left Column: FAQ Header + Accordion */}
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] gap-y-14 lg:gap-x-14 items-start">
+          {/* Left Column: Open Swiss Hairline FAQ List (no outer box!) */}
           <div className="min-w-0">
-            <FadeIn className="pb-4 lg:pb-5">
+            <FadeIn className="pb-6 lg:pb-7">
               <h2
-                className="font-syne font-black uppercase leading-none tracking-tight mb-2.5"
-                style={{ fontSize: 'clamp(30px,3.8vw,56px)', color: 'var(--white)' }}
+                className="font-light leading-[0.98] tracking-[-0.04em] mb-3 gradient-heading-mono"
+                style={{ fontSize: 'clamp(28px, 3.6vw, 46px)' }}
               >
                 {t('faq.heading')}
               </h2>
-              <p className="font-mono text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--muted)', maxWidth: 460 }}>
+              <p className="font-light text-[13.5px] sm:text-[14.5px] leading-relaxed" style={{ color: 'var(--muted)', maxWidth: 460 }}>
                 {t('faq.subtitle')}
               </p>
             </FadeIn>
 
             <FadeIn y={20}>
-              <div
-                id="faq-accordion-list"
-                className="rounded-[24px] px-5 sm:px-6 py-2"
-                style={{
-                  background: 'var(--bg)',
-                  border: '1px solid var(--border)',
-                }}
-              >
+              <div id="faq-accordion-list" style={{ borderTop: '1px solid var(--border)' }}>
                 {faqItems.map((item, i) => (
                   <AccordionItem
                     key={i}
@@ -146,23 +133,22 @@ export default function FaqSection() {
                     isOpen={openIndex === i}
                     toggle={() => setOpenIndex(openIndex === i ? null : i)}
                     index={i}
-                    isFirst={false}
                   />
                 ))}
               </div>
             </FadeIn>
           </div>
 
-          {/* Right Column: Reviews Header + Carousel */}
+          {/* Right Column: Elevated Spotlight Quote Stage */}
           <div className="min-w-0">
-            <FadeIn delay={0.05} className="pb-4 lg:pb-5">
+            <FadeIn delay={0.05} className="pb-6 lg:pb-7">
               <h3
-                className="font-syne font-black uppercase leading-none tracking-tight mb-2.5"
-                style={{ fontSize: 'clamp(30px,3.8vw,56px)', color: 'var(--white)' }}
+                className="font-light leading-[0.98] tracking-[-0.04em] mb-3 gradient-heading-mono"
+                style={{ fontSize: 'clamp(28px, 3.6vw, 46px)' }}
               >
                 {t('faq.reviewsHeading')}
               </h3>
-              <p className="font-mono text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--muted)', maxWidth: 500 }}>
+              <p className="font-light text-[13.5px] sm:text-[14.5px] leading-relaxed" style={{ color: 'var(--muted)', maxWidth: 500 }}>
                 {t('faq.reviewsSubtitle')}
               </p>
             </FadeIn>
@@ -175,75 +161,77 @@ export default function FaqSection() {
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
             >
-              <article
-                id="faq-review-slide"
-                aria-live="polite"
-                aria-atomic="true"
-                className="relative overflow-hidden rounded-[24px] border p-5 sm:p-6"
-                style={{
-                  background: 'var(--bg)',
-                  borderColor: 'var(--border)',
-                  boxShadow: '0 20px 60px rgba(8,10,15,0.12)',
-                }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-8 top-0 h-px"
-                  style={{ background: 'linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent)' }}
-                />
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeReviewIndex}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.22 }}
+              <div className="relative">
+                <CornerCrosshairs className="hidden sm:block z-20" />
+                <SpotlightCard
+                  id="faq-review-slide"
+                  className="rounded-[24px] p-6 sm:p-8"
+                  style={{
+                    background: 'var(--bg)',
+                    border: '1px solid var(--border)',
+                  }}
+                >
+                  {/* Subtle architectural quotation watermark */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -top-2 right-5 font-light leading-none"
+                    style={{ fontSize: '120px', color: 'var(--accent2)', opacity: 0.08 }}
                   >
-                    <div className="mb-3">
-                      <span
-                        className="inline-flex rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-widest"
-                        style={{ color: 'var(--accent2)', borderColor: 'rgba(0,229,195,0.28)', background: 'rgba(0,229,195,0.06)' }}
+                    “
+                  </span>
+
+                  <div aria-live="polite" aria-atomic="true" className="relative z-10">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeReviewIndex}
+                        initial={{ opacity: 0, x: 14 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -14 }}
+                        transition={{ duration: 0.24 }}
                       >
-                        {activeReview.service}
-                      </span>
-                    </div>
-
-                    <blockquote
-                      className="font-syne text-sm sm:text-[15px] lg:text-base font-medium leading-relaxed break-words"
-                      style={{ color: 'var(--text)' }}
-                    >
-                      “{activeReview.quote}”
-                    </blockquote>
-
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3.5" style={{ borderColor: 'var(--border)' }}>
-                      <div className="min-w-0">
-                        <div className="font-syne font-bold text-sm truncate" style={{ color: 'var(--white)' }}>
-                          {activeReview.author}
+                        <div className="mb-5">
+                          <span
+                            className="lunetra-pill inline-flex items-center gap-2 px-3 py-1 text-[11px] font-normal"
+                            style={{ color: 'var(--text)' }}
+                          >
+                            <StatusDot size={5} />
+                            {activeReview.service}
+                          </span>
                         </div>
-                        <div className="font-mono text-[11px] truncate" style={{ color: 'var(--muted)' }}>
-                          {activeReview.role}
+
+                        <blockquote
+                          className="text-[16px] sm:text-[18px] lg:text-[19.5px] font-light leading-[1.6] tracking-[-0.015em] break-words min-h-[104px]"
+                          style={{ color: 'var(--white)' }}
+                        >
+                          “{activeReview.quote}”
+                        </blockquote>
+
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4" style={{ borderColor: 'var(--border)' }}>
+                          <div className="min-w-0">
+                            <div className="font-medium text-sm tracking-[-0.01em] truncate" style={{ color: 'var(--white)' }}>
+                              {activeReview.author}
+                            </div>
+                            <div className="text-[12px] font-light truncate" style={{ color: 'var(--muted)' }}>
+                              {activeReview.role}
+                            </div>
+                          </div>
                         </div>
-                      </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </SpotlightCard>
+              </div>
 
-                      <span className="font-mono text-[11px] tabular-nums shrink-0" style={{ color: 'var(--muted)' }}>
-                        {t('faq.reviewCount', { current: activeReviewIndex + 1, total: reviewItems.length })}
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </article>
-
-              <div className="mt-3 flex items-center justify-between gap-1.5 flex-nowrap">
+              <div className="mt-4 flex items-center justify-between gap-1.5 flex-nowrap">
                 <button
                   type="button"
                   onClick={() => changeReview(-1)}
                   aria-label={t('faq.previousReview')}
                   aria-controls="faq-review-slide"
-                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
-                  style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-[var(--accent2)] hover:text-[var(--white)]"
+                  style={{ color: 'var(--muted)', borderColor: 'var(--border)', background: 'var(--bg)' }}
                 >
-                  <FiChevronLeft aria-hidden="true" size={18} />
+                  <FiChevronLeft aria-hidden="true" size={17} />
                 </button>
 
                 <div
@@ -263,8 +251,9 @@ export default function FaqSection() {
                       <span
                         className="h-1.5 rounded-full transition-all"
                         style={{
-                          width: index === activeReviewIndex ? 16 : 6,
-                          background: index === activeReviewIndex ? 'var(--accent)' : 'var(--border)',
+                          width: index === activeReviewIndex ? 18 : 6,
+                          background: index === activeReviewIndex ? 'var(--accent2)' : 'var(--border-strong)',
+                          boxShadow: index === activeReviewIndex ? '0 0 8px var(--accent2)' : 'none',
                         }}
                       />
                     </button>
@@ -276,10 +265,10 @@ export default function FaqSection() {
                   onClick={() => changeReview(1)}
                   aria-label={t('faq.nextReview')}
                   aria-controls="faq-review-slide"
-                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-accent hover:text-accent"
-                  style={{ color: 'var(--text)', borderColor: 'var(--border)' }}
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-[var(--accent2)] hover:text-[var(--white)]"
+                  style={{ color: 'var(--muted)', borderColor: 'var(--border)', background: 'var(--bg)' }}
                 >
-                  <FiChevronRight aria-hidden="true" size={18} />
+                  <FiChevronRight aria-hidden="true" size={17} />
                 </button>
               </div>
             </div>

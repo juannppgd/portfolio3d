@@ -244,27 +244,27 @@
       "features": [
         {
           "icon": "robot",
-          "text": "Agentes conversacionales para WhatsApp, web y ecommerce"
+          "text": "Agentes IA activos para WhatsApp, web y ecommerce"
         },
         {
           "icon": "bolt",
-          "text": "Flujos automatizados de atención al cliente"
+          "text": "Flujos automatizados de atención y soporte activo"
         },
         {
           "icon": "plug",
-          "text": "Integración con CRM, bases de datos y APIs externas"
+          "text": "Integración directa con CRM, bases de datos y API"
         },
         {
           "icon": "brain",
-          "text": "Multi-agente y multi-modelo (OpenAI, Claude, Gemini, etc.)"
+          "text": "Multi-agente con OpenAI, Claude, Gemini y locales"
         },
         {
           "icon": "lightbulb",
-          "text": "Diseño de flujos con copiloto asistido"
+          "text": "Diseño ágil de flujos con un copiloto inteligente"
         },
         {
           "icon": "chartLine",
-          "text": "Escalable de 10 a millones de mensajes al mes"
+          "text": "Escalable desde 10 hasta millones de mensajes/mes"
         }
       ]
     }
@@ -710,8 +710,8 @@
   },
   "contact": {
     "buttonLabel": "Contáctame",
-    "heading": "CONTÁCTAME\n",
-    "headingHighlight": "¡ASESORÍA GRATIS!",
+    "heading": "Contáctame. ",
+    "headingHighlight": "¡Asesoría gratis!",
     "emailLabel": "EMAIL",
     "emailDesc": "¿Prefieres contactarme directamente por tu correo? Haz click aquí te responderé en breve:",
     "socialLabel": "REDES SOCIALES",
@@ -747,7 +747,7 @@
     "subtitle": "Sígueme en mis redes sociales para contenido sobre desarrollo web, marketing digital y mucho más.",
     "credit": "Diseñado y desarrollado por ",
     "creditName": "Juan Pablo Gutiérrez Díaz",
-    "creditDesc": " en Tunja, Boyacá, Colombia. Especialista en desarrollo web, apps nativas con Kotlin, automatización con IA y marketing digital orientados a resultados.",
+    "creditDesc": ". Soluciones digitales en software, apps, agentes de IA y marketing 360° para clientes globales.",
     "paymentLabel": "Métodos de pago aceptados",
     "shareLabel": "Compartir web",
     "socialAriaLabel": "Abrir perfil de {{name}} de Juan Pablo",

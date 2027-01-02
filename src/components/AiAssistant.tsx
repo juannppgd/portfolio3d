@@ -54,8 +54,8 @@ function renderInline(line: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="px-1 py-0.5 rounded text-[11px]"
-          style={{ background: 'rgba(79,127,255,0.14)', color: 'var(--accent2)' }}
+          className="px-1.5 py-0.5 rounded text-[11px] font-mono"
+          style={{ background: 'var(--accent-soft)', color: 'var(--accent2)' }}
         >
           {part.slice(1, -1)}
         </code>
@@ -292,20 +292,21 @@ export default function AiAssistant({
         animate="animate"
         exit="exit"
         onClick={() => setIsOpen(true)}
-        className={`${isOpen ? 'pointer-events-none opacity-0' : ''} fixed bottom-3 right-3 min-[320px]:bottom-4 min-[320px]:right-4 md:bottom-6 md:right-6 z-50 flex items-center justify-center w-10 h-10 min-[320px]:w-12 min-[320px]:h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl transition-transform hover:scale-105 active:scale-95`}
+        className={`${isOpen ? 'pointer-events-none opacity-0' : ''} fixed bottom-3 right-3 min-[320px]:bottom-4 min-[320px]:right-4 md:bottom-6 md:right-6 z-50 flex items-center justify-center w-11 h-11 min-[320px]:w-12 min-[320px]:h-12 sm:w-14 sm:h-14 rounded-full transition-all duration-200 hover:scale-105 active:scale-95`}
         style={{
-          background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-          color: 'var(--on-accent)',
-          boxShadow: '0 10px 30px rgba(79,127,255,0.35)',
+          background: 'var(--surface)',
+          color: 'var(--accent2)',
+          border: '1px solid var(--border-strong)',
+          boxShadow: '0 12px 32px rgba(0,0,0,0.42), 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent)',
         }}
         aria-label={t('aiChat.ariaOpen')}
         aria-hidden={isOpen}
         tabIndex={isOpen ? -1 : undefined}
       >
-        <FaWandMagicSparkles size={20} aria-hidden="true" />
+        <FaWandMagicSparkles size={19} aria-hidden="true" />
         <span
-          className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border-2 animate-pulse"
-          style={{ background: '#10B981', borderColor: 'var(--bg)' }}
+          className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 animate-pulse"
+          style={{ background: 'var(--accent2)', borderColor: 'var(--bg)', boxShadow: '0 0 8px var(--accent2)' }}
         />
       </motion.button>
 
@@ -327,8 +328,13 @@ export default function AiAssistant({
               animate="visible"
               exit="exit"
               transition={{ type: 'spring', damping: 28, stiffness: 320 }}
-              className="fixed inset-0 min-[320px]:inset-x-0 min-[320px]:top-auto min-[320px]:bottom-0 md:bottom-6 md:right-6 md:left-auto w-full md:w-[420px] md:max-w-[calc(100vw-3rem)] h-[100dvh] min-[320px]:h-[88dvh] md:h-[620px] md:max-h-[84vh] z-50 flex flex-col overflow-hidden rounded-none min-[320px]:rounded-t-3xl md:rounded-2xl shadow-2xl"
-              style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+              className="fixed inset-0 min-[320px]:inset-x-0 min-[320px]:top-auto min-[320px]:bottom-0 md:bottom-6 md:right-6 md:left-auto w-full md:w-[420px] md:max-w-[calc(100vw-3rem)] h-[100dvh] min-[320px]:h-[88dvh] md:h-[620px] md:max-h-[84vh] z-50 flex flex-col overflow-hidden rounded-none min-[320px]:rounded-t-[24px] md:rounded-[20px] shadow-2xl"
+              style={{
+                background: 'var(--surface)',
+                border: '1px solid var(--border-strong)',
+                backdropFilter: 'blur(20px)',
+                WebkitBackdropFilter: 'blur(20px)',
+              }}
               role="dialog"
               aria-modal="true"
               aria-label={t('aiChat.title')}
@@ -341,18 +347,22 @@ export default function AiAssistant({
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className="w-8 h-8 min-[320px]:w-10 min-[320px]:h-10 rounded-full flex items-center justify-center shrink-0"
-                    style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent2))', color: 'var(--on-accent)' }}
+                    className="w-9 h-9 min-[320px]:w-10 min-[320px]:h-10 rounded-full flex items-center justify-center shrink-0"
+                    style={{
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border-strong)',
+                      color: 'var(--accent2)',
+                    }}
                   >
                     <FaWandMagicSparkles size={15} aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-syne font-bold text-xs min-[320px]:text-sm truncate" style={{ color: 'var(--white)' }}>
+                    <div className="font-medium text-xs min-[320px]:text-sm tracking-[-0.01em] truncate" style={{ color: 'var(--white)' }}>
                       {t('aiChat.title')}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#10B981' }} />
-                      <span className="font-mono text-[10px] truncate" style={{ color: 'var(--accent2)' }}>
+                      <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--accent2)', boxShadow: '0 0 8px var(--accent2)' }} />
+                      <span className="text-[11px] font-light truncate" style={{ color: 'var(--muted)' }}>
                         {activeSource === 'gemini' && AI_CHAT_ENDPOINT ? t('aiChat.statusCloud') : t('aiChat.status')}
                       </span>
                     </div>
@@ -405,11 +415,11 @@ export default function AiAssistant({
                     className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     <div
-                      className="max-w-[92%] sm:max-w-[86%] px-3.5 py-2.5 rounded-2xl font-mono"
+                      className="max-w-[92%] sm:max-w-[86%] px-3.5 py-2.5 rounded-[16px]"
                       style={
                         msg.role === 'user'
                           ? {
-                              background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                              background: 'var(--white)',
                               color: 'var(--on-accent)',
                               borderBottomRightRadius: '6px',
                             }
@@ -422,7 +432,7 @@ export default function AiAssistant({
                       }
                     >
                       {msg.role === 'user' ? (
-                        <p className="text-[13px] leading-relaxed break-words">{msg.content}</p>
+                        <p className="text-[13px] font-medium leading-relaxed break-words">{msg.content}</p>
                       ) : (
                         <FormattedMessage content={msg.content} />
                       )}
@@ -434,11 +444,11 @@ export default function AiAssistant({
                               key={`${msg.id}-act-${idx}`}
                               type="button"
                               onClick={() => handleAction(action)}
-                              className="px-2.5 py-1.5 rounded-lg font-syne font-bold text-[10px] uppercase tracking-wider transition-[transform,background-color,border-color] hover:-translate-y-0.5"
+                              className="px-3 py-1.5 rounded-full font-medium text-[11px] tracking-[-0.01em] transition-[transform,background-color,border-color] hover:-translate-y-0.5 hover:border-[var(--accent2)]"
                               style={{
-                                background: 'rgba(79,127,255,0.14)',
-                                color: 'var(--accent)',
-                                border: '1px solid rgba(79,127,255,0.38)',
+                                background: 'var(--accent-soft)',
+                                color: 'var(--accent2)',
+                                border: '1px solid var(--border-strong)',
                               }}
                             >
                               {action.label}
@@ -456,7 +466,7 @@ export default function AiAssistant({
                             type="button"
                             disabled={isLoading}
                             onClick={() => void sendMessage(suggestion)}
-                            className="px-2.5 py-1 rounded-full font-mono text-[10px] text-left transition-colors disabled:opacity-40"
+                            className="px-3 py-1.5 rounded-full text-[11px] font-light text-left transition-colors disabled:opacity-40"
                             style={{
                               border: '1px solid var(--border)',
                               background: 'var(--surface)',
@@ -464,7 +474,7 @@ export default function AiAssistant({
                             }}
                             onMouseEnter={(e) => {
                               e.currentTarget.style.borderColor = 'var(--accent2)'
-                              e.currentTarget.style.color = 'var(--accent2)'
+                              e.currentTarget.style.color = 'var(--white)'
                             }}
                             onMouseLeave={(e) => {
                               e.currentTarget.style.borderColor = 'var(--border)'
@@ -490,7 +500,7 @@ export default function AiAssistant({
                       className="px-3.5 py-2.5 rounded-2xl flex items-center gap-2"
                       style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
                     >
-                      <span className="font-mono text-xs" style={{ color: 'var(--muted)' }}>{t('aiChat.typing')}</span>
+                      <span className="text-xs font-light" style={{ color: 'var(--muted)' }}>{t('aiChat.typing')}</span>
                       <span className="w-1.5 h-1.5 rounded-full animate-bounce" style={{ background: 'var(--accent2)', animationDelay: '0ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full animate-bounce" style={{ background: 'var(--accent2)', animationDelay: '150ms' }} />
                       <span className="w-1.5 h-1.5 rounded-full animate-bounce" style={{ background: 'var(--accent2)', animationDelay: '300ms' }} />
@@ -517,7 +527,7 @@ export default function AiAssistant({
                     placeholder={t('aiChat.placeholder')}
                     aria-busy={isLoading}
                     aria-label={t('aiChat.placeholder')}
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-full font-mono text-xs outline-none transition-colors"
+                    className="flex-1 min-w-0 px-4 py-2.5 rounded-full text-[13px] font-light outline-none transition-colors focus:border-[var(--accent2)]"
                     style={{
                       background: 'var(--bg)',
                       border: '1px solid var(--border)',
@@ -530,14 +540,14 @@ export default function AiAssistant({
                     aria-label={t('aiChat.ariaSend')}
                     className="flex items-center justify-center w-10 h-10 rounded-full shrink-0 transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      background: 'var(--white)',
                       color: 'var(--on-accent)',
                     }}
                   >
-                    <FaPaperPlane size={14} aria-hidden="true" />
+                    <FaPaperPlane size={13} aria-hidden="true" />
                   </button>
                 </div>
-                <p className="font-mono text-[9px] text-center mt-1.5 truncate" style={{ color: 'var(--muted)' }}>
+                <p className="text-[10px] font-light text-center mt-1.5 truncate" style={{ color: 'var(--muted)' }}>
                   {t('aiChat.privacyNote')}
                 </p>
               </form>

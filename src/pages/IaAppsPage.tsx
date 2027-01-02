@@ -5,6 +5,8 @@ import { FaWhatsapp } from 'react-icons/fa'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
+import SpotlightCard from '../components/SpotlightCard'
+import { CornerCrosshairs } from '../components/LunetraUI'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../context/ThemeContext'
 import { wa } from '../lib/whatsapp'
@@ -105,24 +107,24 @@ export default function IaAppsPage() {
   return (
     <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-28 md:pt-32 pb-10 md:pb-14 overflow-hidden">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-28 pb-10 md:pb-12 overflow-hidden">
         <div
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse,rgba(79,127,255,0.08) 0%,transparent 70%)' }}
+          style={{ background: 'var(--wash-top)' }}
         />
         <div
           className="pointer-events-none absolute -bottom-20 -right-24 w-[420px] h-[420px] rounded-full"
-          style={{ background: 'radial-gradient(circle,rgba(168,85,247,0.07) 0%,transparent 70%)' }}
+          style={{ background: 'var(--wash-top)' }}
         />
 
         <div className="w-full max-w-5xl mx-auto text-center relative z-10">
           <FadeIn>
             <span
-              className="inline-flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase px-4 py-2 rounded-full mb-5"
+              className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[-0.01em] px-4 py-2 rounded-full mb-5"
               style={{
-                background: 'rgba(168,85,247,0.12)',
-                color: 'var(--purple)',
-                border: '1px solid rgba(168,85,247,0.25)',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent2)',
+                border: '1px solid var(--border-strong)',
               }}
             >
               <FaWandMagicSparkles size={13} />
@@ -132,8 +134,8 @@ export default function IaAppsPage() {
 
           <FadeIn delay={0.05}>
             <h1
-              className="font-syne font-black uppercase leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
-              style={{ fontSize: 'clamp(28px,4.5vw,60px)' }}
+              className="font-light tracking-[-0.035em] leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
+              style={{ fontSize: 'clamp(28px,4.2vw,54px)' }}
             >
               {data.hero.title}
             </h1>
@@ -141,7 +143,7 @@ export default function IaAppsPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="font-mono text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
+              className="font-light text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
               style={{ color: 'var(--muted)' }}
             >
               {data.hero.subtitle}
@@ -159,7 +161,7 @@ export default function IaAppsPage() {
                   {i > 0 && <span className="hidden sm:block h-10 w-px" style={{ background: 'var(--border)' }} />}
                   <div className="text-center">
                     <div
-                      className="font-syne font-black gradient-heading"
+                      className="font-light tracking-[-0.03em] gradient-heading"
                       style={{ fontSize: 'clamp(24px,3vw,36px)' }}
                     >
                       {s.value}
@@ -179,40 +181,42 @@ export default function IaAppsPage() {
       </section>
 
       {/* Featured App: Recomp */}
-      <section className="px-6 md:px-12 py-10 md:py-14">
+      <section className="px-6 md:px-12 py-8 md:py-12">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
-            <div
-              className="relative overflow-hidden p-6 md:p-10"
-              style={{
-                border: '1px solid var(--border)',
-                borderRadius: 32,
-                background: 'linear-gradient(135deg, rgba(79,127,255,0.08) 0%, rgba(0,229,195,0.05) 50%, rgba(168,85,247,0.06) 100%)',
-              }}
-            >
-              <div
-                className="pointer-events-none absolute -top-28 -right-28 w-96 h-96 rounded-full"
-                style={{ background: 'radial-gradient(circle, rgba(79,127,255,0.1) 0%, rgba(0,229,195,0.06) 50%, transparent 70%)' }}
-              />
+            <div className="relative">
+              <CornerCrosshairs className="hidden sm:block z-20" />
+              <SpotlightCard
+                className="rounded-[24px] p-6 md:p-10"
+                style={{
+                  border: '1px solid var(--border-strong)',
+                  background: 'var(--surface)',
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-28 -right-28 w-96 h-96 rounded-full"
+                  style={{ background: 'radial-gradient(circle, rgba(70,134,183,0.18) 0%, rgba(136,193,237,0.08) 50%, transparent 70%)' }}
+                />
 
               <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-center">
                 <div className="min-w-0">
                   <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="flex items-center justify-center w-12 h-12 rounded-2xl shrink-0"
+                      className="flex items-center justify-center w-12 h-12 rounded-[16px] shrink-0"
                       style={{
-                        background: 'linear-gradient(135deg, rgba(79,127,255,0.15), rgba(0,229,195,0.12))',
+                        background: 'var(--accent-soft)',
                         color: 'var(--accent)',
                       }}
                     >
                       <DataIcon icon="dumbbell" size={22} />
                     </div>
                     <span
-                      className="inline-flex items-center font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full"
+                      className="inline-flex items-center text-[11px] font-medium tracking-[-0.01em] px-3 py-1 rounded-full"
                       style={{
-                        background: 'rgba(0,229,195,0.12)',
+                        background: 'var(--accent-soft)',
                         color: 'var(--accent2)',
-                        border: '1px solid rgba(0,229,195,0.25)',
+                        border: '1px solid var(--border-strong)',
                       }}
                     >
                       {data.featured.badge}
@@ -220,19 +224,19 @@ export default function IaAppsPage() {
                   </div>
 
                   <h2
-                    className="font-syne font-black uppercase tracking-tight gradient-heading mb-2"
+                    className="font-light tracking-[-0.035em] tracking-tight gradient-heading mb-2"
                     style={{ fontSize: 'clamp(26px,3vw,44px)' }}
                   >
                     {data.featured.title}
                   </h2>
                   <p
-                    className="font-mono text-xs tracking-wide mb-3"
+                    className="font-light text-xs tracking-wide mb-3"
                     style={{ color: 'var(--accent2)' }}
                   >
                     {data.featured.subtitle}
                   </p>
                   <p
-                    className="font-mono font-light leading-relaxed mb-6 text-sm max-w-xl"
+                    className="font-light leading-relaxed mb-6 text-sm max-w-xl"
                     style={{ color: 'var(--muted)' }}
                   >
                     {data.featured.description}
@@ -243,7 +247,7 @@ export default function IaAppsPage() {
                       <li key={j} className="flex items-center gap-2.5 font-mono text-xs" style={{ color: 'var(--text)' }}>
                         <span
                           className="flex items-center justify-center w-6 h-6 rounded-lg shrink-0"
-                          style={{ background: 'rgba(79,127,255,0.12)', color: 'var(--accent)' }}
+                          style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
                         >
                           <FaWandMagicSparkles size={11} />
                         </span>
@@ -256,11 +260,10 @@ export default function IaAppsPage() {
                     href={interestedHref(data.featured.title)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 font-syne font-bold text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-3 font-medium tracking-[-0.01em] text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5"
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      background: 'var(--white)',
                       color: 'var(--on-accent)',
-                      boxShadow: '0 0 30px rgba(79,127,255,0.25)',
                     }}
                   >
                     <FaWhatsapp size={16} />
@@ -363,7 +366,7 @@ export default function IaAppsPage() {
                       />
                     ))}
                     <span
-                      className="font-mono text-[10px] tracking-widest uppercase ml-2"
+                      className="text-[11px] font-medium tracking-[-0.01em] ml-2"
                       style={{ color: 'var(--muted)' }}
                     >
                       {current + 1} / {total}
@@ -371,13 +374,14 @@ export default function IaAppsPage() {
                   </div>
 
                   <span
-                    className="font-mono text-[10px] tracking-widest uppercase mt-3 text-center"
+                    className="text-[11px] font-medium tracking-[-0.01em] mt-3 text-center"
                     style={{ color: 'var(--muted)' }}
                   >
                     {data.featured.gallery.hint}
                   </span>
                 </div>
               </div>
+              </SpotlightCard>
             </div>
           </FadeIn>
         </div>
@@ -385,7 +389,7 @@ export default function IaAppsPage() {
 
       {/* All Apps Catalog */}
       <section
-        className="px-6 md:px-12 py-12 md:py-16"
+        className="px-6 md:px-12 py-10 md:py-14"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -395,8 +399,8 @@ export default function IaAppsPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-4 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-4 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.apps.title}
             </h2>
@@ -404,7 +408,7 @@ export default function IaAppsPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="text-center font-mono text-sm mb-10"
+              className="text-center font-light text-sm mb-10"
               style={{ color: 'var(--muted)', maxWidth: '640px', marginLeft: 'auto', marginRight: 'auto' }}
             >
               {data.apps.subtitle}
@@ -416,12 +420,12 @@ export default function IaAppsPage() {
               <FadeIn key={app.id} delay={0.06 * i}>
                 <div
                   id={`app-${app.id}`}
-                  className="group p-6 h-full flex flex-col rounded-2xl transition-all duration-300 hover:-translate-y-1"
+                  className="group p-6 h-full flex flex-col rounded-[16px] transition-all duration-300 hover:-translate-y-1"
                   style={{
                     background: app.highlight
-                      ? 'linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, #3B82F6, #22D3EE, #A855F7) border-box'
+                      ? 'var(--bg)'
                       : 'var(--bg)',
-                    border: app.highlight ? '1.5px solid transparent' : '1px solid var(--border)',
+                    border: app.highlight ? '1px solid var(--border-strong)' : '1px solid var(--border)',
                     scrollMarginTop: 110,
                   }}
                   onMouseEnter={(e) => {
@@ -435,20 +439,20 @@ export default function IaAppsPage() {
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div
-                      className="flex items-center justify-center w-11 h-11 rounded-2xl shrink-0 transition-transform duration-300 group-hover:scale-110"
+                      className="flex items-center justify-center w-11 h-11 rounded-[16px] shrink-0 transition-transform duration-300 group-hover:scale-110"
                       style={{ background: `${app.color}1F`, color: appTextColor(app.color, isDark) }}
                     >
                       <DataIcon icon={app.icon} size={20} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <h3
-                        className="font-syne font-bold uppercase tracking-tight truncate"
+                        className="font-medium tracking-[-0.015em] tracking-tight truncate"
                         style={{ fontSize: 'clamp(14px,1.3vw,16px)', color: 'var(--white)' }}
                       >
                         {app.name}
                       </h3>
                       <span
-                        className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase mt-1"
+                        className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[-0.01em] mt-1"
                         style={{ color: 'var(--muted)' }}
                       >
                         <FaAndroid size={11} />
@@ -458,7 +462,7 @@ export default function IaAppsPage() {
                   </div>
 
                   <div className="relative mb-5 mx-auto" style={{ width: '55%' }}>
-                    <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: '480/999' }}>
+                    <div className="relative overflow-hidden rounded-[16px]" style={{ aspectRatio: '480/999' }}>
                       <img
                         src={failedImages.has(`shot-${app.id}`) ? PLACEHOLDER_BG : app.shot}
                         alt={app.name}
@@ -474,9 +478,8 @@ export default function IaAppsPage() {
                         <span
                           className="absolute top-2.5 right-2.5 z-10 inline-flex items-center font-mono text-[9px] tracking-widest uppercase px-2.5 py-1 rounded-full"
                           style={{
-                            background: app.color,
-                            color: '#0A0D14',
-                            boxShadow: '0 4px 16px rgba(59,130,246,0.4)',
+                            background: 'var(--white)',
+                            color: 'var(--on-accent)',
                           }}
                         >
                           {data.apps.highlightLabel}
@@ -486,14 +489,14 @@ export default function IaAppsPage() {
                   </div>
 
                   <p
-                    className="font-syne font-bold text-xs uppercase tracking-wide mb-2"
+                    className="font-medium tracking-[-0.01em] text-xs uppercase tracking-wide mb-2"
                     style={{ color: appTextColor(app.color, isDark) }}
                   >
                     {app.tagline}
                   </p>
 
                   <p
-                    className="font-mono font-light text-xs leading-relaxed mb-4"
+                    className="font-light text-xs leading-relaxed mb-4"
                     style={{ color: 'var(--muted)' }}
                   >
                     {app.desc}
@@ -513,7 +516,7 @@ export default function IaAppsPage() {
                     href={interestedHref(app.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center justify-center gap-2 font-syne font-bold text-[11px] tracking-widest uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+                    className="mt-auto inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] text-[11px] tracking-widest uppercase px-5 py-2.5 rounded-full transition-all duration-200 hover:-translate-y-0.5"
                     style={{
                       background: `${app.color}1A`,
                       color: appTextColor(app.color, isDark),
@@ -531,12 +534,12 @@ export default function IaAppsPage() {
       </section>
 
       {/* How It Works */}
-      <section className="px-6 md:px-12 py-12 md:py-16">
+      <section className="px-6 md:px-12 py-10 md:py-14">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-8 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-8 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.howItWorks.title}
             </h2>
@@ -546,7 +549,7 @@ export default function IaAppsPage() {
             {data.howItWorks.steps.map((proc: { icon: string; title: string; desc: string }, i: number) => (
               <FadeIn key={i} delay={0.1 * i}>
                 <div
-                  className="p-6 md:p-8 rounded-2xl h-full"
+                  className="p-6 md:p-8 rounded-[16px] h-full"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
@@ -555,26 +558,20 @@ export default function IaAppsPage() {
                   <div
                     className="w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto"
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      background: 'var(--white)',
                       color: 'var(--on-accent)',
                     }}
                   >
                     <DataIcon icon={proc.icon} size={20} />
                   </div>
-                  <div
-                    className="font-syne font-black text-lg text-center mb-2"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    0{i + 1}
-                  </div>
                   <h3
-                    className="font-syne font-bold text-center mb-2 tracking-tight uppercase text-sm"
+                    className="font-medium tracking-[-0.01em] text-center mb-2 tracking-tight uppercase text-sm"
                     style={{ color: 'var(--white)' }}
                   >
                     {proc.title}
                   </h3>
                   <p
-                    className="font-mono text-xs text-center leading-relaxed"
+                    className="font-light text-xs text-center leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {proc.desc}
@@ -588,9 +585,9 @@ export default function IaAppsPage() {
 
       {/* Why These Apps */}
       <section
-        className="px-6 md:px-12 py-12 md:py-16"
+        className="px-6 md:px-12 py-10 md:py-14"
         style={{
-          background: 'linear-gradient(135deg, rgba(79,127,255,0.05) 0%, rgba(0,229,195,0.05) 100%)',
+          background: 'var(--accent-soft)',
           borderTop: '1px solid var(--border)',
           borderBottom: '1px solid var(--border)',
         }}
@@ -598,8 +595,8 @@ export default function IaAppsPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-8 tracking-tight break-words"
-              style={{ fontSize: 'clamp(28px,4vw,56px)', color: 'var(--white)' }}
+              className="font-light tracking-[-0.035em] text-center mb-8 tracking-tight break-words"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)', color: 'var(--white)' }}
             >
               {data.why.title}
             </h2>
@@ -609,7 +606,7 @@ export default function IaAppsPage() {
             {data.why.benefits.map((benefit: { icon: string; title: string; desc: string }, i: number) => (
               <FadeIn key={i} delay={0.1 * i}>
                 <div
-                  className="group p-6 md:p-8 rounded-2xl flex items-start gap-4 transition-all duration-300 hover:translate-y-[-4px]"
+                  className="group p-6 md:p-8 rounded-[16px] flex items-start gap-4 transition-all duration-300 hover:translate-y-[-4px]"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
@@ -617,19 +614,19 @@ export default function IaAppsPage() {
                 >
                   <div
                     className="flex items-center justify-center w-10 h-10 rounded-xl shrink-0 mt-1 transition-transform duration-300 group-hover:scale-110"
-                    style={{ background: 'rgba(0,229,195,0.1)', color: 'var(--accent2)' }}
+                    style={{ background: 'var(--accent-soft)', color: 'var(--accent2)' }}
                   >
                     <DataIcon icon={benefit.icon} size={18} />
                   </div>
                   <div>
                     <h3
-                      className="font-syne font-bold mb-2 tracking-tight uppercase text-sm md:text-base"
+                      className="font-medium tracking-[-0.01em] mb-2 tracking-tight uppercase text-sm md:text-base"
                       style={{ color: 'var(--white)' }}
                     >
                       {benefit.title}
                     </h3>
                     <p
-                      className="font-mono text-sm leading-relaxed"
+                      className="font-light text-sm leading-relaxed"
                       style={{ color: 'var(--muted)' }}
                     >
                       {benefit.desc}
@@ -643,12 +640,12 @@ export default function IaAppsPage() {
       </section>
 
       {/* FAQ */}
-      <section className="px-6 md:px-12 py-12 md:py-16">
+      <section className="px-6 md:px-12 py-10 md:py-14">
         <div className="max-w-4xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-8 tracking-tight break-words"
-              style={{ fontSize: 'clamp(28px,4vw,56px)', color: 'var(--white)' }}
+              className="font-light tracking-[-0.035em] text-center mb-8 tracking-tight break-words"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)', color: 'var(--white)' }}
             >
               {data.faq.title}
             </h2>
@@ -660,7 +657,7 @@ export default function IaAppsPage() {
               return (
               <FadeIn key={i} delay={0.05 * i}>
                 <div
-                  className="rounded-2xl transition-all duration-300 overflow-hidden"
+                  className="rounded-[16px] transition-all duration-300 overflow-hidden"
                   style={{
                     background: isOpen ? 'var(--surface)' : 'transparent',
                     border: isOpen ? '1px solid var(--accent)' : '1px solid var(--border)',
@@ -676,7 +673,7 @@ export default function IaAppsPage() {
                   >
                   <div className="flex items-center justify-between gap-4">
                     <h3
-                      className="font-syne font-bold text-sm md:text-base tracking-tight"
+                      className="font-medium tracking-[-0.01em] text-sm md:text-base tracking-tight"
                       style={{ color: 'var(--white)' }}
                     >
                       {faq.q}
@@ -703,7 +700,7 @@ export default function IaAppsPage() {
                     }}
                   >
                     <p
-                      className="font-mono text-sm leading-relaxed"
+                      className="font-light text-sm leading-relaxed"
                       style={{ color: 'var(--muted)' }}
                     >
                       {faq.a}
@@ -723,41 +720,41 @@ export default function IaAppsPage() {
           <div className="max-w-5xl mx-auto">
             <FadeIn>
               <div
-                className="interactive-card p-6 md:p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+                className="interactive-card p-6 md:p-8 rounded-[20px] flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(16,185,129,0.09) 0%, rgba(6,182,212,0.06) 100%)',
-                  border: '1px solid rgba(16,185,129,0.34)',
+                  background: 'var(--accent-soft)',
+                  border: '1px solid var(--border-strong)',
                 }}
               >
                 <div className="min-w-0">
                   <span
-                    className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full mb-3"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[-0.01em] px-3 py-1 rounded-full mb-3"
                     style={{
-                      background: 'rgba(16,185,129,0.14)',
-                      color: 'var(--emerald)',
-                      border: '1px solid rgba(16,185,129,0.28)',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent2)',
+                      border: '1px solid var(--border-strong)',
                     }}
                   >
                     <DataIcon icon="robot" size={12} />
                     {data.agentsBanner.badge}
                   </span>
                   <h2
-                    className="font-syne font-bold uppercase tracking-tight mb-1.5"
+                    className="font-medium tracking-[-0.015em] tracking-tight mb-1.5"
                     style={{ fontSize: 'clamp(17px,2vw,24px)', color: 'var(--white)' }}
                   >
                     {data.agentsBanner.title}
                   </h2>
-                  <p className="font-mono text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--muted)' }}>
+                  <p className="font-light text-xs sm:text-sm max-w-2xl" style={{ color: 'var(--muted)' }}>
                     {data.agentsBanner.desc}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => navigate('/ia-local')}
-                  className="shrink-0 inline-flex items-center gap-2 font-syne font-bold text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
+                  className="shrink-0 inline-flex items-center gap-2 font-medium tracking-[-0.01em] text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
                   style={{
-                    background: 'linear-gradient(135deg,#10B981,#06B6D4)',
-                    color: '#0A0D14',
+                    background: 'var(--white)',
+                      color: 'var(--on-accent)',
                   }}
                 >
                   {data.agentsBanner.cta}
@@ -773,16 +770,16 @@ export default function IaAppsPage() {
 
       {/* Final CTA */}
       <section
-        className="px-6 md:px-12 py-12 md:py-16 text-center"
+        className="px-6 md:px-12 py-10 md:py-14 text-center"
         style={{
-          background: 'linear-gradient(135deg, rgba(79,127,255,0.05) 0%, rgba(0,229,195,0.05) 100%)',
+          background: 'var(--accent-soft)',
           borderTop: '1px solid var(--border)',
         }}
       >
         <FadeIn>
           <h2
-            className="font-syne font-black uppercase mb-6 tracking-tight break-words"
-            style={{ fontSize: 'clamp(24px,3.5vw,48px)', color: 'var(--white)' }}
+            className="font-light tracking-[-0.035em] mb-6 tracking-tight break-words"
+            style={{ fontSize: 'clamp(22px,2.8vw,38px)', color: 'var(--white)' }}
           >
             {data.finalCta.title}
           </h2>
@@ -790,7 +787,7 @@ export default function IaAppsPage() {
 
         <FadeIn delay={0.1}>
           <p
-            className="font-mono text-sm mb-8 max-w-2xl mx-auto"
+            className="font-light text-sm mb-8 max-w-2xl mx-auto"
             style={{ color: 'var(--muted)' }}
           >
             {data.finalCta.desc}
@@ -803,7 +800,7 @@ export default function IaAppsPage() {
 
         <FadeIn delay={0.3}>
           <p
-            className="font-mono text-[10px] md:text-[11px] tracking-wide mt-10 leading-relaxed"
+            className="font-light text-[10px] md:text-[11px] tracking-wide mt-10 leading-relaxed"
             style={{ color: 'var(--muted)' }}
           >
             {data.footerCreated} <span style={{ color: 'var(--text)' }}>Juan Pablo Gutiérrez Díaz</span>{data.footerSuffix}

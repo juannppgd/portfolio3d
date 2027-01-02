@@ -4,17 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#080A0F',
-        surface: '#0E1117',
-        border: '#1C2130',
-        accent: '#4F7FFF',
-        accent2: '#00E5C3',
-        muted: '#5A6478',
-        'text-primary': '#E8EDF5',
+        bg: '#000000',
+        surface: '#070E18',
+        border: '#162538',
+        accent: '#4686B7',
+        accent2: '#88C1ED',
+        muted: '#7F8FA4',
+        'text-primary': '#E6EEF6',
       },
       fontFamily: {
-        syne: ['Syne', 'sans-serif'],
-        mono: ['"DM Mono"', 'monospace'],
+        sans: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        syne: ['Inter', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

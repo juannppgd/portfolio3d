@@ -20,7 +20,12 @@ export default function LanguageToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="flex items-center justify-center w-9 h-9 rounded-full border border-[var(--border)] text-[var(--muted)] text-xs font-bold font-syne uppercase tracking-wider transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+      className="flex items-center justify-center w-9 h-9 rounded-full border text-[11px] font-medium tracking-wider transition-colors duration-200 hover:border-[var(--accent2)] hover:text-[var(--white)]"
+      style={{
+        borderColor: 'var(--border)',
+        background: 'var(--glass-pill)',
+        color: 'var(--muted)',
+      }}
       aria-label={t('languageToggle.ariaLabel')}
       title={t('languageToggle.title')}
     >

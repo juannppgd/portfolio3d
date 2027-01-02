@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../context/ThemeContext'
+import { CornerCrosshairs, StatusDot } from '../components/LunetraUI'
 import profileWebp230 from '../assets/juanpgd-230w.webp'
 import profileWebp400 from '../assets/juanpgd-400w.webp'
 import profileWebp440 from '../assets/juanpgd-440w.webp'
 import profileFallback from '../assets/juanpgd-440w.jpg'
 
-const RADIUS = '22px'
+const RADIUS = '20px'
 const HERO_VIDEO_DARK = '/videos/hero-rings.mp4'
 const HERO_VIDEO_LIGHT = '/videos/hero-rings-light.mp4'
 
@@ -143,82 +144,64 @@ export default function HeroSection() {
       ref={sectionRef}
       id="hero"
       className="relative isolate min-h-[100svh] flex flex-col justify-center overflow-x-clip"
-      style={{ padding: 'clamp(76px, 9vw, 96px) clamp(14px, 5vw, 48px) 76px' }}
+      style={{ padding: 'clamp(88px, 10vw, 112px) clamp(16px, 5vw, 48px) 76px' }}
     >
+      {/* Theme-aware Full HD Hero video (unchanged playback logic) */}
       <video
         ref={videoRef}
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 z-[-2] h-full w-full object-cover"
+        className="absolute inset-0 z-[-3] h-full w-full object-cover"
         muted
         loop
         playsInline
         preload="none"
       />
+      {/* Architectural directional scrim blending into Lunetra pure-black / porcelain canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[-2]"
+        style={{
+          background: isLight
+            ? 'linear-gradient(90deg, rgba(246,248,251,0.72) 0%, rgba(246,248,251,0.30) 48%, rgba(246,248,251,0.0) 100%), linear-gradient(180deg, rgba(246,248,251,0.08) 0%, rgba(246,248,251,0.68) 100%)'
+            : 'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.20) 100%), linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.88) 100%)',
+        }}
+      />
+      {/* Subtle sapphire atmospheric wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[-1]"
         style={{
           background: isLight
-            ? 'linear-gradient(90deg, rgba(244,246,250,0.62) 0%, rgba(244,246,250,0.24) 48%, rgba(244,246,250,0.0) 100%), linear-gradient(180deg, rgba(244,246,250,0.0) 0%, rgba(244,246,250,0.58) 100%)'
-            : 'linear-gradient(90deg, rgba(8,10,15,0.78) 0%, rgba(8,10,15,0.52) 50%, rgba(8,10,15,0.22) 100%), linear-gradient(180deg, rgba(8,10,15,0.16) 0%, rgba(8,10,15,0.78) 100%)',
+            ? 'radial-gradient(ellipse 65% 55% at 74% 38%, rgba(70,134,183,0.10) 0%, transparent 72%)'
+            : 'radial-gradient(ellipse 65% 55% at 74% 38%, rgba(70,134,183,0.18) 0%, transparent 72%)',
         }}
       />
       <div aria-hidden="true" className="hero-canvas-grid pointer-events-none absolute inset-0 z-[-1]" />
+      <div aria-hidden="true" className="lunetra-film-grain pointer-events-none absolute inset-0 z-[-1]" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[-10%] left-1/2 -translate-x-1/2 w-[min(900px,100vw)] h-[600px] rounded-full"
-        style={{ background: 'radial-gradient(ellipse, rgba(79,127,255,0.08) 0%, transparent 70%)' }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute z-0"
-        style={{
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: 'clamp(220px, 45vw, 560px)',
-          height: 'clamp(220px, 45vw, 560px)',
-          background: isLight
-            ? 'radial-gradient(circle, rgba(79,127,255,0.10) 0%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(79,127,255,0.20) 0%, transparent 70%)',
-          animation: reducedMotion ? 'none' : 'glowPulse 6s ease-in-out infinite',
-        }}
-      />
-
-      <div className="hero-inner relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-10 xl:gap-14">
+      <div className="hero-inner relative z-10 w-full max-w-6xl mx-auto flex flex-col lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-12 xl:gap-16">
         {/* Portrait (top on mobile, right column on desktop) */}
-        <div className="hero-portrait-container relative flex justify-center mt-4 mb-8 lg:order-2 lg:my-0 lg:justify-center">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute rounded-full"
-            style={{
-              inset: '-18%',
-              background: isLight
-                ? 'radial-gradient(ellipse at 55% 40%, rgba(79,127,255,0.18) 0%, transparent 65%)'
-                : 'radial-gradient(ellipse at 55% 40%, rgba(79,127,255,0.14) 0%, transparent 65%)',
-              opacity: isLight ? 0.5 : 0.7,
-            }}
-          />
-
+        <div className="hero-portrait-container relative flex justify-center mt-2 mb-8 lg:order-2 lg:my-0 lg:justify-center">
           <div className="hero-portrait-wrapper relative">
+            <CornerCrosshairs className="hidden sm:block" />
             <div
-              className="hero-portrait-float"
+              className="hero-portrait-float relative"
               style={{
                 borderRadius: RADIUS,
                 overflow: 'hidden',
+                border: isLight ? '1px solid rgba(15,29,48,0.12)' : '1px solid rgba(136,193,237,0.24)',
                 boxShadow: isLight
-                  ? '0 8px 36px rgba(0,0,0,0.12), 0 0 56px rgba(79,127,255,0.08)'
-                  : '0 10px 56px rgba(79,127,255,0.16), 0 0 100px rgba(0,229,195,0.05)',
-                animation: reducedMotion ? 'none' : 'hero-float 7s ease-in-out infinite',
+                  ? '0 24px 64px -20px rgba(15,29,48,0.18), 0 0 0 1px rgba(255,255,255,0.6) inset'
+                  : '0 28px 80px -24px rgba(0,0,0,0.85), 0 0 60px -20px rgba(70,134,183,0.34)',
+                animation: reducedMotion ? 'none' : 'hero-float 8s ease-in-out infinite',
               }}
             >
               <picture>
                 <source
                   type="image/webp"
                   srcSet={`${profileWebp230} 230w, ${profileWebp400} 400w, ${profileWebp440} 440w`}
-                  sizes="(min-width: 1536px) 460px, (min-width: 1024px) 380px, (max-width: 319px) 128px, 220px"
+                  sizes="(min-width: 1536px) 440px, (min-width: 1024px) 380px, (max-width: 319px) 128px, 220px"
                 />
                 <img
                   src={profileFallback}
@@ -232,78 +215,89 @@ export default function HeroSection() {
                     display: 'block',
                     width: '100%',
                     height: 'auto',
-                    filter: 'grayscale(8%) contrast(1.05)',
-                    maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
-                    border: isLight ? '1px solid rgba(0,0,0,0.06)' : 'none',
+                    filter: isLight
+                      ? 'grayscale(10%) contrast(1.04)'
+                      : 'grayscale(14%) contrast(1.06)',
+                    ...(isLight
+                      ? {}
+                      : {
+                          maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                          WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+                        }),
                   }}
                 />
               </picture>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                style={{
+                  background: isLight
+                    ? 'linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)'
+                    : 'linear-gradient(90deg, transparent, rgba(136,193,237,0.55), transparent)',
+                }}
+              />
             </div>
           </div>
         </div>
 
-        {/* Text content */}
+        {/* Text content (Swiss neo-grotesque editorial hierarchy) */}
         <div className="hero-text-content relative z-20 lg:order-1 min-w-0">
-          <div
-            className="hero-available flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono uppercase mb-4 sm:mb-6"
-            style={{
-              color: 'var(--accent2)',
-              fontSize: 'clamp(10px, 1.05vw, 12px)',
-              letterSpacing: '0.14em',
-            }}
-          >
+          <div className="hero-available mb-6 sm:mb-8">
             <span
-              aria-hidden="true"
-              className="h-px shrink-0 hidden min-[260px]:block"
-              style={{ width: 'clamp(20px, 2.8vw, 38px)', background: 'var(--accent2)' }}
-            />
-            <span>{t('hero.available')}</span>
+              className="lunetra-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 text-[12px] font-normal tracking-[-0.01em]"
+              style={{ color: 'var(--text)' }}
+            >
+              <StatusDot pulse={!reducedMotion} size={6} />
+              <span>{t('hero.available')}</span>
+            </span>
           </div>
 
-          <div className="overflow-hidden mb-5 sm:mb-7" style={{ paddingBottom: '0.06em' }}>
+          <div className="overflow-hidden mb-6 sm:mb-7" style={{ paddingBottom: '0.06em' }}>
             <h1
-              className="font-syne font-black uppercase tracking-tight"
-              style={{ lineHeight: 0.92 }}
+              className="tracking-[-0.04em]"
+              style={{ lineHeight: 0.96 }}
             >
-              <span className="hero-name-first block whitespace-nowrap" style={{ color: 'var(--white)' }}>
+              <span className="hero-name-first block whitespace-nowrap font-light" style={{ color: 'var(--white)' }}>
                 {t('hero.firstName')}
               </span>
-              <span className="hero-name-second block whitespace-nowrap gradient-heading">
+              <span className="hero-name-second block whitespace-nowrap font-normal gradient-heading">
                 {t('hero.middleName')}
               </span>
-              <span className="hero-name-third block whitespace-nowrap" style={{ color: 'var(--white)' }}>
+              <span className="hero-name-third block whitespace-nowrap font-light" style={{ color: 'var(--white)' }}>
                 {t('hero.lastName')}
               </span>
-              <span className="hero-name-fourth block whitespace-nowrap" style={{ color: 'var(--white)' }}>
+              <span
+                className="hero-name-fourth block whitespace-nowrap font-light"
+                style={{ color: 'var(--text)', opacity: 0.78 }}
+              >
                 {t('hero.secondLastName')}
               </span>
             </h1>
           </div>
 
           <p
-            className="hero-description font-mono font-light"
+            className="hero-description font-light"
             style={{
-              fontSize: 'clamp(12px, 1.35vw, 16px)',
-              lineHeight: 1.75,
+              fontSize: 'clamp(14px, 1.35vw, 17px)',
+              lineHeight: 1.68,
               color: 'var(--muted)',
-              maxWidth: '50ch',
+              maxWidth: '48ch',
             }}
           >
-            <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.devWeb')}</strong>
+            <strong style={{ color: 'var(--white)', fontWeight: 500 }}>{t('hero.devWeb')}</strong>
             {', '}
-            <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.devApps')}</strong>
+            <strong style={{ color: 'var(--white)', fontWeight: 500 }}>{t('hero.devApps')}</strong>
             {', '}
-            <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.automation')}</strong>
-            <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.connector')}</strong>
-            <strong style={{ color: 'var(--text)', fontWeight: 700 }}>{t('hero.marketingDigital')}</strong>
+            <strong style={{ color: 'var(--white)', fontWeight: 500 }}>{t('hero.automation')}</strong>
+            <strong style={{ color: 'var(--white)', fontWeight: 500 }}>{t('hero.connector')}</strong>
+            <strong style={{ color: 'var(--white)', fontWeight: 500 }}>{t('hero.marketingDigital')}</strong>
             {'. '}
             {t('hero.tagline')}
           </p>
         </div>
       </div>
 
-      {/* Scroll hint (GPU-composited transform animation) */}
+      {/* Minimal architectural scroll hairline */}
       <div
         aria-hidden="true"
         className="hidden min-[320px]:flex absolute inset-x-0 flex-col items-center gap-2 z-20"
@@ -311,30 +305,25 @@ export default function HeroSection() {
       >
         <div
           className="w-px overflow-hidden relative"
-          style={{ height: 'clamp(24px, 4.5vh, 46px)' }}
+          style={{ height: 'clamp(26px, 4.5vh, 48px)', background: 'var(--border)' }}
         >
           <span
             className="block w-full h-full"
             style={{
-              background: 'linear-gradient(180deg, var(--muted), transparent)',
-              animation: reducedMotion ? 'none' : 'scrollLineSlide 2s ease-in-out infinite',
+              background: 'linear-gradient(180deg, transparent, var(--accent2), transparent)',
+              animation: reducedMotion ? 'none' : 'scrollLineSlide 2.2s ease-in-out infinite',
             }}
           />
         </div>
-        <span className="font-mono uppercase" style={{ fontSize: '9px', letterSpacing: '0.18em' }}>
+        <span className="text-[10px] font-light tracking-[0.14em] uppercase">
           {t('hero.scroll')}
         </span>
       </div>
 
       <style>{`
         @keyframes hero-float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          33% { transform: translateY(-10px) rotate(0.4deg); }
-          66% { transform: translateY(-5px) rotate(-0.2deg); }
-        }
-        @keyframes hero-float-mobile {
           0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-5px); }
+          50% { transform: translateY(-8px); }
         }
         @keyframes scrollLineSlide {
           0% { transform: translateY(-100%); opacity: 0; }
@@ -342,39 +331,31 @@ export default function HeroSection() {
           65% { opacity: 1; }
           100% { transform: translateY(100%); opacity: 0; }
         }
-        @keyframes glowPulse {
-          0%, 100% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.96); }
-          50% { opacity: 0.45; transform: translate(-50%, -50%) scale(1.08); }
-        }
 
-        .hero-portrait-wrapper { width: clamp(132px, 42vw, 230px); }
-        .hero-name-first { font-size: clamp(36px, 11vw, 96px); }
-        .hero-name-second { font-size: clamp(39px, 11.8vw, 104px); }
-        .hero-name-third { font-size: clamp(23px, 6.8vw, 62px); }
-        .hero-name-fourth { font-size: clamp(27px, 7.6vw, 70px); }
-
-        @media (max-width: 1023px) {
-          .hero-portrait-float { animation-name: hero-float-mobile !important; }
-        }
+        .hero-portrait-wrapper { width: clamp(132px, 42vw, 232px); }
+        .hero-name-first { font-size: clamp(40px, 11.6vw, 98px); }
+        .hero-name-second { font-size: clamp(44px, 12.6vw, 108px); }
+        .hero-name-third { font-size: clamp(27px, 7.6vw, 66px); }
+        .hero-name-fourth { font-size: clamp(31px, 8.4vw, 74px); }
 
         @media (min-width: 1024px) {
-          .hero-portrait-wrapper { width: clamp(270px, min(28vw, 44svh), 390px); }
-          .hero-name-first { font-size: clamp(58px, min(5.4vw, 9.6svh), 92px); }
-          .hero-name-second { font-size: clamp(62px, min(5.8vw, 10.2svh), 98px); }
-          .hero-name-third { font-size: clamp(36px, min(3.4vw, 6.0svh), 58px); }
-          .hero-name-fourth { font-size: clamp(42px, min(3.9vw, 6.8svh), 66px); }
+          .hero-portrait-wrapper { width: clamp(276px, min(28vw, 45svh), 392px); }
+          .hero-name-first { font-size: clamp(64px, min(6.2vw, 10.6svh), 102px); }
+          .hero-name-second { font-size: clamp(68px, min(6.6vw, 11.2svh), 110px); }
+          .hero-name-third { font-size: clamp(42px, min(4.0vw, 6.8svh), 66px); }
+          .hero-name-fourth { font-size: clamp(46px, min(4.4vw, 7.4svh), 72px); }
         }
 
         @media (min-width: 2200px) {
-          .hero-portrait-wrapper { width: 410px; }
+          .hero-portrait-wrapper { width: 416px; }
         }
 
         @media (max-width: 319px) {
           .hero-portrait-wrapper { width: 112px; }
-          .hero-name-first { font-size: clamp(24px, 11.5vw, 34px); }
-          .hero-name-second { font-size: clamp(26px, 12vw, 36px); }
-          .hero-name-third { font-size: clamp(16px, 7.5vw, 22px); }
-          .hero-name-fourth { font-size: clamp(19px, 8.8vw, 26px); }
+          .hero-name-first { font-size: clamp(26px, 12vw, 36px); }
+          .hero-name-second { font-size: clamp(28px, 12.8vw, 38px); }
+          .hero-name-third { font-size: clamp(18px, 8.2vw, 24px); }
+          .hero-name-fourth { font-size: clamp(20px, 9.2vw, 28px); }
         }
       `}</style>
     </section>

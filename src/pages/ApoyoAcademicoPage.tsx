@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
+import SpotlightCard from '../components/SpotlightCard'
 import { wa } from '../lib/whatsapp'
 
 export default function ApoyoAcademicoPage() {
@@ -19,18 +20,18 @@ export default function ApoyoAcademicoPage() {
   return (
     <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-28 pb-12 md:pb-14 overflow-hidden">
         {/* Gradient background */}
         <div
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse,rgba(79,127,255,0.08) 0%,transparent 70%)' }}
+          style={{ background: 'var(--wash-top)' }}
         />
 
         <div className="w-full max-w-5xl mx-auto text-center relative z-10">
           <FadeIn>
             <h1
-              className="font-syne font-black uppercase leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
-              style={{ fontSize: 'clamp(28px,5vw,72px)' }}
+              className="font-light tracking-[-0.035em] leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
+              style={{ fontSize: 'clamp(28px,4.2vw,54px)' }}
             >
               {data.hero.title}
             </h1>
@@ -38,7 +39,7 @@ export default function ApoyoAcademicoPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="font-mono text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
+              className="font-light text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
               style={{ color: 'var(--muted)' }}
             >
               {data.hero.subtitle}
@@ -51,15 +52,15 @@ export default function ApoyoAcademicoPage() {
               {data.quickStats.map((stat, i) => (
                 <div
                   key={i}
-                  className="group p-3 sm:p-4 md:p-6 rounded-2xl"
+                  className="group p-3 sm:p-4 md:p-6 rounded-[16px]"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div className="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg sm:rounded-xl mx-auto mb-1 md:mb-2 transition-transform duration-300 group-hover:scale-110" style={{ background: 'rgba(168,85,247,0.12)', color: '#A855F7' }}><DataIcon icon={stat.icon} size={18} /></div>
+                  <div className="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg sm:rounded-xl mx-auto mb-1 md:mb-2 transition-transform duration-300 group-hover:scale-110" style={{ background: 'var(--accent-soft)', color: 'var(--accent2)' }}><DataIcon icon={stat.icon} size={18} /></div>
                   <p
-                    className="font-syne font-bold text-[10px] sm:text-xs md:text-sm tracking-tight uppercase leading-tight"
+                    className="font-medium tracking-[-0.01em] text-[10px] sm:text-xs md:text-sm tracking-tight uppercase leading-tight"
                     style={{ color: 'var(--white)' }}
                   >
                     {stat.label}
@@ -76,12 +77,12 @@ export default function ApoyoAcademicoPage() {
       </section>
 
       {/* Help With Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-4 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-4 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.helpWith}
             </h2>
@@ -89,38 +90,36 @@ export default function ApoyoAcademicoPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="text-center font-mono text-sm mb-16"
+              className="text-center font-light text-sm mb-16"
               style={{ color: 'var(--muted)', maxWidth: '600px', marginLeft: 'auto', marginRight: 'auto' }}
             >
               {data.sectionTitles.helpWithDesc}
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            className="rounded-[20px] overflow-hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 hairline-grid"
+            style={{ border: '1px solid var(--border)' }}
+          >
             {data.helpWith.map((item, i) => (
-              <FadeIn key={i} delay={0.15 * i}>
-                <div
-                  className="group p-6 md:p-8 rounded-2xl h-full transition-all duration-300 hover:translate-y-[-4px]"
-                  style={{
-                    background: 'var(--surface)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'rgba(168,85,247,0.12)', color: '#A855F7' }}><DataIcon icon={item.icon} size={24} /></div>
-                  <h3
-                    className="font-syne font-bold mb-2 tracking-tight uppercase text-sm md:text-base text-center"
-                    style={{ color: 'var(--white)' }}
-                  >
+              <SpotlightCard key={i} style={{ background: 'var(--surface)' }}>
+                <div className="group p-6 md:p-8 h-full flex flex-col">
+                  <div className="mb-5">
+                    <div
+                      className="flex items-center justify-center w-11 h-11 rounded-[12px] transition-transform duration-300 group-hover:scale-105"
+                      style={{ background: 'var(--accent-soft)', border: '1px solid var(--border)', color: 'var(--accent2)' }}
+                    >
+                      <DataIcon icon={item.icon} size={20} />
+                    </div>
+                  </div>
+                  <h3 className="font-medium tracking-[-0.02em] mb-2 text-[15px]" style={{ color: 'var(--white)' }}>
                     {item.title}
                   </h3>
-                  <p
-                    className="font-mono text-xs md:text-sm leading-relaxed text-center"
-                    style={{ color: 'var(--muted)' }}
-                  >
+                  <p className="font-light text-[13px] leading-relaxed" style={{ color: 'var(--muted)' }}>
                     {item.desc}
                   </p>
                 </div>
-              </FadeIn>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -128,7 +127,7 @@ export default function ApoyoAcademicoPage() {
 
       {/* Value Proposition */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-12 md:py-16"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -138,8 +137,8 @@ export default function ApoyoAcademicoPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.valueProposition}
             </h2>
@@ -150,13 +149,13 @@ export default function ApoyoAcademicoPage() {
               <FadeIn key={i} delay={0.15 * i}>
                 <div>
                   <h3
-                    className="font-syne font-bold mb-4 tracking-tight uppercase"
+                    className="font-medium tracking-[-0.01em] mb-4 tracking-tight uppercase"
                     style={{ fontSize: 'clamp(16px,1.5vw,20px)', color: 'var(--accent)' }}
                   >
                     {prop.title}
                   </h3>
                   <p
-                    className="font-mono text-sm leading-relaxed"
+                    className="font-light text-sm leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {prop.desc}
@@ -169,12 +168,12 @@ export default function ApoyoAcademicoPage() {
       </section>
 
       {/* Process Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.process}
             </h2>
@@ -186,22 +185,22 @@ export default function ApoyoAcademicoPage() {
                 <div className="relative">
                   {/* Step number */}
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center font-syne font-bold text-lg mb-4 mx-auto"
+                    className="w-12 h-12 rounded-full flex items-center justify-center font-medium tracking-[-0.01em] text-lg mb-4 mx-auto"
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      background: 'var(--white)',
                       color: 'var(--on-accent)',
                     }}
                   >
                     {proc.step}
                   </div>
                   <h3
-                    className="font-syne font-bold text-center mb-3 tracking-tight uppercase text-sm"
+                    className="font-medium tracking-[-0.01em] text-center mb-3 tracking-tight uppercase text-sm"
                     style={{ color: 'var(--white)' }}
                   >
                     {proc.title}
                   </h3>
                   <p
-                    className="font-mono text-xs text-center leading-relaxed"
+                    className="font-light text-xs text-center leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {proc.desc}
@@ -215,7 +214,7 @@ export default function ApoyoAcademicoPage() {
 
       {/* Audience Section */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-12 md:py-16"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -224,8 +223,8 @@ export default function ApoyoAcademicoPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.audience}
             </h2>
@@ -235,20 +234,20 @@ export default function ApoyoAcademicoPage() {
             {data.audience.map((aud, i) => (
               <FadeIn key={i} delay={0.15 * i}>
                 <div
-                  className="p-8 rounded-2xl"
+                  className="p-8 rounded-[16px]"
                   style={{
                     background: 'var(--bg)',
                     border: '1px solid var(--border)',
                   }}
                 >
                   <h3
-                    className="font-syne font-bold mb-3 tracking-tight"
+                    className="font-medium tracking-[-0.01em] mb-3 tracking-tight"
                     style={{ fontSize: 'clamp(14px,1.3vw,18px)', color: 'var(--accent2)' }}
                   >
                     {aud.persona}
                   </h3>
                   <p
-                    className="font-mono text-sm leading-relaxed"
+                    className="font-light text-sm leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {aud.desc}
@@ -261,12 +260,12 @@ export default function ApoyoAcademicoPage() {
       </section>
 
       {/* Guarantees Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.guarantees}
             </h2>
@@ -277,13 +276,13 @@ export default function ApoyoAcademicoPage() {
               <FadeIn key={i} delay={0.15 * i}>
                 <div className="text-center">
                   <h3
-                    className="font-syne font-bold mb-3 tracking-tight uppercase text-sm md:text-base"
+                    className="font-medium tracking-[-0.01em] mb-3 tracking-tight uppercase text-sm md:text-base"
                     style={{ color: 'var(--accent)' }}
                   >
                     {guar.title}
                   </h3>
                   <p
-                    className="font-mono text-sm leading-relaxed"
+                    className="font-light text-sm leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {guar.desc}
@@ -297,7 +296,7 @@ export default function ApoyoAcademicoPage() {
 
       {/* CTA Section */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24 text-center"
+        className="px-6 md:px-12 py-12 md:py-16 text-center"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -305,8 +304,8 @@ export default function ApoyoAcademicoPage() {
       >
         <FadeIn>
           <h2
-            className="font-syne font-black uppercase mb-6 tracking-tight break-words"
-            style={{ fontSize: 'clamp(24px,3.5vw,48px)', color: 'var(--white)' }}
+            className="font-light tracking-[-0.035em] mb-6 tracking-tight break-words"
+            style={{ fontSize: 'clamp(22px,2.8vw,38px)', color: 'var(--white)' }}
           >
             {data.sectionTitles.ctaTitle}
           </h2>
@@ -314,7 +313,7 @@ export default function ApoyoAcademicoPage() {
 
         <FadeIn delay={0.1}>
           <p
-            className="font-mono text-sm mb-8 max-w-2xl mx-auto"
+            className="font-light text-sm mb-8 max-w-2xl mx-auto"
             style={{ color: 'var(--muted)' }}
           >
             {data.sectionTitles.ctaDesc}

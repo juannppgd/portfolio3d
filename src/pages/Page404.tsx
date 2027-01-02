@@ -13,23 +13,23 @@ export default function Page404() {
       <div className="text-center max-w-md">
         <FadeIn>
           <h1
-            className="font-syne font-black uppercase mb-4 gradient-heading"
+            className="font-light tracking-[-0.035em] mb-4 gradient-heading"
             style={{ fontSize: 'clamp(48px,10vw,96px)' }}
           >
             404
           </h1>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <p className="font-mono text-sm mb-8" style={{ color: 'var(--muted)' }}>
+          <p className="font-light text-sm mb-8" style={{ color: 'var(--muted)' }}>
             {t('page404.description')}
           </p>
         </FadeIn>
         <FadeIn delay={0.2}>
           <button
             onClick={() => navigate('/')}
-            className="font-syne font-bold text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5"
+            className="font-medium tracking-[-0.01em] text-xs tracking-widest uppercase px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5"
             style={{
-              background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+              background: 'var(--white)',
               color: 'var(--on-accent)',
             }}
           >

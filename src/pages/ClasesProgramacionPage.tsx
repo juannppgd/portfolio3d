@@ -3,6 +3,7 @@ import { FaFileExcel, FaGears } from 'react-icons/fa6'
 import FadeIn from '../components/FadeIn'
 import ContactButton from '../components/ContactButton'
 import DataIcon from '../components/DataIcon'
+import SpotlightCard from '../components/SpotlightCard'
 import { useTranslation } from 'react-i18next'
 import { wa } from '../lib/whatsapp'
 
@@ -41,18 +42,18 @@ export default function ClasesProgramacionPage() {
   return (
     <main id="main-content" className="min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-32 pb-16 md:pb-20 overflow-hidden">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center px-6 md:px-12 pt-24 md:pt-28 pb-12 md:pb-14 overflow-hidden">
         {/* Gradient background */}
         <div
           className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full"
-          style={{ background: 'radial-gradient(ellipse,rgba(79,127,255,0.08) 0%,transparent 70%)' }}
+          style={{ background: 'var(--wash-top)' }}
         />
 
         <div className="w-full max-w-5xl mx-auto text-center relative z-10">
           <FadeIn>
             <h1
-              className="font-syne font-black uppercase leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
-              style={{ fontSize: 'clamp(28px,5vw,72px)' }}
+              className="font-light tracking-[-0.035em] leading-tight tracking-tight break-words gradient-heading mb-4 md:mb-6"
+              style={{ fontSize: 'clamp(28px,4.2vw,54px)' }}
             >
               {data.hero.title}
             </h1>
@@ -60,7 +61,7 @@ export default function ClasesProgramacionPage() {
 
           <FadeIn delay={0.1}>
             <p
-              className="font-mono text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
+              className="font-light text-sm md:text-base leading-relaxed mb-8 md:mb-10 max-w-3xl mx-auto px-2"
               style={{ color: 'var(--muted)' }}
             >
               {data.hero.subtitle}
@@ -75,7 +76,7 @@ export default function ClasesProgramacionPage() {
 
       {/* Featured: Excel Avanzado */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-12 md:py-16"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -91,58 +92,69 @@ export default function ClasesProgramacionPage() {
                 {data.featured.subtitle}
               </span>
               <h2
-                className="font-syne font-black uppercase tracking-tight break-words gradient-heading"
-                style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+                className="font-light tracking-[-0.035em] tracking-tight break-words gradient-heading"
+                style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
               >
                 {data.featured.title}
               </h2>
             </div>
           </FadeIn>
 
+          {/* GitHub Repository Syllabus Card */}
           <FadeIn delay={0.1}>
             <div
-              className="p-8 md:p-12 rounded-3xl"
+              className="rounded-[20px] overflow-hidden"
               style={{
-                background: 'linear-gradient(135deg, rgba(79,127,255,0.08) 0%, rgba(0,229,195,0.08) 100%)',
-                border: '1px solid var(--border)',
+                background: 'var(--bg)',
+                border: '1px solid var(--border-strong)',
               }}
             >
-              <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-                <div>
-                  <h3
-                    className="font-syne font-bold mb-6 tracking-tight uppercase"
-                    style={{ fontSize: 'clamp(16px,1.5vw,20px)', color: 'var(--accent)' }}
-                  >
+              <div
+                className="flex items-center justify-between gap-3 px-5 py-3.5"
+                style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span aria-hidden="true" className="inline-flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full" style={{ background: 'var(--border-strong)' }} />
+                    <span className="w-2 h-2 rounded-full" style={{ background: 'var(--border-strong)' }} />
+                    <span className="w-2 h-2 rounded-full" style={{ background: 'var(--accent2)' }} />
+                  </span>
+                  <h3 className="font-medium text-[13px] truncate" style={{ color: 'var(--white)' }}>
                     {data.sectionTitles.featuredLearn}
                   </h3>
-                  <ul className="space-y-3">
-                    {data.featured.highlights.map((highlight, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-3 font-mono text-sm"
-                        style={{ color: 'var(--text)' }}
-                      >
-                        <span style={{ color: 'var(--accent2)' }}>✓</span>
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
                 </div>
+              </div>
 
-                <div>
+              <div className="grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+                <ul className="divide-y divide-[var(--border)]">
+                  {data.featured.highlights.map((highlight, i) => (
+                    <li
+                      key={i}
+                      className="gh-table-row flex items-start gap-4 px-5 py-3.5 text-[13px] font-light"
+                      style={{ color: 'var(--text)' }}
+                    >
+                      <span className="flex-1">{highlight}</span>
+                      <span style={{ color: 'var(--accent2)' }} aria-hidden="true">✓</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="p-6 sm:p-8 flex flex-col justify-center" style={{ background: 'var(--surface)' }}>
                   <h3
-                    className="font-syne font-bold mb-6 tracking-tight uppercase"
-                    style={{ fontSize: 'clamp(16px,1.5vw,20px)', color: 'var(--accent)' }}
+                    className="font-medium tracking-[-0.015em] mb-3 text-[15px]"
+                    style={{ color: 'var(--accent2)' }}
                   >
                     {data.sectionTitles.featuredBonuses}
                   </h3>
                   <p
-                    className="font-mono text-sm leading-relaxed mb-8"
-                    style={{ color: 'var(--text)' }}
+                    className="font-light text-[13.5px] leading-relaxed mb-7"
+                    style={{ color: 'var(--muted)' }}
                   >
                     {data.featured.bonuses}
                   </p>
-                  <ContactButton label={data.sectionTitles.featuredButton} href={wa('Hola, vine por el servicio de clases de programación')} />
+                  <div className="w-fit">
+                    <ContactButton label={data.sectionTitles.featuredButton} href={wa('Hola, vine por el servicio de clases de programación')} />
+                  </div>
                 </div>
               </div>
             </div>
@@ -151,12 +163,12 @@ export default function ClasesProgramacionPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.benefits}
             </h2>
@@ -166,21 +178,21 @@ export default function ClasesProgramacionPage() {
             {data.benefits.map((benefit, i) => (
               <FadeIn key={i} delay={0.15 * i}>
                 <div
-                  className="group p-6 md:p-8 rounded-2xl h-full transition-all duration-300 hover:translate-y-[-4px]"
+                  className="group p-6 md:p-8 rounded-[16px] h-full transition-all duration-300 hover:translate-y-[-4px]"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
-                  <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'rgba(245,158,11,0.12)', color: '#F59E0B' }}><DataIcon icon={benefit.icon} size={24} /></div>
+                  <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-[16px] mx-auto mb-4 transition-transform duration-300 group-hover:scale-110" style={{ background: 'var(--accent-soft)', color: 'var(--accent2)' }}><DataIcon icon={benefit.icon} size={24} /></div>
                   <h3
-                    className="font-syne font-bold mb-2 tracking-tight uppercase text-sm md:text-base text-center"
+                    className="font-medium tracking-[-0.01em] mb-2 tracking-tight uppercase text-sm md:text-base text-center"
                     style={{ color: 'var(--white)' }}
                   >
                     {benefit.title}
                   </h3>
                   <p
-                    className="font-mono text-xs md:text-sm leading-relaxed text-center"
+                    className="font-light text-xs md:text-sm leading-relaxed text-center"
                     style={{ color: 'var(--muted)' }}
                   >
                     {benefit.desc}
@@ -194,7 +206,7 @@ export default function ClasesProgramacionPage() {
 
       {/* Languages Section */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-12 md:py-16"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -210,69 +222,60 @@ export default function ClasesProgramacionPage() {
               {data.sectionTitles.techStack}
             </span>
             <h2
-              className="font-syne font-black uppercase mb-4 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] mb-4 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.techLanguages}
             </h2>
             <p
-              className="font-mono text-sm mb-12 max-w-2xl mx-auto"
+              className="font-light text-sm mb-12 max-w-2xl mx-auto"
               style={{ color: 'var(--muted)' }}
             >
               {data.sectionTitles.techDesc}
             </p>
           </FadeIn>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            {TECH_CARDS.map((tech, i) => (
-              <FadeIn key={tech.name} delay={0.08 * i}>
-                <div
-                  className="group relative p-5 sm:p-6 rounded-2xl flex flex-col items-center gap-3 transition-all duration-300 hover:translate-y-[-6px]"
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                  }}
-                >
-                  {/* Gradient glow on hover */}
+          {/* Zero-Gap Hairline-Joined Tech Matrix */}
+          <div
+            className="rounded-[20px] overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 hairline-grid"
+            style={{ border: '1px solid var(--border)' }}
+          >
+            {TECH_CARDS.map((tech) => (
+              <SpotlightCard
+                key={tech.name}
+                style={{ background: 'var(--bg)' }}
+              >
+                <div className="group p-5 sm:p-6 flex flex-col items-center justify-center gap-3 h-full">
                   <div
-                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                    className="w-11 h-11 rounded-[12px] flex items-center justify-center text-lg sm:text-xl transition-transform duration-300 group-hover:scale-110"
                     style={{
-                      background: `radial-gradient(ellipse at 50% 0%, ${tech.color}22 0%, transparent 70%)`,
-                    }}
-                  />
-
-                  {/* Icon container */}
-                  <div
-                    className="relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-lg sm:text-xl transition-transform duration-300 group-hover:scale-110"
-                    style={{
-                      background: `${tech.color}18`,
-                      color: tech.color,
+                      background: 'var(--accent-soft)',
+                      border: '1px solid var(--border)',
+                      color: 'var(--accent2)',
                     }}
                   >
                     <tech.icon aria-hidden={true} role="presentation" />
                   </div>
-
-                  {/* Name */}
                   <span
-                    className="relative z-10 font-syne font-bold text-[11px] sm:text-xs leading-tight"
+                    className="font-medium tracking-[-0.01em] text-[11.5px] sm:text-xs leading-tight"
                     style={{ color: 'var(--white)' }}
                   >
                     {tech.name}
                   </span>
                 </div>
-              </FadeIn>
+              </SpotlightCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Audience Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24">
+      <section className="px-6 md:px-12 py-12 md:py-16">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.audience}
             </h2>
@@ -282,20 +285,20 @@ export default function ClasesProgramacionPage() {
             {data.audience.map((aud, i) => (
               <FadeIn key={i} delay={0.15 * i}>
                 <div
-                  className="p-8 rounded-2xl"
+                  className="p-8 rounded-[16px]"
                   style={{
                     background: 'var(--surface)',
                     border: '1px solid var(--border)',
                   }}
                 >
                   <h3
-                    className="font-syne font-bold mb-3 tracking-tight uppercase text-sm md:text-base"
+                    className="font-medium tracking-[-0.01em] mb-3 tracking-tight uppercase text-sm md:text-base"
                     style={{ color: 'var(--accent)' }}
                   >
                     {aud.persona}
                   </h3>
                   <p
-                    className="font-mono text-sm leading-relaxed"
+                    className="font-light text-sm leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {aud.desc}
@@ -309,7 +312,7 @@ export default function ClasesProgramacionPage() {
 
       {/* Process Section */}
       <section
-        className="px-6 md:px-12 py-20 md:py-24"
+        className="px-6 md:px-12 py-12 md:py-16"
         style={{
           background: 'var(--surface)',
           borderTop: '1px solid var(--border)',
@@ -318,8 +321,8 @@ export default function ClasesProgramacionPage() {
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <h2
-              className="font-syne font-black uppercase text-center mb-16 tracking-tight break-words gradient-heading"
-              style={{ fontSize: 'clamp(28px,4vw,56px)' }}
+              className="font-light tracking-[-0.035em] text-center mb-16 tracking-tight break-words gradient-heading"
+              style={{ fontSize: 'clamp(24px,3.2vw,42px)' }}
             >
               {data.sectionTitles.methodology}
             </h2>
@@ -330,22 +333,22 @@ export default function ClasesProgramacionPage() {
               <FadeIn key={i} delay={0.15 * i}>
                 <div className="relative">
                   <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center font-syne font-bold text-lg mb-4 mx-auto"
+                    className="w-12 h-12 rounded-full flex items-center justify-center font-medium tracking-[-0.01em] text-lg mb-4 mx-auto"
                     style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
+                      background: 'var(--white)',
                       color: 'var(--on-accent)',
                     }}
                   >
                     {proc.step}
                   </div>
                   <h3
-                    className="font-syne font-bold text-center mb-3 tracking-tight uppercase text-sm"
+                    className="font-medium tracking-[-0.01em] text-center mb-3 tracking-tight uppercase text-sm"
                     style={{ color: 'var(--white)' }}
                   >
                     {proc.title}
                   </h3>
                   <p
-                    className="font-mono text-xs text-center leading-relaxed"
+                    className="font-light text-xs text-center leading-relaxed"
                     style={{ color: 'var(--muted)' }}
                   >
                     {proc.desc}
@@ -358,11 +361,11 @@ export default function ClasesProgramacionPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="px-6 md:px-12 py-20 md:py-24 text-center">
+      <section className="px-6 md:px-12 py-12 md:py-16 text-center">
         <FadeIn>
           <h2
-            className="font-syne font-black uppercase mb-6 tracking-tight break-words"
-            style={{ fontSize: 'clamp(24px,3.5vw,48px)', color: 'var(--white)' }}
+            className="font-light tracking-[-0.035em] mb-6 tracking-tight break-words"
+            style={{ fontSize: 'clamp(22px,2.8vw,38px)', color: 'var(--white)' }}
           >
             {data.sectionTitles.ctaTitle}
           </h2>
@@ -370,7 +373,7 @@ export default function ClasesProgramacionPage() {
 
         <FadeIn delay={0.1}>
           <p
-            className="font-mono text-sm mb-8 max-w-2xl mx-auto"
+            className="font-light text-sm mb-8 max-w-2xl mx-auto"
             style={{ color: 'var(--muted)' }}
           >
             {data.sectionTitles.ctaDesc}

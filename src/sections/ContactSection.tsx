@@ -9,8 +9,8 @@ import {
 import { SiX, SiKick, SiThreads } from 'react-icons/si'
 import { Link } from 'react-router-dom'
 import { useDialogFocus } from '../hooks/useDialogFocus'
-import { useTheme } from '../context/ThemeContext'
 import FadeIn from '../components/FadeIn'
+import { CornerCrosshairs, PillArrow, StatusDot } from '../components/LunetraUI'
 import { SOCIAL_LINKS_FULL } from '../data'
 import { EMAILJS, CONTACT_EMAIL, SOCIAL } from '../lib/constants'
 
@@ -26,40 +26,6 @@ const ALL_SOCIAL_LINKS = [
   ...SOCIAL_LINKS_FULL,
   { name: 'GitHub', url: SOCIAL.GITHUB, cat: 'Code', icon: 'FaGithub' },
 ]
-
-const SOCIAL_COLORS: Record<string, string> = {
-  Facebook: '#1877F2',
-  Instagram: '#E4405F',
-  LinkedIn: '#0A66C2',
-  X: 'var(--text)',
-  TikTok: 'var(--text)',
-  YouTube: '#FF0000',
-  Telegram: '#26A5E4',
-  Pinterest: '#BD081C',
-  Snapchat: '#FFFC00',
-  Kick: '#53FC18',
-  Discord: '#5865F2',
-  Threads: 'var(--text)',
-  WhatsApp: '#25D366',
-  GitHub: 'var(--text)',
-}
-
-const SOCIAL_BG: Record<string, string> = {
-  Facebook: 'rgba(24,119,242,0.1)',
-  Instagram: 'rgba(228,64,95,0.1)',
-  LinkedIn: 'rgba(10,102,194,0.1)',
-  X: 'rgba(139,151,176,0.12)',
-  TikTok: 'rgba(139,151,176,0.12)',
-  YouTube: 'rgba(255,0,0,0.1)',
-  Telegram: 'rgba(38,165,228,0.1)',
-  Pinterest: 'rgba(189,8,28,0.1)',
-  Snapchat: 'rgba(255,252,0,0.15)',
-  Kick: 'rgba(83,252,24,0.1)',
-  Discord: 'rgba(88,101,242,0.1)',
-  Threads: 'rgba(139,151,176,0.12)',
-  WhatsApp: 'rgba(37,211,102,0.1)',
-  GitHub: 'rgba(139,151,176,0.12)',
-}
 
 const validateEmail = (email: string) => {
   const re = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
@@ -88,9 +54,6 @@ export default function ContactSection({
   onShareClick,
 }: ContactSectionProps) {
   const { t } = useTranslation()
-  const { theme } = useTheme()
-  const isDark = theme === 'dark'
-  const iconColor = (c: string) => (isDark || !c.startsWith('#')) ? c : `color-mix(in srgb, ${c} 55%, #000000)`
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showModal, setShowModal] = useState(false)
@@ -168,343 +131,311 @@ export default function ContactSection({
     <>
       <section
         id="contacto"
-        className="px-6 md:px-12 pt-14 md:pt-16 pb-14 md:pb-16 relative z-30"
+        className="relative px-4 min-[320px]:px-6 md:px-12 py-12 md:py-16 z-30 overflow-x-clip"
         style={{
-          background: 'var(--surface)',
-          borderRadius: '40px 40px 0 0',
-          marginTop: -40,
+          background: 'var(--bg)',
           borderTop: '1px solid var(--border)',
         }}
       >
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-10 lg:mb-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px]"
+          style={{ background: 'var(--wash-top)' }}
+        />
+
+        <div className="relative max-w-6xl mx-auto">
+          <div className="mb-8 lg:mb-9">
             <FadeIn>
               <h2
-                className="font-syne font-black uppercase leading-none tracking-tight break-words"
-                style={{ fontSize: 'clamp(24px,4.2vw,58px)', color: 'var(--white)', maxWidth: '90vw' }}
+                className="font-light leading-[1.06] tracking-[-0.04em] break-words"
+                style={{ fontSize: 'clamp(26px, 3.2vw, 44px)', color: 'var(--white)', maxWidth: '92vw' }}
               >
                 {t('contact.heading')}
-                <span className="gradient-heading">{t('contact.headingHighlight')}</span>
+                <span className="gradient-heading font-normal">{t('contact.headingHighlight')}</span>
               </h2>
             </FadeIn>
           </div>
 
-          <div className="grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] gap-10 lg:gap-12 items-start">
-
-            <div className="space-y-7">
-              <FadeIn y={15}>
-                <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
-                  {t('contact.emailLabel')}
-                </span>
-                <p className="font-mono text-sm leading-relaxed mb-3.5 max-w-md" style={{ color: 'var(--muted)' }}>
-                  {t('contact.emailDesc')}
-                </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full font-syne font-bold text-xs sm:text-sm tracking-tight transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                    color: 'var(--white)',
-                  }}
+          {/* Monolithic Split Command Sheet */}
+          <FadeIn y={18}>
+            <div className="relative">
+              <CornerCrosshairs className="hidden sm:block z-20" />
+              <div
+                className="rounded-[24px] overflow-hidden grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]"
+                style={{ border: '1px solid var(--border-strong)' }}
+              >
+                {/* Left Info Console */}
+                <div
+                  className="p-6 sm:p-8 lg:p-10 space-y-8 flex flex-col justify-center"
+                  style={{ background: 'var(--surface)' }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.9" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                  <span className="break-all">{CONTACT_EMAIL}</span>
-                </a>
-              </FadeIn>
+                  <div>
+                    <span className="inline-flex items-center gap-2 text-[12px] font-medium mb-2.5" style={{ color: 'var(--accent2)' }}>
+                      <StatusDot size={5} />
+                      {t('contact.emailLabel')}
+                    </span>
+                    <p className="font-light text-[13.5px] leading-relaxed mb-4 max-w-md" style={{ color: 'var(--muted)' }}>
+                      {t('contact.emailDesc')}
+                    </p>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="group lunetra-btn-glass text-[13px] px-5 py-3 max-w-full"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" strokeWidth="1.75" aria-hidden="true" className="shrink-0">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                      </svg>
+                      <span className="break-all">{CONTACT_EMAIL}</span>
+                    </a>
+                  </div>
 
-              <FadeIn y={15}>
-                <div className="pt-7" style={{ borderTop: '1px solid var(--border)' }}>
-                  <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
-                    {t('contact.socialLabel')}
-                  </span>
-                  <p className="font-mono text-sm leading-relaxed mb-4 max-w-md" style={{ color: 'var(--muted)' }}>
-                    {t('contact.socialDesc')}
-                  </p>
-                  <span className="font-mono text-[10px] tracking-widest uppercase block mb-3" style={{ color: 'var(--text)' }}>
-                    {t('contact.socialSubtext')}
-                  </span>
-                  <div className="grid grid-cols-3 min-[300px]:grid-cols-5 gap-2 min-[360px]:gap-3 w-fit">
-                    {ALL_SOCIAL_LINKS.map((s) => {
-                      const brandColor = SOCIAL_COLORS[s.name] || 'var(--accent)'
-                      const brandBg = SOCIAL_BG[s.name] || 'rgba(79,127,255,0.08)'
-                      const Ic = s.icon ? SOCIAL_ICONS[s.icon] : null
-                      return (
-                        <a
-                          key={s.name}
-                          href={s.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={t('footer.socialAriaLabel', { name: s.name })}
-                          title={s.name}
-                          className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5"
-                          style={{
-                            border: '1px solid var(--border)',
-                            background: 'var(--bg)',
-                            overflow: 'hidden',
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.borderColor = brandColor
-                            e.currentTarget.style.background = brandBg
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.borderColor = 'var(--border)'
-                            e.currentTarget.style.background = 'var(--bg)'
-                          }}
-                        >
-                          <div
-                            className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110"
-                            style={{ color: iconColor(brandColor) }}
+                  <div className="pt-8" style={{ borderTop: '1px solid var(--border)' }}>
+                    <span className="inline-flex items-center gap-2 text-[12px] font-medium mb-2.5" style={{ color: 'var(--accent2)' }}>
+                      <StatusDot size={5} />
+                      {t('contact.socialLabel')}
+                    </span>
+                    <p className="font-light text-[13.5px] leading-relaxed mb-4 max-w-md" style={{ color: 'var(--muted)' }}>
+                      {t('contact.socialDesc')}
+                    </p>
+                    <span className="text-[11.5px] font-medium block mb-3.5" style={{ color: 'var(--text)' }}>
+                      {t('contact.socialSubtext')}
+                    </span>
+                    <div className="grid grid-cols-3 min-[300px]:grid-cols-5 gap-2 min-[360px]:gap-3 w-fit">
+                      {ALL_SOCIAL_LINKS.map((s) => {
+                        const Ic = s.icon ? SOCIAL_ICONS[s.icon] : null
+                        return (
+                          <a
+                            key={s.name}
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t('footer.socialAriaLabel', { name: s.name })}
+                            title={s.name}
+                            className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent2)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent2)]"
+                            style={{
+                              border: '1px solid var(--border)',
+                              background: 'var(--bg)',
+                              color: 'var(--text)',
+                            }}
                           >
-                            {Ic ? <Ic size={20} aria-hidden={true} role="presentation" /> : <span className="text-xs font-syne font-black uppercase">{s.name[0]}</span>}
-                          </div>
-                        </a>
-                      )
-                    })}
-                    {onShareClick && (
-                      <button
-                        type="button"
-                        onClick={onShareClick}
-                        aria-label={t('footer.shareAriaLabel')}
-                        title={t('footer.shareLabel')}
-                        className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5"
-                        style={{
-                          border: '1px solid var(--border)',
-                          background: 'var(--bg)',
-                          overflow: 'hidden',
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.borderColor = 'var(--accent)'
-                          e.currentTarget.style.background = 'rgba(79,127,255,0.1)'
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = 'var(--border)'
-                          e.currentTarget.style.background = 'var(--bg)'
-                        }}
-                      >
-                        <div
-                          className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110"
-                          style={{ color: 'var(--accent)' }}
+                            <div className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110">
+                              {Ic ? <Ic size={20} aria-hidden={true} role="presentation" /> : <span className="text-xs font-medium">{s.name[0]}</span>}
+                            </div>
+                          </a>
+                        )
+                      })}
+                      {onShareClick && (
+                        <button
+                          type="button"
+                          onClick={onShareClick}
+                          aria-label={t('footer.shareAriaLabel')}
+                          title={t('footer.shareLabel')}
+                          className="group relative flex items-center justify-center w-11 h-11 min-[360px]:w-12 min-[360px]:h-12 rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent2)] hover:bg-[var(--accent2-soft)]"
+                          style={{
+                            border: '1px solid var(--border-strong)',
+                            background: 'var(--accent-soft)',
+                            color: 'var(--accent2)',
+                          }}
                         >
-                          <FaShareAlt size={17} aria-hidden={true} />
-                        </div>
-                      </button>
-                    )}
+                          <div className="flex items-center justify-center w-7 h-7 rounded-full transition-transform duration-200 group-hover:scale-110">
+                            <FaShareAlt size={17} aria-hidden={true} />
+                          </div>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </FadeIn>
 
-              <FadeIn y={15}>
-                <div className="pt-7" style={{ borderTop: '1px solid var(--border)' }}>
-                  <span className="font-mono text-[11px] tracking-widest uppercase block mb-2" style={{ color: 'var(--accent2)' }}>
-                    {t('contact.locationLabel')}
-                  </span>
-                  <p className="font-mono text-sm leading-relaxed max-w-md" style={{ color: 'var(--muted)' }}>
-                    {t('contact.locationText')}
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-
-            <div
-              className="p-6 sm:p-7 md:p-8 rounded-3xl"
-              style={{
-                background: 'var(--bg)',
-                border: '1px solid var(--border)',
-              }}
-            >
-              <FadeIn y={15}>
-                <h3 className="font-syne font-bold uppercase tracking-tight block mb-6" style={{ fontSize: 'clamp(17px,1.7vw,21px)', color: 'var(--white)' }}>
-                  {t('contact.formTitle')}
-                </h3>
-              </FadeIn>
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <input type="text" name="honeypot" className="hidden" tabIndex={-1} autoComplete="off" />
-
-                <FadeIn y={10}>
-                  <div>
-                    <label htmlFor="contact-name" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
-                      {t('contact.formName')}
-                    </label>
-                    <input
-                      type="text"
-                      id="contact-name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      placeholder={t('contact.formNamePlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200 focus:border-[var(--accent)]"
-                      style={{
-                        border: errors.name ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--surface)',
-                        color: 'var(--text)',
-                      }}
-                    />
-                    {errors.name && (
-                      <motion.p
-                        id="contact-name-error"
-                        role="alert"
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="font-mono text-[11px] mt-1.5"
-                        style={{ color: '#EF4444' }}
-                      >
-                        {errors.name}
-                      </motion.p>
-                    )}
-                  </div>
-                </FadeIn>
-
-                <FadeIn y={10} delay={0.05}>
-                  <div>
-                    <label htmlFor="contact-email" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
-                      {t('contact.formEmail')}
-                    </label>
-                    <input
-                      type="email"
-                      id="contact-email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      placeholder={t('contact.formEmailPlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none transition-colors duration-200 focus:border-[var(--accent)]"
-                      style={{
-                        border: errors.email ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--surface)',
-                        color: 'var(--text)',
-                      }}
-                    />
-                    {errors.email && (
-                      <motion.p
-                        id="contact-email-error"
-                        role="alert"
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="font-mono text-[11px] mt-1.5"
-                        style={{ color: '#EF4444' }}
-                      >
-                        {errors.email}
-                      </motion.p>
-                    )}
-                  </div>
-                </FadeIn>
-
-                <FadeIn y={10} delay={0.1}>
-                  <div>
-                    <label htmlFor="contact-message" className="font-mono text-[11px] tracking-widest uppercase block mb-1.5" style={{ color: 'var(--muted)' }}>
-                      {t('contact.formMessage')}
-                    </label>
-                    <textarea
-                      name="message"
-                      id="contact-message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      aria-invalid={Boolean(errors.message)}
-                      aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      rows={5}
-                      placeholder={t('contact.formMessagePlaceholder')}
-                      className="w-full px-4 py-3 rounded-xl font-mono text-sm outline-none resize-none transition-colors duration-200 focus:border-[var(--accent)]"
-                      style={{
-                        border: errors.message ? '1px solid #EF4444' : '1px solid var(--border)',
-                        background: 'var(--surface)',
-                        color: 'var(--text)',
-                      }}
-                    />
-                    {errors.message && (
-                      <motion.p
-                        id="contact-message-error"
-                        role="alert"
-                        initial={{ opacity: 0, y: -4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="font-mono text-[11px] mt-1.5"
-                        style={{ color: '#EF4444' }}
-                      >
-                        {errors.message}
-                      </motion.p>
-                    )}
-                  </div>
-                </FadeIn>
-
-                {submitError && (
-                  <motion.p
-                    role="alert"
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="font-mono text-xs text-center"
-                    style={{ color: '#EF4444' }}
-                  >
-                    {submitError}
-                  </motion.p>
-                )}
-                <label htmlFor="contact-privacy-consent" className="flex items-start gap-2.5 font-mono text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>
-                  <input
-                    ref={consentRef}
-                    id="contact-privacy-consent"
-                    type="checkbox"
-                    checked={privacyAccepted}
-                    onChange={(event) => {
-                      setPrivacyAccepted(event.target.checked)
-                      setConsentError('')
-                    }}
-                    aria-required="true"
-                    aria-invalid={Boolean(consentError)}
-                    aria-describedby={consentError ? 'contact-privacy-consent-error' : undefined}
-                    className="privacy-checkbox mt-0.5"
+                {/* Right Form Console (EmailJS 100% preserved) */}
+                <div
+                  className="relative p-6 sm:p-8 lg:p-10"
+                  style={{ background: 'var(--bg)' }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 inset-x-10 h-px"
+                    style={{ background: 'linear-gradient(90deg, transparent, var(--accent2), transparent)', opacity: 0.5 }}
                   />
-                  <span>
-                    {t('contact.privacyConsentPrefix')} <Link to="/privacidad" state={{ returnToContact: true }} className="font-bold underline decoration-[var(--accent)] decoration-2 underline-offset-2">{t('contact.privacyConsentLink')}</Link>
-                    {t('contact.privacyConsentSuffix')}
-                  </span>
-                </label>
-                {consentError && (
-                  <motion.p
-                    id="contact-privacy-consent-error"
-                    role="alert"
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="font-mono text-[11px] -mt-2"
-                    style={{ color: '#EF4444' }}
-                  >
-                    {consentError}
-                  </motion.p>
-                )}
 
-                <FadeIn y={10} delay={0.15}>
-                  <motion.button
-                    type="submit"
-                    disabled={isSubmitting}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full font-syne font-bold text-xs tracking-widest uppercase px-8 py-4 rounded-full transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none"
-                    style={{
-                      background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-                      color: 'var(--on-accent)',
-                    }}
-                  >
-                    {isSubmitting ? (
-                      <span className="flex items-center justify-center gap-2">
-                        <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-                        </svg>
-                        {t('contact.formSubmitting')}
-                      </span>
-                    ) : (
-                      t('contact.formSubmit')
+                  <h3 className="font-medium tracking-[-0.02em] block mb-6" style={{ fontSize: 'clamp(19px, 1.8vw, 24px)', color: 'var(--white)' }}>
+                    {t('contact.formTitle')}
+                  </h3>
+
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <input type="text" name="honeypot" className="hidden" tabIndex={-1} autoComplete="off" />
+
+                    <div>
+                      <label htmlFor="contact-name" className="text-[12px] font-medium block mb-1.5" style={{ color: 'var(--text)' }}>
+                        {t('contact.formName')}
+                      </label>
+                      <input
+                        type="text"
+                        id="contact-name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                        placeholder={t('contact.formNamePlaceholder')}
+                        className="w-full px-4 py-3 rounded-[12px] text-[13.5px] font-light outline-none transition-colors duration-200 focus:border-[var(--accent2)]"
+                        style={{
+                          border: errors.name ? '1px solid #EF4444' : '1px solid var(--border)',
+                          background: 'var(--surface)',
+                          color: 'var(--white)',
+                        }}
+                      />
+                      {errors.name && (
+                        <motion.p
+                          id="contact-name-error"
+                          role="alert"
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="text-[11.5px] mt-1.5"
+                          style={{ color: 'var(--danger)' }}
+                        >
+                          {errors.name}
+                        </motion.p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="text-[12px] font-medium block mb-1.5" style={{ color: 'var(--text)' }}>
+                        {t('contact.formEmail')}
+                      </label>
+                      <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                        placeholder={t('contact.formEmailPlaceholder')}
+                        className="w-full px-4 py-3 rounded-[12px] text-[13.5px] font-light outline-none transition-colors duration-200 focus:border-[var(--accent2)]"
+                        style={{
+                          border: errors.email ? '1px solid #EF4444' : '1px solid var(--border)',
+                          background: 'var(--surface)',
+                          color: 'var(--white)',
+                        }}
+                      />
+                      {errors.email && (
+                        <motion.p
+                          id="contact-email-error"
+                          role="alert"
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="text-[11.5px] mt-1.5"
+                          style={{ color: 'var(--danger)' }}
+                        >
+                          {errors.email}
+                        </motion.p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-message" className="text-[12px] font-medium block mb-1.5" style={{ color: 'var(--text)' }}>
+                        {t('contact.formMessage')}
+                      </label>
+                      <textarea
+                        name="message"
+                        id="contact-message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                        rows={5}
+                        placeholder={t('contact.formMessagePlaceholder')}
+                        className="w-full px-4 py-3 rounded-[12px] text-[13.5px] font-light outline-none resize-none transition-colors duration-200 focus:border-[var(--accent2)]"
+                        style={{
+                          border: errors.message ? '1px solid #EF4444' : '1px solid var(--border)',
+                          background: 'var(--surface)',
+                          color: 'var(--white)',
+                        }}
+                      />
+                      {errors.message && (
+                        <motion.p
+                          id="contact-message-error"
+                          role="alert"
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="text-[11.5px] mt-1.5"
+                          style={{ color: 'var(--danger)' }}
+                        >
+                          {errors.message}
+                        </motion.p>
+                      )}
+                    </div>
+
+                    {submitError && (
+                      <motion.p
+                        role="alert"
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-xs text-center"
+                        style={{ color: 'var(--danger)' }}
+                      >
+                        {submitError}
+                      </motion.p>
                     )}
-                  </motion.button>
-                </FadeIn>
-              </form>
+
+                    <label htmlFor="contact-privacy-consent" className="flex items-start gap-2.5 text-[12.5px] font-light leading-relaxed" style={{ color: 'var(--muted)' }}>
+                      <input
+                        ref={consentRef}
+                        id="contact-privacy-consent"
+                        type="checkbox"
+                        checked={privacyAccepted}
+                        onChange={(event) => {
+                          setPrivacyAccepted(event.target.checked)
+                          setConsentError('')
+                        }}
+                        aria-required="true"
+                        aria-invalid={Boolean(consentError)}
+                        aria-describedby={consentError ? 'contact-privacy-consent-error' : undefined}
+                        className="privacy-checkbox mt-0.5"
+                      />
+                      <span>
+                        {t('contact.privacyConsentPrefix')} <Link to="/privacidad" state={{ returnToContact: true }} className="font-medium underline decoration-[var(--accent2)] decoration-1 underline-offset-2" style={{ color: 'var(--white)' }}>{t('contact.privacyConsentLink')}</Link>
+                        {t('contact.privacyConsentSuffix')}
+                      </span>
+                    </label>
+                    {consentError && (
+                      <motion.p
+                        id="contact-privacy-consent-error"
+                        role="alert"
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-[11.5px] -mt-2"
+                        style={{ color: 'var(--danger)' }}
+                      >
+                        {consentError}
+                      </motion.p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="group lunetra-btn-primary w-full text-[13.5px] px-6 py-3.5 disabled:opacity-50 disabled:pointer-events-none"
+                    >
+                      {isSubmitting ? (
+                        <span className="flex items-center justify-center gap-2">
+                          <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                          </svg>
+                          {t('contact.formSubmitting')}
+                        </span>
+                      ) : (
+                        <>
+                          <span>{t('contact.formSubmit')}</span>
+                          <PillArrow inverted />
+                        </>
+                      )}
+                    </button>
+                  </form>
+                </div>
+              </div>
             </div>
-          </div>
+          </FadeIn>
         </div>
       </section>
 
@@ -518,46 +449,46 @@ export default function ContactSection({
             aria-modal="true"
             aria-label={t('contact.modalTitle')}
             className="fixed inset-0 flex items-center justify-center z-[60] px-4"
-            style={{ background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)' }}
+            style={{ background: 'rgba(0,0,0,0.72)', backdropFilter: 'blur(8px)' }}
             onClick={() => setShowModal(false)}
           >
             <motion.div
               ref={modalRefC}
               tabIndex={-1}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="max-w-md w-full p-8 rounded-3xl text-center outline-none"
-              style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}
+              exit={{ opacity: 0, scale: 0.94, y: 16 }}
+              transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+              className="relative max-w-md w-full p-8 rounded-[20px] text-center outline-none"
+              style={{ background: 'var(--surface)', border: '1px solid var(--border-strong)' }}
               onClick={(e) => e.stopPropagation()}
             >
+              <CornerCrosshairs />
               <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-                style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent2))' }}
+                className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5"
+                style={{
+                  background: 'var(--accent2-soft)',
+                  border: '1px solid var(--border-strong)',
+                  color: 'var(--accent2)',
+                }}
               >
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--on-accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
               </div>
-              <h3 className="font-syne font-bold text-xl mb-2" style={{ color: 'var(--text)' }}>
+              <h3 className="font-medium text-xl tracking-[-0.02em] mb-2" style={{ color: 'var(--white)' }}>
                 {t('contact.modalTitle')}
               </h3>
-              <p className="font-mono text-sm leading-relaxed mb-6" style={{ color: 'var(--muted)' }}>
+              <p className="text-[13.5px] font-light leading-relaxed mb-6" style={{ color: 'var(--muted)' }}>
                 {t('contact.modalDesc')}
               </p>
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
+              <button
+                type="button"
                 onClick={() => setShowModal(false)}
-                className="px-6 py-3 rounded-full font-syne font-bold text-xs tracking-widest uppercase"
-                style={{
-                  background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-                  color: 'var(--on-accent)',
-                }}
+                className="lunetra-btn-primary px-7 py-3 text-[13px]"
               >
                 {t('contact.modalClose')}
-              </motion.button>
+              </button>
             </motion.div>
           </motion.div>
         )}
