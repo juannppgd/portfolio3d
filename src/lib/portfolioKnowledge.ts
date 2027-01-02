@@ -1,4 +1,4 @@
-import { AI_CHAT_ENDPOINT, CONTACT_EMAIL, SITE_URL, SOCIAL, WHATSAPP_USERNAME } from './constants'
+import { AI_CHAT_ENDPOINT, CONTACT_EMAIL, EMAILJS, SITE_URL, SOCIAL, WHATSAPP_USERNAME } from './constants'
 
 export type AssistantPage =
   | 'apoyo-academico'
@@ -12,9 +12,36 @@ export type AssistantPage =
 
 export interface AiAction {
   label: string
-  type: 'navigate' | 'contact' | 'footer' | 'share' | 'email' | 'whatsapp' | 'github' | 'youtube'
+  type: 'navigate' | 'contact' | 'footer' | 'share' | 'email' | 'whatsapp' | 'github' | 'youtube' | 'schedule'
   page?: AssistantPage
   message?: string
+}
+
+export interface CalendarSlot {
+  startIso: string
+  endIso: string
+  timeCot: string
+  labelCot: string
+}
+
+export interface CalendarSlotsPayload {
+  date: string
+  exactAvailable: boolean
+  shiftedToNextDay: boolean
+  timezone: string
+  slots: CalendarSlot[]
+}
+
+export interface BookingConfirmationPayload {
+  eventId: string
+  summary: string
+  startIso: string
+  endIso: string
+  meetLink: string
+  calendarLink: string
+  clientName: string
+  clientEmail: string
+  timezone: string
 }
 
 export interface ChatTurn {
@@ -22,11 +49,30 @@ export interface ChatTurn {
   content: string
 }
 
+export interface EmailDispatchPayload {
+  clientName: string
+  clientEmail: string
+  subject: string
+  summary: string
+  message: string
+}
+
+export interface SentMessageConfirmation {
+  clientName: string
+  clientEmail: string
+  subject: string
+  summary: string
+  autoReplySent: boolean
+}
+
 export interface AiReply {
   text: string
   actions: AiAction[]
   suggestions: string[]
   source: 'gemini' | 'local'
+  calendarSlots?: CalendarSlotsPayload
+  bookingConfirmation?: BookingConfirmationPayload
+  emailDispatch?: EmailDispatchPayload
 }
 
 interface SpecificApp {
@@ -607,6 +653,28 @@ const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     },
   },
   {
+    id: 'meeting_booking',
+    keywords: ['agendar', 'agenda', 'reunion', 'reuniones', 'cita', 'citas', 'meet', 'google meet', 'calendario', 'calendar', 'llamada', 'disponibilidad', 'disponible', 'horario', 'horarios', 'schedule', 'book', 'booking', 'meeting', 'call', 'availability', 'appointment'],
+    phrases: ['agendar reunion', 'agendar una reunion', 'agendar cita', 'videollamada', 'reunion por meet', 'google calendar', 'book a meeting', 'schedule a call', 'schedule a meeting'],
+    weight: 1.65,
+    es: {
+      text: 'Puedo ayudarte a coordinar una reunión por **Google Meet** con Juan Pablo.\n\nIndícame el **día y horario aproximado** que te queda bien (mínimo 2 horas de anticipación) y consulto su agenda para proponerte opciones disponibles.',
+      actions: [
+        { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero agendar una reunión por Google Meet' },
+        { label: 'Ir al contacto', type: 'contact' },
+      ],
+      suggestions: ['Mañana en la tarde', 'Esta semana por la mañana'],
+    },
+    en: {
+      text: 'I can help you schedule a **Google Meet** call with Juan Pablo.\n\nShare the **day and approximate time** that works best for you (at least 2 hours notice) and I will check his calendar for matching options.',
+      actions: [
+        { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I would like to schedule a Google Meet call' },
+        { label: 'Go to contact', type: 'contact' },
+      ],
+      suggestions: ['Tomorrow afternoon', 'This week in the morning'],
+    },
+  },
+  {
     id: 'thanks',
     keywords: ['gracias', 'genial', 'perfecto', 'excelente', 'super', 'vale', 'ok', 'adios', 'chao', 'bye', 'thanks', 'thank', 'great', 'awesome'],
     phrases: ['muchas gracias', 'thank you'],
@@ -703,6 +771,25 @@ function inferActionsAndSuggestions(
             { label: 'Ver Apps con IA', type: 'navigate', page: 'ia-apps' },
           ],
           suggestions: ['¿Cómo se consiguen las apps?', 'Ver todas las apps'],
+        }
+  }
+
+  // Scheduling / calendar intent
+  if (has(/\b(agendar|agenda|reunion|reuniones|cita|citas|meet|calendario|calendar|llamada|disponib|horario|horarios|schedule|book|booking|meeting|appointment)\b/)) {
+    return lang === 'en'
+      ? {
+          actions: [
+            { label: 'Go to contact', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hi Juan Pablo, I want to schedule a Google Meet call' },
+          ],
+          suggestions: ['Tomorrow afternoon', 'Services offered'],
+        }
+      : {
+          actions: [
+            { label: 'Ir al contacto', type: 'contact' },
+            { label: 'WhatsApp', type: 'whatsapp', message: 'Hola Juan Pablo, quiero agendar una reunión por Google Meet' },
+          ],
+          suggestions: ['Mañana en la tarde', '¿Qué servicios ofrece?'],
         }
   }
 
@@ -1031,6 +1118,122 @@ export function buildSystemPrompt(lang: 'es' | 'en'): string {
   ].join('\n')
 }
 
+export interface BookMeetingInput {
+  startIso: string
+  clientName: string
+  clientEmail: string
+  topic?: string
+  lang: 'es' | 'en'
+  clientTimezone: string
+}
+
+export interface BookMeetingResult {
+  ok: boolean
+  booking?: BookingConfirmationPayload
+  error?: string
+  code?: string
+}
+
+export async function bookCalendarSlot(input: BookMeetingInput): Promise<BookMeetingResult> {
+  if (!AI_CHAT_ENDPOINT) {
+    return {
+      ok: false,
+      code: 'CALENDAR_NOT_CONFIGURED',
+      error: input.lang === 'en' ? 'Booking service is unavailable right now.' : 'El servicio de agendamiento no está disponible en este momento.',
+    }
+  }
+
+  const endpoint = `${AI_CHAT_ENDPOINT.replace(/\/+$/, '')}/calendar/book`
+  const controller = new AbortController()
+  const timeoutId = window.setTimeout(() => controller.abort(), 16_000)
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+      signal: controller.signal,
+    })
+
+    const data = (await response.json().catch(() => null)) as
+      | (Partial<BookingConfirmationPayload> & { ok?: boolean; error?: string; code?: string })
+      | null
+
+    if (response.ok && data?.ok && data.meetLink) {
+      return {
+        ok: true,
+        booking: {
+          eventId: data.eventId || '',
+          summary: data.summary || '',
+          startIso: data.startIso || input.startIso,
+          endIso: data.endIso || '',
+          meetLink: data.meetLink,
+          calendarLink: data.calendarLink || '',
+          clientName: data.clientName || input.clientName,
+          clientEmail: data.clientEmail || input.clientEmail,
+          timezone: data.timezone || 'America/Bogota',
+        },
+      }
+    }
+
+    return {
+      ok: false,
+      code: data?.code || (response.status === 409 ? 'SLOT_TAKEN' : 'BOOKING_ERROR'),
+      error: data?.error || (input.lang === 'en' ? 'Could not confirm the meeting.' : 'No fue posible confirmar la reunión.'),
+    }
+  } catch {
+    return {
+      ok: false,
+      code: 'NETWORK_ERROR',
+      error: input.lang === 'en' ? 'Connection issue while confirming the meeting.' : 'Hubo un problema de conexión al confirmar la reunión.',
+    }
+  } finally {
+    window.clearTimeout(timeoutId)
+  }
+}
+
+export async function dispatchAiEmailToJuanPablo(
+  payload: EmailDispatchPayload,
+): Promise<{ ok: boolean; autoReplySent: boolean }> {
+  try {
+    const emailjs = await import('@emailjs/browser')
+    await emailjs.send(
+      EMAILJS.SERVICE_ID,
+      EMAILJS.TEMPLATE_NOTIFICATION,
+      {
+        name: payload.clientName,
+        email: payload.clientEmail,
+        message: payload.message,
+      },
+      EMAILJS.PUBLIC_KEY,
+    )
+
+    await new Promise((resolve) => window.setTimeout(resolve, 1000))
+
+    let autoReplySent = false
+    try {
+      await emailjs.send(
+        EMAILJS.SERVICE_ID,
+        EMAILJS.TEMPLATE_AUTO_REPLY,
+        {
+          to_email: payload.clientEmail,
+          from_name: 'Juan Pablo',
+          name: payload.clientName,
+          message: payload.message,
+        },
+        EMAILJS.PUBLIC_KEY,
+      )
+      autoReplySent = true
+    } catch {
+      autoReplySent = false
+    }
+
+    return { ok: true, autoReplySent }
+  } catch {
+    return { ok: false, autoReplySent: false }
+  }
+}
+
 export async function askAiAssistant(
   query: string,
   lang: 'es' | 'en',
@@ -1038,7 +1241,12 @@ export async function askAiAssistant(
 ): Promise<AiReply> {
   if (AI_CHAT_ENDPOINT) {
     const controller = new AbortController()
-    const timeoutId = window.setTimeout(() => controller.abort(), 8500)
+    const timeoutId = window.setTimeout(() => controller.abort(), 16_000)
+    const clientTimezone =
+      typeof Intl !== 'undefined'
+        ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bogota'
+        : 'America/Bogota'
+
     try {
       const response = await fetch(AI_CHAT_ENDPOINT, {
         method: 'POST',
@@ -1047,20 +1255,40 @@ export async function askAiAssistant(
           message: query.slice(0, 500),
           history: history.slice(-6),
           lang,
+          timezone: clientTimezone,
         }),
         signal: controller.signal,
       })
 
       if (response.ok) {
-        const data = (await response.json()) as { reply?: string }
+        const data = (await response.json()) as {
+          reply?: string
+          calendarSlots?: CalendarSlotsPayload
+          bookingConfirmation?: BookingConfirmationPayload
+          emailDispatch?: EmailDispatchPayload
+        }
         if (typeof data.reply === 'string' && data.reply.trim().length > 0) {
           const replyText = data.reply.trim()
-          const { actions, suggestions } = inferActionsAndSuggestions(query, replyText, lang)
+          const hasBooking = Boolean(data.bookingConfirmation?.meetLink)
+          const hasSlots = Boolean(data.calendarSlots && data.calendarSlots.slots?.length > 0)
+          const hasEmailDispatch = Boolean(
+            data.emailDispatch?.clientEmail &&
+            data.emailDispatch?.clientName &&
+            data.emailDispatch?.message,
+          )
+          const { actions, suggestions } =
+            hasBooking || hasSlots || hasEmailDispatch
+              ? { actions: [], suggestions: [] }
+              : inferActionsAndSuggestions(query, replyText, lang)
+
           return {
             text: replyText,
             actions,
             suggestions,
             source: 'gemini',
+            ...(hasSlots ? { calendarSlots: data.calendarSlots } : {}),
+            ...(hasBooking ? { bookingConfirmation: data.bookingConfirmation } : {}),
+            ...(hasEmailDispatch ? { emailDispatch: data.emailDispatch } : {}),
           }
         }
       }

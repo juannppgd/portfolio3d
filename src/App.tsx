@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter, Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
@@ -22,7 +22,6 @@ import {
 import { SITE_URL } from './lib/constants'
 import CookieBanner from './components/CookieBanner'
 import { ConsentProvider, useConsent } from './context/ConsentContext'
-import type { ContactFormData } from './sections/ContactSection'
 
 const AboutSection = lazy(() => import('./sections/AboutSection'))
 const ServicesSection = lazy(() => import('./sections/ServicesSection'))
@@ -126,14 +125,10 @@ function PageSEO({ page }: { page: Page }) {
 }
 
 interface HomePageProps {
-  contactFormData: ContactFormData
-  setContactFormData: Dispatch<SetStateAction<ContactFormData>>
-  privacyAccepted: boolean
-  setPrivacyAccepted: Dispatch<SetStateAction<boolean>>
   onShareClick: () => void
 }
 
-function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPrivacyAccepted, onShareClick }: HomePageProps) {
+function HomePage({ onShareClick }: HomePageProps) {
   const location = useLocation()
 
   useEffect(() => {
@@ -153,13 +148,7 @@ function HomePage({ contactFormData, setContactFormData, privacyAccepted, setPri
       <Suspense fallback={<SectionFallback />}><KnowledgeSection /></Suspense>
       <Suspense fallback={<SectionFallback />}><FaqSection /></Suspense>
       <Suspense fallback={<SectionFallback />}>
-        <ContactSection
-          formData={contactFormData}
-          setFormData={setContactFormData}
-          privacyAccepted={privacyAccepted}
-          setPrivacyAccepted={setPrivacyAccepted}
-          onShareClick={onShareClick}
-        />
+        <ContactSection onShareClick={onShareClick} />
       </Suspense>
     </main>
   )
@@ -172,8 +161,6 @@ function AppShell() {
   const page = location.pathname === '/' ? 'home' : location.pathname.replace(/^\/+|\/+$/g, '') as Page
   const [showShareModal, setShowShareModal] = useState(false)
   const [mountAi, setMountAi] = useState(false)
-  const [contactFormData, setContactFormData] = useState<ContactFormData>({ name: '', email: '', message: '' })
-  const [privacyAccepted, setPrivacyAccepted] = useState(false)
   const { analyticsReady, openSettings } = useConsent()
 
   useEffect(() => {
@@ -242,15 +229,7 @@ function AppShell() {
       <Routes>
         <Route
           path="/"
-          element={
-            <HomePage
-              contactFormData={contactFormData}
-              setContactFormData={setContactFormData}
-              privacyAccepted={privacyAccepted}
-              setPrivacyAccepted={setPrivacyAccepted}
-              onShareClick={() => setShowShareModal(true)}
-            />
-          }
+          element={<HomePage onShareClick={() => setShowShareModal(true)} />}
         />
         <Route path="/apoyo-academico" element={<Suspense fallback={<LoadingScreen />}><ApoyoAcademicoPage /></Suspense>} />
         <Route path="/clases-programacion" element={<Suspense fallback={<LoadingScreen />}><ClasesProgramacionPage /></Suspense>} />
